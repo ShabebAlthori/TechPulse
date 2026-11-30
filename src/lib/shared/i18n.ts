@@ -19,6 +19,11 @@ const en = {
   "nav.menu": "Menu",
   "nav.close": "Close",
   "nav.skip": "Skip to content",
+  "notFound.eyebrow": "Error 404",
+  "notFound.title": "Page not found",
+  "notFound.body": "The page you're looking for doesn't exist or has moved. Head back to today's briefing or search the news.",
+  "notFound.home": "Back to Home",
+  "notFound.search": "Search the news",
 
   "status.updated": "Updated {time}",
   "status.never": "Not updated yet",
@@ -395,6 +400,11 @@ const ar: Record<I18nKey, Entry> = {
   "nav.menu": "القائمة",
   "nav.close": "إغلاق",
   "nav.skip": "الانتقال إلى المحتوى",
+  "notFound.eyebrow": "خطأ 404",
+  "notFound.title": "الصفحة غير موجودة",
+  "notFound.body": "الصفحة التي تبحث عنها غير موجودة أو نُقلت. عُد إلى موجز اليوم أو ابحث في الأخبار.",
+  "notFound.home": "العودة إلى الرئيسية",
+  "notFound.search": "ابحث في الأخبار",
 
   "status.updated": "آخر تحديث {time}",
   "status.never": "لم يتم التحديث بعد",

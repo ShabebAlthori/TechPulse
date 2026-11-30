@@ -60,22 +60,32 @@ export function Kicker({ story, className = "" }: { story: Story; className?: st
   );
 }
 
-/** Source · time · coverage, with the bookmark at the end. */
+/**
+ * Source, then time and coverage, with the bookmark at the end. The source name has priority:
+ * where the line is narrower than 26rem (side columns, phones) the time and coverage move to a
+ * second line instead of cutting the name short. A container query, so it follows the column.
+ */
 export function StoryMeta({ story, bookmark = true, className = "" }: { story: Story; bookmark?: boolean; className?: string }) {
   const { t } = useUi();
   return (
-    <div className={`flex min-w-0 items-center gap-2 text-[13px] text-muted ${className}`}>
-      <SourceLogo source={story.source} size={16} />
-      <span className="min-w-0 truncate font-medium text-fg/90" dir="auto">
-        {story.source.name}
-      </span>
-      {story.source.official && <BadgeCheck className="size-3.5 shrink-0 text-ok" aria-label={t("card.officialHint")} />}
-      <span className="text-subtle" aria-hidden>
-        ·
-      </span>
-      <StoryTime story={story} className="shrink-0 whitespace-nowrap" />
-      {story.sourceCount > 1 && <span className="hidden shrink-0 whitespace-nowrap text-subtle sm:inline">· {t("card.sources", { n: story.sourceCount })}</span>}
-      {bookmark && <BookmarkButton story={story} className="-my-2 -me-2.5 ms-auto" />}
+    <div className={`@container flex min-w-0 items-center gap-2 text-[13px] text-muted ${className}`}>
+      <div className="flex min-w-0 flex-1 flex-col gap-y-0.5 @min-[26rem]:flex-row @min-[26rem]:items-center @min-[26rem]:gap-x-2">
+        <span className="flex min-w-0 items-center gap-2">
+          <SourceLogo source={story.source} size={16} />
+          <span className="min-w-0 truncate font-medium text-fg/90" dir="auto">
+            {story.source.name}
+          </span>
+          {story.source.official && <BadgeCheck className="size-3.5 shrink-0 text-ok" aria-label={t("card.officialHint")} />}
+        </span>
+        <span className="flex shrink-0 items-center gap-x-1.5 whitespace-nowrap ps-6 text-subtle @min-[26rem]:ps-0">
+          <span className="hidden @min-[26rem]:inline" aria-hidden>
+            ·
+          </span>
+          <StoryTime story={story} />
+          {story.sourceCount > 1 && <span>· {t("card.sources", { n: story.sourceCount })}</span>}
+        </span>
+      </div>
+      {bookmark && <BookmarkButton story={story} className="-my-2 -me-2.5 shrink-0" />}
     </div>
   );
 }

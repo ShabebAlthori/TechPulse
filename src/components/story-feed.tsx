@@ -134,8 +134,9 @@ export function StoryFeed(cfg: FeedConfig) {
   const categories: { id: string; en: string; ar: string }[] = cfg.priorityChips
     ? [...order, ...MORE_TOPIC_IDS].map((id) => ({ id, ...(shortCategoryLabel(id) ?? { en: id, ar: id }) }))
     : (cfg.categorySections ?? []).flatMap((s) => categoriesFor(s));
-  const followed = new Set(prefs?.followedCompanies ?? []);
-  const companyOptions = [...COMPANIES].sort((a, b) => Number(followed.has(b.id)) - Number(followed.has(a.id)) || a.en.localeCompare(b.en));
+  // The whole list in alphabetical order of the names shown (case-insensitive, per language).
+  const collator = new Intl.Collator(lang === "ar" ? "ar" : "en", { sensitivity: "base" });
+  const companyOptions = [...COMPANIES].sort((a, b) => collator.compare(a[lang], b[lang]));
   const filtered = p.category !== (cfg.category ?? "") || p.company !== (cfg.company ?? "") || p.range !== (cfg.defaultRange ?? "3d") || p.sort !== (cfg.defaultSort ?? "importance") || !p.group;
 
   return (

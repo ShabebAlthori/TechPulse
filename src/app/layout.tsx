@@ -12,13 +12,12 @@ import "@fontsource/ibm-plex-sans-arabic/arabic-700.css";
 import "./globals.css";
 import { AppShell } from "@/components/app-shell";
 import { Providers, type ThemePref } from "@/components/providers";
+import { siteMetadata } from "@/lib/shared/seo";
 import type { Lang } from "@/lib/shared/types";
 
-export const metadata: Metadata = {
-  title: "TechPulse",
-  description: "TechPulse — a personal, bilingual (Arabic/English) technology, data and gaming news dashboard.",
-  robots: { index: false, follow: false },
-};
+// Site-wide defaults (share image, site name, noindex); every page sets its own title, description,
+// canonical URL and link-preview tags with pageMetadata().
+export const metadata: Metadata = siteMetadata;
 
 export const viewport: Viewport = {
   width: "device-width",

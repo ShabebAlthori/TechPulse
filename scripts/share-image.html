@@ -1,0 +1,173 @@
+<!doctype html>
+<!--
+  Source of public/og-image.png, the 1200×630 share image (Open Graph / Twitter cards).
+  Uses the site's own fonts and colour tokens. To regenerate after editing, from the repository root:
+    npx playwright screenshot --viewport-size=1200,630 scripts/share-image.html public/og-image.png
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>TechPulse share image</title>
+    <style>
+      @font-face {
+        font-family: "Geist";
+        src: url("../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2") format("woff2-variations");
+        font-weight: 100 900;
+      }
+      @font-face {
+        font-family: "Geist Mono";
+        src: url("../node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2") format("woff2-variations");
+        font-weight: 100 900;
+      }
+      @font-face {
+        font-family: "IBM Plex Sans Arabic";
+        src: url("../node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff2") format("woff2");
+        font-weight: 600;
+      }
+      :root {
+        --bg: #0b0c10;
+        --bg-2: #101218;
+        --border: #20242f;
+        --text: #f5f5f7;
+        --muted: #9298a8;
+        --subtle: #7c8293;
+        --accent: #8b72ff;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html,
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Geist", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .frame {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        padding: 64px 72px 56px;
+      }
+      /* A faint dot grid on the right, the same texture as the story placeholders. */
+      .grid {
+        position: absolute;
+        inset: 0 0 0 auto;
+        width: 460px;
+        background-image: radial-gradient(#2e3341 1.2px, transparent 1.2px);
+        background-size: 22px 22px;
+        -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.9), transparent);
+        mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.9), transparent);
+      }
+      .brand {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .brand svg {
+        width: 58px;
+        height: 58px;
+      }
+      .wordmark {
+        font-size: 40px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+      .eyebrow {
+        margin-inline-start: auto;
+        font-family: "Geist Mono", monospace;
+        font-size: 17px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--subtle);
+      }
+      .headline {
+        position: relative;
+        margin-top: auto;
+        max-width: 960px;
+        font-size: 66px;
+        font-weight: 600;
+        line-height: 1.06;
+        letter-spacing: -0.035em;
+      }
+      .headline span {
+        color: var(--muted);
+      }
+      .arabic {
+        position: relative;
+        margin-top: 22px;
+        font-family: "IBM Plex Sans Arabic", sans-serif;
+        font-size: 28px;
+        font-weight: 600;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+      .rule {
+        position: relative;
+        margin-top: 40px;
+        border-top: 1px solid var(--border);
+        padding-top: 22px;
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 0 21px;
+        white-space: nowrap;
+        font-family: "Geist Mono", monospace;
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .rule i {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        margin-inline-end: 8px;
+        vertical-align: 1px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frame">
+      <div class="grid"></div>
+      <div class="brand">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#a08cff" />
+              <stop offset="0.55" stop-color="#8b72ff" />
+              <stop offset="1" stop-color="#65a6ff" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M4.2 4.5h23.6a1.6 1.6 0 0 1 1.3 2.6l-3.4 4.6a2.2 2.2 0 0 1-1.8.9h-4.6v13.3a1.6 1.6 0 0 1-.75 1.36l-4.1 2.55A1.6 1.6 0 0 1 12 28.45V12.6H7.6a2.2 2.2 0 0 1-1.8-.9L2.9 7.1a1.6 1.6 0 0 1 1.3-2.6Z"
+            fill="url(#g)"
+          />
+          <path d="M6.8 8.6h4.3l1.5-2.3 2.2 4.6 1.7-2.3h8.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.95" />
+        </svg>
+        <span class="wordmark">TechPulse</span>
+        <span class="eyebrow">Technology intelligence</span>
+      </div>
+      <h1 class="headline">The day's tech, data and gaming news. <span>Ranked, de-duplicated, summarized.</span></h1>
+      <p class="arabic" dir="rtl" lang="ar">أخبار التقنية والبيانات والألعاب، مرتّبة حسب الأهمية وملخّصة — بالعربية والإنجليزية</p>
+      <div class="rule">
+        <span><i style="background: #8b72ff"></i>Data &amp; Analytics</span>
+        <span><i style="background: #65a6ff"></i>AI</span>
+        <span><i style="background: #e3a857"></i>Business</span>
+        <span><i style="background: #45c2b1"></i>Programming</span>
+        <span><i style="background: #f2777a"></i>Security</span>
+        <span><i style="background: #e07bc4"></i>Hardware &amp; Gaming</span>
+        <span><i style="background: #56d6a0"></i>Saudi Tech</span>
+        <span><i style="background: #4fc3e8"></i>Robotics</span>
+      </div>
+    </div>
+  </body>
+</html>

@@ -7,6 +7,7 @@ import useSWR from "swr";
 import { COMPANY_TICKERS } from "@/lib/shared/stocks";
 import { COMPANIES, companyById, TRENDING_COMPANY_IDS } from "@/lib/shared/taxonomy";
 import type { DashboardResponse, Prefs } from "@/lib/shared/types";
+import { useDocumentTitle } from "./document-title";
 import { CompanyLogo } from "./logos";
 import { useNow, useUi } from "./providers";
 import { PageHeader } from "./states";
@@ -26,6 +27,7 @@ export function CompaniesView() {
   const anchor = Math.floor(now / 600_000) * 600_000;
   const { data: counts } = useSWR<Record<string, number>>(`/api/companies?from=${anchor - 48 * 3_600_000}`);
   const stocks = useStocksAvailable();
+  useDocumentTitle(company ? company[lang] : t("watch.title"));
 
   if (company) {
     return (

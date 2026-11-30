@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { CategoryView } from "@/components/category-view";
+import { DocumentTitle } from "@/components/document-title";
 import { ListSkeleton } from "@/components/states";
-import { PRIORITY_IDS } from "@/lib/shared/taxonomy";
+import { pageMetadata } from "@/lib/shared/seo";
+import { CATEGORY_ABOUT, categoryLabel, PRIORITY_IDS } from "@/lib/shared/taxonomy";
 
 // One editorial page per priority category, prerendered for the static web edition.
 export const dynamicParams = false;
@@ -11,12 +14,25 @@ export function generateStaticParams() {
   return PRIORITY_IDS.map((id) => ({ id }));
 }
 
-export default async function CategoryPage({ params }: { params: Promise<{ id: string }> }) {
+type Props = { params: Promise<{ id: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
-  if (!PRIORITY_IDS.includes(id)) notFound();
+  const label = categoryLabel(id);
+  if (!PRIORITY_IDS.includes(id) || !label) return {};
+  return pageMetadata({ path: `/category/${id}`, title: label.en, description: CATEGORY_ABOUT[id]?.en });
+}
+
+export default async function CategoryPage({ params }: Props) {
+  const { id } = await params;
+  const label = categoryLabel(id);
+  if (!PRIORITY_IDS.includes(id) || !label) notFound();
   return (
-    <Suspense fallback={<ListSkeleton />}>
-      <CategoryView id={id} />
-    </Suspense>
+    <>
+      <DocumentTitle name={{ en: label.en, ar: label.ar }} />
+      <Suspense fallback={<ListSkeleton />}>
+        <CategoryView id={id} />
+      </Suspense>
+    </>
   );
 }

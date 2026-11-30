@@ -50,6 +50,8 @@ jobs:
         run: npm run build:static
         env:
           BASE_PATH: /${{ github.event.repository.name }}
+          # Public address of the site, for canonical URLs and link previews (Open Graph / Twitter).
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
           # Whether the FINNHUB_API_KEY secret exists ("true"/"false" only; the key itself is not
           # passed to the build). Without it the Stocks links, box and page requests are left out.
           STOCKS_ENABLED: ${{ secrets.FINNHUB_API_KEY != '' }}

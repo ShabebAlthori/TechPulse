@@ -1,5 +1,5 @@
 // Builds the static web edition into ./out (used by the GitHub Pages workflow).
-//   BASE_PATH=/news-dashboard npm run build:static
+//   BASE_PATH=/news-dashboard SITE_URL=https://<user>.github.io/news-dashboard npm run build:static
 // Server-only entry points (API routes, auth proxy, scheduler) are set aside during the
 // build because a static site has no server, then restored.
 import { execSync } from "node:child_process";
@@ -10,6 +10,9 @@ const root = process.cwd();
 const stash = path.join(root, ".static-build-stash");
 const serverOnly = ["src/app/api", "src/proxy.ts", "src/instrumentation.ts"];
 const basePath = (process.env.BASE_PATH ?? "").replace(/\/$/, "");
+if (!process.env.SITE_URL) {
+  console.warn("SITE_URL is not set: canonical URLs and link previews will point to http://localhost:3000" + basePath);
+}
 
 fs.rmSync(stash, { recursive: true, force: true });
 fs.mkdirSync(stash, { recursive: true });

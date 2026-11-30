@@ -249,7 +249,7 @@ export function StoryCard({
                   <span key={id} className="inline-flex items-center">
                     {i > 0 && <span aria-hidden className="me-1">·</span>}
                     {/* Small text link with a 44px hit area around it. */}
-                    <Link href={`/companies?co=${id}`} className="relative inline-flex min-h-8 items-center text-muted transition-colors after:absolute after:-inset-x-2.5 after:-inset-y-1.5 after:content-[''] hover:text-accent">
+                    <Link href={`/companies?co=${id}`} className="relative inline-flex min-h-8 items-center text-muted transition-colors after:absolute after:inset-x-[min(-10px,calc((100%_-_44px)/2))] after:-inset-y-1.5 after:content-[''] hover:text-accent">
                       {c[uiLang]}
                     </Link>
                   </span>

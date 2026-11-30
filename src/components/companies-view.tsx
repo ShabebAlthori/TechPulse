@@ -10,7 +10,7 @@ import type { DashboardResponse, Prefs } from "@/lib/shared/types";
 import { useDocumentTitle } from "./document-title";
 import { CompanyLogo } from "./logos";
 import { useNow, useUi } from "./providers";
-import { PageHeader } from "./states";
+import { ListSkeleton, PageHeader } from "./states";
 import { QuoteLine, useStocksAvailable } from "./stocks";
 import { StoryFeed } from "./story-feed";
 import { storyHeadline } from "./story-text";
@@ -21,11 +21,14 @@ export function CompaniesView() {
   const sp = useSearchParams();
   const selected = sp.get("co") ?? "";
   const company = selected ? companyById(selected) : undefined;
-  const { data: prefs } = useSWR<Prefs>("/api/settings");
-  const { data: dash } = useSWR<DashboardResponse>(company ? null : "/api/dashboard");
+  const { data: prefs, error: prefsError } = useSWR<Prefs>("/api/settings");
+  const { data: dash, error: dashError } = useSWR<DashboardResponse>(company ? null : "/api/dashboard");
   const now = useNow(600_000);
   const anchor = Math.floor(now / 600_000) * 600_000;
-  const { data: counts } = useSWR<Record<string, number>>(`/api/companies?from=${anchor - 48 * 3_600_000}`);
+  const { data: counts, error: countsError } = useSWR<Record<string, number>>(`/api/companies?from=${anchor - 48 * 3_600_000}`);
+  // The list is ordered by these counts and the reader's companies: wait for them (and the latest
+  // headlines) so rows don't jump into place; a failed request still shows the list.
+  const ready = (!!counts || !!countsError) && (!!dash || !!dashError) && (!!prefs || !!prefsError);
   const stocks = useStocksAvailable();
   useDocumentTitle(company ? company[lang] : t("watch.title"));
 
@@ -74,49 +77,53 @@ export function CompaniesView() {
           ) : undefined
         }
       />
-      <div className="space-y-12">
-        {groups.map((g) => (
-          <section key={g.id} aria-labelledby={`companies-${g.id}`}>
-            <h2 id={`companies-${g.id}`} className="eyebrow mb-3">
-              {g.title}
-            </h2>
-            <ul className="grid grid-cols-1 gap-x-10 border-t border-line md:grid-cols-2">
-              {g.list.map((c) => {
-                const n = counts?.[c.id] ?? 0;
-                const top = latest.get(c.id);
-                const h = top ? storyHeadline(top, lang) : null;
-                return (
-                  <li key={c.id} className="border-b border-line">
-                    <Link href={`/companies?co=${c.id}`} className="group flex gap-4 py-4">
-                      <CompanyLogo id={c.id} size={40} />
-                      <span className="min-w-0 flex-1">
-                        <span className="flex items-baseline justify-between gap-3">
-                          <span className="flex min-w-0 items-baseline gap-2">
-                            <span className="truncate font-medium text-fg group-hover:text-accent">{c[lang]}</span>
-                            {COMPANY_TICKERS[c.id] && (
-                              <span className="font-mono text-xs text-subtle" dir="ltr">
-                                {COMPANY_TICKERS[c.id]}
-                              </span>
-                            )}
+      {!ready ? (
+        <ListSkeleton rows={6} />
+      ) : (
+        <div className="space-y-12">
+          {groups.map((g) => (
+            <section key={g.id} aria-labelledby={`companies-${g.id}`}>
+              <h2 id={`companies-${g.id}`} className="eyebrow mb-3">
+                {g.title}
+              </h2>
+              <ul className="grid grid-cols-1 gap-x-10 border-t border-line md:grid-cols-2">
+                {g.list.map((c) => {
+                  const n = counts?.[c.id] ?? 0;
+                  const top = latest.get(c.id);
+                  const h = top ? storyHeadline(top, lang) : null;
+                  return (
+                    <li key={c.id} className="border-b border-line">
+                      <Link href={`/companies?co=${c.id}`} className="group flex gap-4 py-4">
+                        <CompanyLogo id={c.id} size={40} />
+                        <span className="min-w-0 flex-1">
+                          <span className="flex items-baseline justify-between gap-3">
+                            <span className="flex min-w-0 items-baseline gap-2">
+                              <span className="truncate font-medium text-fg group-hover:text-accent">{c[lang]}</span>
+                              {COMPANY_TICKERS[c.id] && (
+                                <span className="font-mono text-xs text-subtle" dir="ltr">
+                                  {COMPANY_TICKERS[c.id]}
+                                </span>
+                              )}
+                            </span>
+                            <span className={`shrink-0 font-mono text-xs tabular-nums ${n ? "text-muted" : "text-subtle"}`}>{t("companies.count", { n })}</span>
                           </span>
-                          <span className={`shrink-0 font-mono text-xs tabular-nums ${n ? "text-muted" : "text-subtle"}`}>{t("companies.count", { n })}</span>
+                          {h ? (
+                            <span lang={h.lang} dir={h.lang === "ar" ? "rtl" : "ltr"} className="mt-1 line-clamp-2 block text-sm leading-snug text-muted">
+                              {h.text}
+                            </span>
+                          ) : (
+                            <span className="mt-1 block text-sm text-subtle">{t("companies.quiet")}</span>
+                          )}
                         </span>
-                        {h ? (
-                          <span lang={h.lang} dir={h.lang === "ar" ? "rtl" : "ltr"} className="mt-1 line-clamp-2 block text-sm leading-snug text-muted">
-                            {h.text}
-                          </span>
-                        ) : (
-                          <span className="mt-1 block text-sm text-subtle">{t("companies.quiet")}</span>
-                        )}
-                      </span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        ))}
-      </div>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          ))}
+        </div>
+      )}
     </>
   );
 }

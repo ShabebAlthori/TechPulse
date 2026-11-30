@@ -9,7 +9,7 @@ import type { Prefs, SourceHealth } from "@/lib/shared/types";
 import { Segmented, Switch } from "./controls";
 import { useNow, useUi, type ThemePref } from "./providers";
 import { ReaderDataControls } from "./reader-data-controls";
-import { PageHeader } from "./states";
+import { ListSkeleton, PageHeader } from "./states";
 import { StatusCard } from "./status-indicator";
 import { savePrefs, setSourceEnabled } from "@/lib/client/actions";
 import { IS_STATIC } from "@/lib/client/mode";
@@ -41,7 +41,7 @@ function ToggleChip({ active, onClick, children }: { active: boolean; onClick: (
 export function SettingsView() {
   const { t, lang, setLang, theme, setTheme } = useUi();
   const now = useNow();
-  const { data: prefs, mutate: mutatePrefs } = useSWR<Prefs>("/api/settings");
+  const { data: prefs, error: prefsError, mutate: mutatePrefs } = useSWR<Prefs>("/api/settings");
   const { data: sources, mutate: mutateSources } = useSWR<SourceHealth[]>("/api/sources", { refreshInterval: 60_000 });
   const { data: status } = useStatus();
   const [message, setMessage] = useState<string | null>(null);
@@ -73,9 +73,20 @@ export function SettingsView() {
     return next;
   };
 
+  const header = <PageHeader title={t("page.settings.title")} actions={message ? <span className="text-sm text-ok" role="status">{message}</span> : null} />;
+  // Most cards depend on the saved preferences: show them complete, not growing as they load.
+  if (!prefs && !prefsError) {
+    return (
+      <>
+        {header}
+        <ListSkeleton rows={5} />
+      </>
+    );
+  }
+
   return (
     <>
-      <PageHeader title={t("page.settings.title")} actions={message ? <span className="text-sm text-ok" role="status">{message}</span> : null} />
+      {header}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <Card title={t("settings.display")}>
           <div className="space-y-4">

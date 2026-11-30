@@ -259,7 +259,8 @@ export function AppShell({ children }: { children: ReactNode }) {
       </header>
       <CategoryNav />
 
-      <main id="content" className="mx-auto w-full max-w-[1320px] flex-1 px-4 pb-10 pt-5 sm:px-6 md:pt-8 lg:px-8">
+      {/* At least one screen tall: the footer starts below the fold, so it never jumps while pages load. */}
+      <main id="content" className="mx-auto min-h-dvh w-full max-w-[1320px] flex-1 px-4 pb-10 pt-5 sm:px-6 md:pt-8 lg:px-8">
         <StaleNotice />
         {children}
       </main>

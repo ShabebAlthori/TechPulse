@@ -88,8 +88,25 @@ export function useShowImage(story: Story): boolean {
   return (prefs?.showImages ?? true) && !!story.imageUrl;
 }
 
-/** Publisher image (hotlinked, no referrer) with abstract art if it is missing or fails. */
-export function StoryImage({ story, category, className = "", eager = false }: { story: Story; category: string | undefined; className?: string; eager?: boolean }) {
+/**
+ * Publisher image (hotlinked, no referrer) with abstract art if it is missing or fails. Article
+ * photos get the headline as `alt` (in its own language); the artwork is decorative.
+ */
+export function StoryImage({
+  story,
+  category,
+  className = "",
+  eager = false,
+  alt = "",
+  altLang,
+}: {
+  story: Story;
+  category: string | undefined;
+  className?: string;
+  eager?: boolean;
+  alt?: string;
+  altLang?: Lang;
+}) {
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const { data: prefs } = useSWR<Prefs>("/api/settings");
   const show = (prefs?.showImages ?? true) && story.imageUrl && failedUrl !== story.imageUrl;
@@ -98,7 +115,8 @@ export function StoryImage({ story, category, className = "", eager = false }: {
     // eslint-disable-next-line @next/next/no-img-element -- publisher-hosted images from many domains
     <img
       src={story.imageUrl!}
-      alt=""
+      alt={alt}
+      lang={alt ? altLang : undefined}
       loading={eager ? "eager" : "lazy"}
       fetchPriority={eager ? "high" : undefined}
       decoding="async"

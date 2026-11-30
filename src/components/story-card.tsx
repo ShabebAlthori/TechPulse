@@ -355,14 +355,16 @@ export function StoryCard({
             target="_blank"
             rel="noopener noreferrer"
             tabIndex={-1}
-            aria-hidden
+            aria-label={headline}
+            lang={headlineLang}
             onClick={() => markRead(story.leadArticleId, story.url)}
             className={`order-first block overflow-hidden rounded-lg bg-surface-2 ${variant === "lead" ? "md:order-none" : "sm:order-none sm:self-start"}`}
           >
             {/* eslint-disable-next-line @next/next/no-img-element -- publisher-hosted thumbnails from many domains */}
             <img
               src={story.imageUrl!}
-              alt=""
+              alt={headline}
+              lang={headlineLang}
               loading="lazy"
               referrerPolicy="no-referrer"
               onError={() => setFailedImage(story.imageUrl)}

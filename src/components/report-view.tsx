@@ -83,7 +83,7 @@ function ReportStoryItem({ story, rank }: { story: ReportStory; rank?: number })
       </div>
       {story.imageUrl && (
         // eslint-disable-next-line @next/next/no-img-element -- publisher-hosted images
-        <img src={story.imageUrl} alt="" loading="lazy" referrerPolicy="no-referrer" className="hidden aspect-[4/3] w-28 shrink-0 self-start rounded-lg object-cover sm:block" />
+        <img src={story.imageUrl} alt={h.text} lang={h.lang} loading="lazy" referrerPolicy="no-referrer" className="hidden aspect-[4/3] w-28 shrink-0 self-start rounded-lg object-cover sm:block" />
       )}
     </li>
   );

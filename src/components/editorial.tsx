@@ -103,20 +103,27 @@ function Summary({ story, className }: { story: Story; className: string }) {
   );
 }
 
-/** Publisher photo linked to the story (decorative: the headline carries the link text). */
+/**
+ * Publisher photo linked to the story, described by the headline. Left out of the tab order so
+ * keyboard users meet each story once (at its headline); named for screen readers, also when
+ * the photo fails and the placeholder artwork is shown.
+ */
 function Photo({ story, className, eager = false }: { story: Story; className: string; eager?: boolean }) {
+  const { lang } = useUi();
   const category = useStoryCategory(story);
+  const h = storyHeadline(story, lang);
   return (
     <a
       href={story.url}
       target="_blank"
       rel="noopener noreferrer"
       tabIndex={-1}
-      aria-hidden
+      aria-label={h.text}
+      lang={h.lang}
       onClick={() => markRead(story.leadArticleId, story.url)}
       className={`block overflow-hidden rounded-lg bg-surface-2 ${className}`}
     >
-      <StoryImage story={story} category={category} eager={eager} className="zoom-img size-full" />
+      <StoryImage story={story} category={category} eager={eager} alt={h.text} altLang={h.lang} className="zoom-img size-full" />
     </a>
   );
 }

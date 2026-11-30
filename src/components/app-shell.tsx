@@ -10,6 +10,7 @@ import { Brand } from "./brand";
 import { LanguageToggle, ThemeButton, ThemeSwitch } from "./controls";
 import { useUi } from "./providers";
 import { StaleNotice, StatusCard, StatusPill } from "./status-indicator";
+import { useStocksAvailable } from "./stocks";
 import { IS_STATIC, BASE_PATH } from "@/lib/client/mode";
 import { Notifications, ProfileMenu, SearchBox } from "./top-bar";
 
@@ -44,6 +45,12 @@ const TABS: { href: string; icon: typeof House }[] = [
 ];
 
 export const categoryHref = (id: string) => `/category/${id}`;
+
+/** Secondary links; the Stocks page is linked only while it has quotes to show. */
+function useSecondaryLinks() {
+  const stocks = useStocksAvailable();
+  return SECONDARY.filter((l) => l.href !== "/stocks" || stocks);
+}
 
 function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
@@ -122,6 +129,7 @@ function IconLink({ href, label, children }: { href: string; label: string; chil
 
 function Footer() {
   const { t, lang } = useUi();
+  const secondary = useSecondaryLinks();
   const heading = "mb-3 text-sm font-medium text-fg";
   const link = "inline-flex min-h-9 items-center text-sm text-muted transition-colors hover:text-fg";
   return (
@@ -137,7 +145,7 @@ function Footer() {
         <div>
           <h2 className={heading}>{t("footer.read")}</h2>
           <ul>
-            {[...PRIMARY.slice(1, 5), ...SECONDARY.slice(0, 3)].map(({ href, key }) => (
+            {[...PRIMARY.slice(1, 5), ...secondary.filter((l) => l.href !== "/search" && l.href !== "/settings")].map(({ href, key }) => (
               <li key={href}>
                 <Link href={href} className={link}>
                   {t(key)}
@@ -161,7 +169,7 @@ function Footer() {
         <div>
           <h2 className={heading}>{t("footer.you")}</h2>
           <ul>
-            {[PRIMARY[5], ...SECONDARY.slice(3)].map(({ href, key }) => (
+            {[PRIMARY[5], ...secondary.filter((l) => l.href === "/search" || l.href === "/settings")].map(({ href, key }) => (
               <li key={href}>
                 <Link href={href} className={link}>
                   {t(key)}
@@ -180,6 +188,7 @@ function Footer() {
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { t } = useUi();
+  const secondary = useSecondaryLinks();
   const pathname = usePathname();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [lastPath, setLastPath] = useState(pathname);
@@ -324,7 +333,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <div>
               <p className="eyebrow px-3 pb-2">{t("footer.more")}</p>
               <ul>
-                {SECONDARY.map(({ href, key }) => (
+                {secondary.map(({ href, key }) => (
                   <li key={href}>
                     <Link href={href} onClick={() => setDrawerOpen(false)} className="flex h-11 items-center rounded-lg px-3 text-[15px] text-muted hover:bg-surface-2 hover:text-fg">
                       {t(key)}

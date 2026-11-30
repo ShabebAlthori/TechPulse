@@ -38,7 +38,7 @@ The web edition is a free, always-on copy of the dashboard hosted on GitHub Page
   1. Create a free key at <https://finnhub.io/register>.
   2. Add it as the repository secret `FINNHUB_API_KEY` (same place as above).
 
-  The key is used only by the workflow; the page reads the published `data/stocks.json`. Without a key, or while quotes cannot be fetched, the box stays hidden. Data: [Finnhub](https://finnhub.io) free plan (60 API calls per minute; about 19 calls per run, US exchanges only, for personal use; see Finnhub's terms before using the data commercially). Quotes are published with each run, so they are up to about 15 minutes old. They are not financial advice. Saudi shares (e.g. Aramco, 2222.SR) are not included: no free data source that allows automated use covers the Saudi Exchange (Finnhub's free plan is US-only).
+  The key is used only by the workflow; the page reads the published `data/stocks.json`. Without a key, or while no quotes have been published, the Stocks box and every link to the Stocks page (Companies page, footer, menu) stay hidden; they appear with the first run after the secret is added. Data: [Finnhub](https://finnhub.io) free plan (60 API calls per minute; about 19 calls per run, US exchanges only, for personal use; see Finnhub's terms before using the data commercially). Quotes are published with each run, so they are up to about 15 minutes old. They are not financial advice. Saudi shares (e.g. Aramco, 2222.SR) are not included: no free data source that allows automated use covers the Saudi Exchange (Finnhub's free plan is US-only).
 - **Visibility.** GitHub Pages sites from free accounts are public, so anyone with the link can open the page. It asks search engines not to index it. No keys or passwords are ever published.
 - **Manual update.** Open the **Actions** tab → **Web edition** → **Run workflow**.
 - **Schedule pauses.** GitHub pauses schedules after 60 days without repository activity. The workflow makes an empty commit when needed to keep it running.
@@ -324,6 +324,7 @@ All configuration is via environment variables (see [`.env.example`](.env.exampl
 | `AI_MAX_ARTICLES_PER_RUN` / `AI_DAILY_LIMIT` / `AI_CONCURRENCY` | `30` / `200` / `3` | Cost and throughput guards |
 | `FINNHUB_API_KEY` | — | Free Finnhub key for the Stocks box (server/CI only); without it the box is hidden |
 | `STOCKS_FILE` | `./data/stocks.json` | Where the last good quotes are kept (next to the database by default) |
+| `STOCKS_ENABLED` | — | Static builds only: `true` when the workflow has a `FINNHUB_API_KEY` secret (set automatically; only this yes/no reaches the build) |
 | `DASHBOARD_USER` / `DASHBOARD_PASSWORD` | — | HTTP Basic auth for the whole app when both are set |
 
 ---

@@ -13,9 +13,26 @@ import { IconBubble, PanelTitle, ViewAll } from "./panel";
 import { useNow, useUi } from "./providers";
 import { EmptyState, ListSkeleton, PageHeader } from "./states";
 
-/** data/stocks.json (or /api/stocks on a self-hosted server). Errors mean "no quotes": the box hides. */
+/**
+ * data/stocks.json (or /api/stocks on a self-hosted server). Nothing is requested unless quotes
+ * are configured for the site; errors mean "no quotes published" (the box hides).
+ */
 export function useStocks() {
-  return useSWR<StocksFile>("/api/stocks", { refreshInterval: 5 * 60_000, revalidateOnFocus: false, errorRetryCount: 2 });
+  const { stocksEnabled } = useUi();
+  return useSWR<StocksFile>(stocksEnabled ? "/api/stocks" : null, { refreshInterval: 5 * 60_000, revalidateOnFocus: false, errorRetryCount: 2 });
+}
+
+/**
+ * Whether links to the Stocks page should be shown: quotes are configured and, once the file
+ * has loaded, actually published. While loading it is optimistic, so a working setup never
+ * shifts the layout; a configured-but-failing one hides the links as soon as that is known.
+ */
+export function useStocksAvailable(): boolean {
+  const { stocksEnabled } = useUi();
+  const { data, error } = useStocks();
+  if (!stocksEnabled) return false;
+  if (error && !data) return false;
+  return !data || data.quotes.length > 0;
 }
 
 // Numbers are always Western digits, left to right, with tabular figures (in both languages).
@@ -149,8 +166,9 @@ export function StocksCard() {
   const { t, lang } = useUi();
   const now = useNow();
   const spoken = useSpokenChange();
+  const { stocksEnabled } = useUi();
   const { data, error } = useStocks();
-  if (error && !data) return null;
+  if (!stocksEnabled || (error && !data)) return null;
   const quotes = data ? HOME_STOCK_SYMBOLS.map((s) => data.quotes.find((q) => q.symbol === s)).filter((q): q is StockQuote => !!q) : null;
   if (quotes && quotes.length === 0) return null;
   const stale = !!quotes && now - Date.parse(oldestFetch(quotes) ?? data!.generatedAt) > STOCKS_STALE_MS;
@@ -219,6 +237,7 @@ export function StocksView() {
   const now = useNow();
   const spoken = useSpokenChange();
   const { data: prefs } = useSWR<Prefs>("/api/settings");
+  const { stocksEnabled } = useUi();
   const { data, error, isLoading } = useStocks();
   const followed = prefs?.followedCompanies ?? COMPANIES.filter((c) => c.core).map((c) => c.id);
   const tracked = COMPANIES.filter((c) => followed.includes(c.id));
@@ -230,6 +249,14 @@ export function StocksView() {
   const names = new Intl.ListFormat(lang === "ar" ? "ar" : "en", { type: "conjunction" });
 
   const header = <PageHeader eyebrow={t("nav.companies")} title={t("page.stocks.title")} subtitle={t("page.stocks.subtitle")} />;
+  if (!stocksEnabled) {
+    return (
+      <>
+        {header}
+        <EmptyState title={t("stocks.unavailable")} />
+      </>
+    );
+  }
   if (!prefs || (isLoading && !data)) {
     return (
       <>

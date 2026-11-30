@@ -18,6 +18,11 @@ interface UiContextValue {
   /** The theme actually shown ("system" resolved). */
   resolvedTheme: "light" | "dark";
   setTheme: (theme: ThemePref) => void;
+  /**
+   * Stock quotes are configured for this site (a market-data key is available to the pipeline
+   * or server). Without it nothing stock-related is requested or linked.
+   */
+  stocksEnabled: boolean;
 }
 
 const UiContext = createContext<UiContextValue | null>(null);
@@ -53,7 +58,7 @@ function subscribeSystemTheme(onChange: () => void) {
  * and theme are only known in the browser (an inline script applies them before paint).
  * The app is therefore rendered after mount, avoiding a flash of the wrong language.
  */
-function ClientOnlyProviders({ children }: { children: ReactNode }) {
+function ClientOnlyProviders({ children, stocksEnabled }: { children: ReactNode; stocksEnabled: boolean }) {
   const mounted = useSyncExternalStore(noopSubscribe, () => true, () => false);
   if (!mounted) return null;
   const lang: Lang = document.documentElement.lang === "en" ? "en" : "ar";
@@ -62,22 +67,32 @@ function ClientOnlyProviders({ children }: { children: ReactNode }) {
   const cookieTheme = m ? decodeURIComponent(m[1]) : "dark";
   const theme: ThemePref = cookieTheme === "light" || cookieTheme === "system" ? cookieTheme : "dark";
   return (
-    <ProvidersInner initialLang={lang} initialTheme={theme}>
+    <ProvidersInner initialLang={lang} initialTheme={theme} stocksEnabled={stocksEnabled}>
       {children}
     </ProvidersInner>
   );
 }
 
-export function Providers({ initialLang, initialTheme, children }: { initialLang: Lang | null; initialTheme: ThemePref; children: ReactNode }) {
-  if (initialLang === null) return <ClientOnlyProviders>{children}</ClientOnlyProviders>;
+export function Providers({
+  initialLang,
+  initialTheme,
+  stocksEnabled = false,
+  children,
+}: {
+  initialLang: Lang | null;
+  initialTheme: ThemePref;
+  stocksEnabled?: boolean;
+  children: ReactNode;
+}) {
+  if (initialLang === null) return <ClientOnlyProviders stocksEnabled={stocksEnabled}>{children}</ClientOnlyProviders>;
   return (
-    <ProvidersInner initialLang={initialLang} initialTheme={initialTheme}>
+    <ProvidersInner initialLang={initialLang} initialTheme={initialTheme} stocksEnabled={stocksEnabled}>
       {children}
     </ProvidersInner>
   );
 }
 
-function ProvidersInner({ initialLang, initialTheme, children }: { initialLang: Lang; initialTheme: ThemePref; children: ReactNode }) {
+function ProvidersInner({ initialLang, initialTheme, stocksEnabled, children }: { initialLang: Lang; initialTheme: ThemePref; stocksEnabled: boolean; children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(initialLang);
   const [theme, setThemeState] = useState<ThemePref>(initialTheme);
 
@@ -116,8 +131,9 @@ function ProvidersInner({ initialLang, initialTheme, children }: { initialLang: 
       theme,
       resolvedTheme,
       setTheme,
+      stocksEnabled,
     }),
-    [lang, setLang, theme, resolvedTheme, setTheme],
+    [lang, setLang, theme, resolvedTheme, setTheme, stocksEnabled],
   );
 
   return (

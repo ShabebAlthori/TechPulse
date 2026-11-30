@@ -35,6 +35,12 @@ const THEME_SCRIPT = `(function(){try{var m=document.cookie.match(/(?:^|; )theme
 // Web edition: language (cookie, else the browser's language) and theme are applied before paint.
 const STATIC_BOOT_SCRIPT = `(function(){try{var d=document.documentElement;var c=function(n){var m=document.cookie.match(new RegExp("(?:^|; )"+n+"=([^;]*)"));return m?decodeURIComponent(m[1]):null};var l=c("lang");if(l!=="ar"&&l!=="en"){l=/^ar\\b/i.test(navigator.language||"")?"ar":"en"}d.lang=l;d.dir=l==="ar"?"rtl":"ltr";var t=c("theme")||"dark";d.classList.toggle("dark",t!=="light"&&(t!=="system"||window.matchMedia("(prefers-color-scheme: dark)").matches))}catch(e){}})()`;
 
+// Stock quotes are configured when the pipeline (static site: the workflow's FINNHUB_API_KEY
+// secret, reported to the build as STOCKS_ENABLED) or the server has a market-data key. Only
+// this yes/no reaches the page, never the key.
+const STOCKS_ENABLED =
+  process.env.STOCKS_ENABLED === "true" || (process.env.NEXT_PUBLIC_STATIC !== "1" && !!process.env.FINNHUB_API_KEY?.trim());
+
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   if (process.env.NEXT_PUBLIC_STATIC === "1") {
     return (
@@ -43,7 +49,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           <script dangerouslySetInnerHTML={{ __html: STATIC_BOOT_SCRIPT }} />
         </head>
         <body className="min-h-dvh">
-          <Providers initialLang={null} initialTheme="dark">
+          <Providers initialLang={null} initialTheme="dark" stocksEnabled={STOCKS_ENABLED}>
             <AppShell>{children}</AppShell>
           </Providers>
         </body>
@@ -69,7 +75,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body className="min-h-dvh">
-        <Providers initialLang={lang} initialTheme={theme}>
+        <Providers initialLang={lang} initialTheme={theme} stocksEnabled={STOCKS_ENABLED}>
           <AppShell>{children}</AppShell>
         </Providers>
       </body>

@@ -10,7 +10,7 @@ import type { DashboardResponse, Prefs } from "@/lib/shared/types";
 import { CompanyLogo } from "./logos";
 import { useNow, useUi } from "./providers";
 import { PageHeader } from "./states";
-import { QuoteLine } from "./stocks";
+import { QuoteLine, useStocksAvailable } from "./stocks";
 import { StoryFeed } from "./story-feed";
 import { storyHeadline } from "./story-text";
 
@@ -25,6 +25,7 @@ export function CompaniesView() {
   const now = useNow(600_000);
   const anchor = Math.floor(now / 600_000) * 600_000;
   const { data: counts } = useSWR<Record<string, number>>(`/api/companies?from=${anchor - 48 * 3_600_000}`);
+  const stocks = useStocksAvailable();
 
   if (company) {
     return (
@@ -62,11 +63,13 @@ export function CompaniesView() {
       <PageHeader
         eyebrow={t("nav.companies")}
         title={t("watch.title")}
-        subtitle={t("watch.pageHint")}
+        subtitle={stocks ? t("watch.pageHint") : t("watch.pageHintNoStocks")}
         actions={
-          <Link href="/stocks" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line px-3.5 text-sm text-fg hover:bg-surface-2">
-            {t("nav.stocks")}
-          </Link>
+          stocks ? (
+            <Link href="/stocks" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line px-3.5 text-sm text-fg hover:bg-surface-2">
+              {t("nav.stocks")}
+            </Link>
+          ) : undefined
         }
       />
       <div className="space-y-12">

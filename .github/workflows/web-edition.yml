@@ -50,6 +50,9 @@ jobs:
         run: npm run build:static
         env:
           BASE_PATH: /${{ github.event.repository.name }}
+          # Whether the FINNHUB_API_KEY secret exists ("true"/"false" only; the key itself is not
+          # passed to the build). Without it the Stocks links, box and page requests are left out.
+          STOCKS_ENABLED: ${{ secrets.FINNHUB_API_KEY != '' }}
 
       - name: Refresh feeds and write data files
         run: npm run export:static

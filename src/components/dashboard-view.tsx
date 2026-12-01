@@ -154,6 +154,7 @@ function CategoryColumns({ groups }: { groups: DashboardResponse["byCategory"] }
               <h3 className="font-semibold text-fg group-hover:text-accent">{categoryLabel(c.categoryId)?.[lang] ?? c.categoryId}</h3>
               <span className="shrink-0 font-mono text-xs tabular-nums text-subtle">{c.count}</span>
             </Link>
+            {c.earlier && <p className="mb-3 text-xs text-subtle">{t("dash.categoryEarlier")}</p>}
             {c.stories.length ? <HeadlineList stories={c.stories} /> : <p className="text-sm text-subtle">{t("dash.categoryEmpty")}</p>}
           </li>
         ))}

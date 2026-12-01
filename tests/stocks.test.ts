@@ -58,6 +58,15 @@ describe("stock quotes", () => {
     expect(toQuote("AAPL", { c: 110, pc: 100, t: T - 3 * 3600 }, null, NOW)).toMatchObject({ change: 10, changePercent: 10, marketState: "closed" });
   });
 
+  it("keeps the session's range only when it is consistent with the price", () => {
+    expect(toQuote("NVDA", { c: 180.5, pc: 169, h: 182.25, l: 170.1, t: T }, "open", NOW)).toMatchObject({ dayHigh: 182.25, dayLow: 170.1 });
+    for (const bad of [{ h: 0, l: 0 }, { h: 179, l: 170 }, { h: 190, l: 181 }, {}]) {
+      const q = toQuote("NVDA", { c: 180.5, pc: 169, t: T, ...bad }, "open", NOW)!;
+      expect(q.dayHigh).toBeUndefined();
+      expect(q.dayLow).toBeUndefined();
+    }
+  });
+
   it("does nothing without a key", async () => {
     const { impl, calls } = mockFetch(okHandler());
     expect((await run(impl, NOW, "")).status).toBe("skipped");

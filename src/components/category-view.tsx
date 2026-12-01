@@ -6,7 +6,7 @@ import type { DashboardResponse, Prefs } from "@/lib/shared/types";
 import { LeadStory, MoreLink, SecondaryStory } from "./editorial";
 import { useUi } from "./providers";
 import { RadarPanel } from "./radar-view";
-import { EmptyState, ErrorState, ListSkeleton, PageHeader } from "./states";
+import { EmptyState, ErrorState, LeadSkeleton, PageHeader } from "./states";
 import { StoryFeed } from "./story-feed";
 import { categoryTint } from "./story-visuals";
 
@@ -30,7 +30,8 @@ export function CategoryView({ id }: { id: string }) {
         icon={<span className="hidden h-14 w-1 shrink-0 rounded-full sm:block" style={{ background: categoryTint(id).mark }} aria-hidden />}
         actions={
           <span className="flex items-center gap-4">
-            {count != null && <span className="font-mono text-xs tabular-nums text-subtle">{t("category.count", { n: count })}</span>}
+            {/* A placeholder of about the same width while loading, so the link beside it stays put. */}
+            {count != null ? <span className="font-mono text-xs tabular-nums text-subtle">{t("category.count", { n: count })}</span> : !error && <span className="skeleton inline-block h-3 w-[7.5rem]" aria-hidden />}
             <MoreLink href="/settings#categories">{t("home.reorder")}</MoreLink>
           </span>
         }
@@ -39,7 +40,7 @@ export function CategoryView({ id }: { id: string }) {
       {error ? (
         <ErrorState onRetry={() => mutate()} />
       ) : !data ? (
-        <ListSkeleton rows={3} />
+        <LeadSkeleton />
       ) : lead.length === 0 ? (
         <EmptyState title={t("dash.categoryEmpty")} hint={t("category.emptyHint")} />
       ) : (

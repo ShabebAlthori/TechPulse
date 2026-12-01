@@ -59,6 +59,12 @@ export function RadarLiveBadge({ lastSuccessAt }: { lastSuccessAt: string | null
   );
 }
 
+/** What each GitHub source watches: the two share the platform name. */
+const SOURCE_SCOPE: Record<string, { en: string; ar: string }> = {
+  "github-data": { en: "Data engineering", ar: "هندسة البيانات" },
+  "github-db": { en: "Databases", ar: "قواعد البيانات" },
+};
+
 /** One timeline entry: time, a dot on the line, platform and type, title, details. */
 function RadarEntry({ item, showSummary, timeMode }: { item: RadarItem; showSummary: boolean; timeMode: "clock" | "relative" }) {
   const { t, lang } = useUi();
@@ -359,8 +365,9 @@ export function RadarView() {
                       >
                         <PlatformLogo sourceId={s.id} platform={s.platform} size={24} />
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate text-sm text-fg" lang="en">
-                            {s.platform}
+                          <span className="block truncate text-sm text-fg">
+                            <span lang="en">{s.platform}</span>
+                            {SOURCE_SCOPE[s.id] && <span className="text-muted"> · {SOURCE_SCOPE[s.id][lang]}</span>}
                           </span>
                           <span className="block truncate text-xs text-subtle">
                             {state}

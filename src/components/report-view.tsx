@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import useSWR from "swr";
 import { formatDateTime, formatRelative } from "@/lib/shared/format";
+import { sourceName } from "@/lib/shared/publisher";
 import { companyById, shortCategoryLabel } from "@/lib/shared/taxonomy";
 import type { Lang, ReportResponse, ReportStory, WeeklyReport } from "@/lib/shared/types";
 import { CompanyLogo } from "./logos";
@@ -70,13 +71,13 @@ function ReportStoryItem({ story, rank }: { story: ReportStory; rank?: number })
           {h.text}
         </a>
         {sum && (
-          <p lang={sum.lang} dir={sum.lang === "ar" ? "rtl" : "ltr"} className="mt-1 line-clamp-3 text-sm leading-relaxed text-muted">
+          <p lang={sum.lang} dir={sum.lang === "ar" ? "rtl" : "ltr"} className="mt-1 line-clamp-3 max-w-[75ch] text-sm leading-relaxed text-muted">
             {sum.text}
           </p>
         )}
         <p className="mt-1.5 text-xs text-subtle">
           <OriginalLangTag langs={[h.lang, sum?.lang]} className="me-1.5" />
-          <span dir="auto">{story.source}</span>
+          <span dir="auto">{sourceName(story.source, lang)}</span>
           {story.publishedAt && <> · {formatDateTime(story.publishedAt, lang, now)}</>}
           {story.sourceCount > 1 && <> · {t("card.sources", { n: story.sourceCount })}</>}
         </p>
@@ -96,7 +97,7 @@ function ReportBody({ report }: { report: WeeklyReport }) {
     <div className="space-y-14">
       <div>
         <p className="eyebrow">{t("report.coverage")}</p>
-        <p className="mt-2 text-2xl font-semibold tracking-[-0.02em] text-fg sm:text-[28px]">{formatPeriod(report.periodStart, report.periodEnd, lang)}</p>
+        <p className="mt-2 text-xl font-semibold tracking-[-0.02em] text-fg min-[400px]:text-2xl sm:text-[28px]">{formatPeriod(report.periodStart, report.periodEnd, lang)}</p>
         <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-subtle">
           <span>{t("report.stories", { n: report.totals.stories })}</span>
           <span>{t("report.sources", { n: report.totals.sources })}</span>

@@ -76,6 +76,8 @@ export interface CategoryPulse {
   categoryId: string; // a priority category id
   count: number; // stories in the last 48 hours
   stories: Story[]; // the most important few
+  /** No story in 48 hours: `stories` are the category's most recent ones instead, newest first. */
+  earlier?: boolean;
 }
 
 /** Facts behind the Daily Briefing's key takeaway — counted, never written by AI. */
@@ -107,6 +109,8 @@ export interface DashboardResponse {
   announcements: Story[];
   missed: Story[];
   companies: CompanyPulse[];
+  /** Tracked companies with no story in 48 hours: their most recent story, when there is one. */
+  quietCompanies?: Record<string, Story>;
   generatedAt: string;
 }
 
@@ -291,9 +295,10 @@ export interface PackedDashboard {
   gaming: number[];
   announcements: number[];
   missed: number[];
-  byCategory: { categoryId: string; count: number; stories: number[] }[];
+  byCategory: { categoryId: string; count: number; stories: number[]; earlier?: boolean }[];
   trending: { companyId: string; count: number; top: number | null }[];
   companies: { companyId: string; count: number; top: number | null }[];
+  quietCompanies?: Record<string, number>;
   rest: Pick<DashboardResponse, "category" | "briefingFacts" | "generatedAt">;
 }
 

@@ -67,7 +67,8 @@ function useSpokenChange() {
   const { t, lang } = useUi();
   return (q: StockQuote) => {
     const { dir, pct } = direction(q);
-    const name = companyName(q, lang);
+    // The price goes with the name, so the row reads "NVIDIA, $151.45, up 0.64 percent".
+    const name = `${companyName(q, lang)}${lang === "ar" ? "، " : ", "}${formatPrice(q.price, q.currency)}`;
     return dir === "flat" ? t("stocks.flat", { name }) : t(dir === "up" ? "stocks.up" : "stocks.down", { name, pct: SPOKEN.format(pct) });
   };
 }
@@ -82,6 +83,42 @@ function Change({ q, muted = false, className = "" }: { q: StockQuote; muted?: b
         {dir === "up" ? "▲" : dir === "down" ? "▼" : "–"}
       </span>
       {PCT.format(pct)}%
+    </span>
+  );
+}
+
+/** The change in currency units, signed ("+0.60", "−2.47"). */
+function AbsoluteChange({ q }: { q: StockQuote }) {
+  const sign = q.change > 0 ? "+" : q.change < 0 ? "−" : "";
+  return (
+    // The block follows the cell's direction (aligned to its end); only the number is LTR.
+    <span className="block whitespace-nowrap font-mono text-xs tabular-nums text-subtle">
+      <span dir="ltr">
+        {sign}
+        {Math.abs(q.change).toFixed(2)}
+      </span>
+    </span>
+  );
+}
+
+/**
+ * Where the price sits in today's range, low to high (left to right in both languages, like the
+ * prices themselves). Nothing is drawn when the source reported no range.
+ */
+function DayRange({ q }: { q: StockQuote }) {
+  const { t } = useUi();
+  if (q.dayLow == null || q.dayHigh == null || !(q.dayHigh > q.dayLow)) return null;
+  const at = Math.min(1, Math.max(0, (q.price - q.dayLow) / (q.dayHigh - q.dayLow)));
+  const low = formatPrice(q.dayLow, q.currency);
+  const high = formatPrice(q.dayHigh, q.currency);
+  return (
+    <span role="img" aria-label={t("stocks.dayRangeLabel", { low, high })} dir="ltr" className="inline-flex w-64 items-center gap-2.5 font-mono text-[11.5px] tabular-nums text-subtle">
+      <span aria-hidden>{low}</span>
+      <span className="relative h-1 flex-1 rounded-full bg-line" aria-hidden>
+        <span className="absolute inset-y-0 left-0 rounded-full bg-line-strong" style={{ width: `${at * 100}%` }} />
+        <span className="absolute top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-bg bg-fg" style={{ left: `${at * 100}%` }} />
+      </span>
+      <span aria-hidden>{high}</span>
     </span>
   );
 }
@@ -134,12 +171,13 @@ function StocksMeta({ file, quotes }: { file: StocksFile | undefined; quotes: St
   const stale = age > STOCKS_STALE_MS;
   const state = quotes[0].marketState;
   const closeAt = quotes.map((q) => q.quoteTime).find(Boolean);
+  // The disclaimer below already says the quotes are delayed; this line gives the session.
   const stateText =
     state === "open"
-      ? t("stocks.delayed")
+      ? t("stocks.open")
       : state === "closed"
         ? `${t("stocks.closed")}${closeAt ? ` · ${t("stocks.lastClose", { date: formatSessionDate(closeAt, lang) })}` : ""}`
-        : `${t("stocks.delayed")} · ${t("stocks.extended")}`;
+        : t("stocks.extended");
   const ageText = stale ? t("stocks.old", { age: formatAge(age, lang) }) : t("stocks.updated", { time: formatRelative(fetched, lang, now) });
   return (
     <div className="mt-3 space-y-1 border-t border-line pt-3 text-xs">
@@ -198,7 +236,12 @@ export function StocksCard() {
                       <span dir="ltr">{q.symbol}</span>
                     </span>
                   </span>
-                  <Change q={q} muted={stale} />
+                  <span className="shrink-0 text-end">
+                    <span dir="ltr" className="block font-mono text-[13.5px] leading-5 tabular-nums text-fg">
+                      {formatPrice(q.price, q.currency)}
+                    </span>
+                    <Change q={q} muted={stale} className="!text-xs" />
+                  </span>
                 </>
               );
               return (
@@ -222,7 +265,10 @@ export function StocksCard() {
                   <span className="skeleton block h-3.5 w-24" />
                   <span className="skeleton block h-3 w-12" />
                 </span>
-                <span className="skeleton h-4 w-14" />
+                <span className="flex shrink-0 flex-col items-end gap-1.5">
+                  <span className="skeleton block h-3.5 w-16" />
+                  <span className="skeleton block h-3 w-12" />
+                </span>
               </li>
             ))}
       </ul>
@@ -297,6 +343,9 @@ export function StocksView() {
               <th scope="col" className="pb-2 text-start font-medium">
                 {t("stocks.company")}
               </th>
+              <th scope="col" className="hidden pb-2 pe-8 text-end font-medium md:table-cell">
+                {t("stocks.dayRange")}
+              </th>
               <th scope="col" className="pb-2 text-end font-medium">
                 {t("stocks.price")}
               </th>
@@ -319,6 +368,7 @@ export function StocksView() {
                     </span>
                   </Link>
                 </td>
+                <td className="hidden py-1.5 pe-8 text-end md:table-cell">{quote && <DayRange q={quote} />}</td>
                 <td className="py-1.5 text-end">
                   {quote ? (
                     <span dir="ltr" className="whitespace-nowrap font-mono text-[13.5px] tabular-nums text-fg">
@@ -333,6 +383,7 @@ export function StocksView() {
                     <>
                       <span aria-hidden>
                         <Change q={quote} muted={stale} className="text-sm" />
+                        <AbsoluteChange q={quote} />
                       </span>
                       <span className="sr-only">{spoken(quote)}</span>
                     </>

@@ -296,13 +296,25 @@ export function buildDashboard(stories: SnapshotStory[], rawCtx: RankContext, op
     (p) => TRENDING_COMPANY_IDS.includes(p.companyId) || p.count > 0,
   );
   const busiest = trending.find((p) => p.count > 0);
+  // Tracked companies with nothing in 48 hours: their most recent story, for the Companies page.
+  const quietCompanies: Record<string, Story> = {};
+  const quietIds = new Set(COMPANIES.map((c) => c.id).filter((id) => !recent48.some((s) => s.companies.includes(id))));
+  if (quietIds.size && !category) {
+    const newest = rank(stories, {}, ctx);
+    sortRanked(newest, "newest");
+    for (const s of newest) for (const id of s.companies) if (quietIds.has(id) && !quietCompanies[id]) quietCompanies[id] = strip(s);
+  }
 
   const all48 = category ? rank(stories, { from: now - 48 * HOUR }, ctx) : recent48;
   if (category) sortRanked(all48, "importance");
   const byCategory: CategoryPulse[] = order.map((categoryId) => {
     const topics = topicsOf(categoryId);
     const list = all48.filter((c) => c.categories.some((t) => topics.includes(t)));
-    return { categoryId, count: list.length, stories: list.slice(0, 3).map(strip) };
+    if (list.length) return { categoryId, count: list.length, stories: list.slice(0, 3).map(strip) };
+    // A quiet category shows its most recent stories, marked as earlier, instead of an empty box.
+    const earlier = rank(stories, { category: categoryId }, ctx);
+    sortRanked(earlier, "newest");
+    return earlier.length ? { categoryId, count: 0, stories: earlier.slice(0, 3).map(strip), earlier: true } : { categoryId, count: 0, stories: [] };
   });
 
   return {
@@ -319,6 +331,7 @@ export function buildDashboard(stories: SnapshotStory[], rawCtx: RankContext, op
     announcements,
     missed,
     companies,
+    quietCompanies,
     generatedAt: ctx.generatedAt,
   };
 }
@@ -362,6 +375,7 @@ export function withReaderState(d: DashboardResponse, saved: Set<string>, read: 
     byCategory: d.byCategory.map((c) => ({ ...c, stories: list(c.stories) })),
     trending: d.trending.map((c) => ({ ...c, top: c.top ? mark(c.top) : null })),
     companies: d.companies.map((c) => ({ ...c, top: c.top ? mark(c.top) : null })),
+    quietCompanies: Object.fromEntries(Object.entries(d.quietCompanies ?? {}).map(([id, s]) => [id, mark(s)])),
   };
 }
 
@@ -404,9 +418,10 @@ export function packDashboard(d: DashboardResponse): PackedDashboard {
     gaming: ids(d.gaming),
     announcements: ids(d.announcements),
     missed: ids(d.missed),
-    byCategory: d.byCategory.map((c) => ({ categoryId: c.categoryId, count: c.count, stories: ids(c.stories) })),
+    byCategory: d.byCategory.map((c) => ({ categoryId: c.categoryId, count: c.count, stories: ids(c.stories), ...(c.earlier ? { earlier: true } : {}) })),
     trending: d.trending.map((c) => ({ companyId: c.companyId, count: c.count, top: c.top ? ref(c.top) : null })),
     companies: d.companies.map((c) => ({ companyId: c.companyId, count: c.count, top: c.top ? ref(c.top) : null })),
+    quietCompanies: Object.fromEntries(Object.entries(d.quietCompanies ?? {}).map(([id, s]) => [id, ref(s)])),
     rest: { category: d.category, briefingFacts: d.briefingFacts, generatedAt: d.generatedAt },
     stories: [...stories.values()],
   };
@@ -426,9 +441,10 @@ export function unpackDashboard(p: PackedDashboard): DashboardResponse {
     gaming: list(p.gaming),
     announcements: list(p.announcements),
     missed: list(p.missed),
-    byCategory: p.byCategory.map((c) => ({ categoryId: c.categoryId, count: c.count, stories: list(c.stories) })),
+    byCategory: p.byCategory.map((c) => ({ categoryId: c.categoryId, count: c.count, stories: list(c.stories), ...(c.earlier ? { earlier: true } : {}) })),
     trending: p.trending.map((c) => ({ companyId: c.companyId, count: c.count, top: c.top != null ? (byId.get(c.top) ?? null) : null })),
     companies: p.companies.map((c) => ({ companyId: c.companyId, count: c.count, top: c.top != null ? (byId.get(c.top) ?? null) : null })),
+    quietCompanies: Object.fromEntries(Object.entries(p.quietCompanies ?? {}).flatMap(([id, ref]) => (byId.has(ref) ? [[id, byId.get(ref)!]] : []))),
   };
 }
 

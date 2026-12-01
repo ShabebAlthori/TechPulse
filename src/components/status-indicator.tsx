@@ -1,6 +1,6 @@
 "use client";
 
-import { Clock, RefreshCw } from "lucide-react";
+import { Clock, RefreshCw, X } from "lucide-react";
 import { useState } from "react";
 import { mutate } from "swr";
 import { formatDateTime, formatRelative } from "@/lib/shared/format";
@@ -64,23 +64,40 @@ function shownSince(data: { lastSuccessAt: string | null; displayedAt?: string |
   return data.lastSuccessAt;
 }
 
+/**
+ * Shown when the data is late. It floats at the bottom of the screen (above the phone tab bar)
+ * instead of being inserted above the page, which pushed everything down once the status had
+ * loaded. Dismissing hides it until the data is older still (aging → stale).
+ */
 export function StaleNotice() {
   const { t, lang } = useUi();
   const now = useNow(60_000);
   const { data } = useStatus();
+  const [dismissed, setDismissed] = useState<string | null>(null);
   const fresh = dataFreshness(shownSince(data), data?.intervalMinutes, now);
-  if (!data || fresh.ageMs == null || (fresh.level !== "aging" && fresh.level !== "stale")) return null;
+  if (!data || fresh.ageMs == null || (fresh.level !== "aging" && fresh.level !== "stale") || dismissed === fresh.level) return null;
   const red = fresh.level === "stale";
   return (
-    <div
-      role="status"
-      className={`mb-6 flex items-start gap-3 rounded-lg border px-4 py-3 text-sm ${red ? "border-breaking/35 bg-breaking-soft text-fg" : "border-caution/35 bg-caution-soft text-fg"}`}
-    >
-      <Clock className={`mt-0.5 size-4 shrink-0 ${red ? "text-breaking" : "text-caution"}`} aria-hidden />
-      <p>
-        <strong className={red ? "text-breaking" : "text-caution"}>{t("stale.title", { age: formatAge(fresh.ageMs, lang) })}</strong>{" "}
-        <span className="text-muted">{IS_STATIC ? t("stale.hintStatic") : t("stale.hintServer")}</span>
-      </p>
+    <div className="pointer-events-none fixed inset-x-0 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-30 flex justify-center px-4 md:bottom-6">
+      <div
+        role="status"
+        data-notice="stale"
+        className={`pointer-events-auto flex w-full max-w-xl items-start gap-3 rounded-xl border py-3 ps-4 pe-1.5 text-sm text-fg shadow-[var(--elev-pop)] ${red ? "border-breaking/35 bg-breaking-soft" : "border-caution/35 bg-caution-soft"}`}
+      >
+        <Clock className={`mt-0.5 size-4 shrink-0 ${red ? "text-breaking" : "text-caution"}`} aria-hidden />
+        <p className="min-w-0 flex-1">
+          <strong className={red ? "text-breaking" : "text-caution"}>{t("stale.title", { age: formatAge(fresh.ageMs, lang) })}</strong>{" "}
+          <span className="text-muted">{IS_STATIC ? t("stale.hintStatic") : t("stale.hintServer")}</span>
+        </p>
+        <button
+          type="button"
+          onClick={() => setDismissed(fresh.level)}
+          aria-label={t("common.dismiss")}
+          className="-my-2.5 inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-muted transition-colors hover:text-fg"
+        >
+          <X className="size-4" aria-hidden />
+        </button>
+      </div>
     </div>
   );
 }

@@ -13,6 +13,7 @@ import { StaleNotice, StatusCard, StatusPill } from "./status-indicator";
 import { useStocksAvailable } from "./stocks";
 import { IS_STATIC, BASE_PATH } from "@/lib/client/mode";
 import { Notifications, ProfileMenu, SearchBox } from "./top-bar";
+import { useScrollerEdges } from "./use-scroller-edges";
 
 type NavItem = { href: string; key: I18nKey; icon: typeof House };
 
@@ -88,9 +89,10 @@ function PrimaryNav() {
 function CategoryNav() {
   const pathname = usePathname();
   const { t, lang } = useUi();
+  const [scrollerRef, scrollerStyle] = useScrollerEdges(`${pathname}|${lang}`);
   return (
     <nav aria-label={t("nav.categories")} className="border-b border-line">
-      <div className="no-scrollbar mx-auto max-w-[1320px] overflow-x-auto px-4 sm:px-6 lg:px-8">
+      <div ref={scrollerRef} style={scrollerStyle} className="no-scrollbar mx-auto max-w-[1320px] overflow-x-auto px-4 sm:px-6 lg:px-8">
         <ul className="flex w-max items-center gap-1 sm:gap-2">
           {PRIORITY_IDS.map((id) => {
             const href = categoryHref(id);
@@ -261,9 +263,9 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       {/* At least one screen tall: the footer starts below the fold, so it never jumps while pages load. */}
       <main id="content" className="mx-auto min-h-dvh w-full max-w-[1320px] flex-1 px-4 pb-10 pt-5 sm:px-6 md:pt-8 lg:px-8">
-        <StaleNotice />
         {children}
       </main>
+      <StaleNotice />
 
       <div className="pb-[calc(4.25rem+env(safe-area-inset-bottom))] md:pb-0">
         <Footer />

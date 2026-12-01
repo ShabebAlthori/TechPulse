@@ -100,4 +100,31 @@ describe("web edition ranking", () => {
     expect(afterReading.missed.map((s) => s.title.original)).not.toContain("Important from yesterday");
     expect(buildDashboard(all, ctx()).companies.find((c) => c.companyId === "nvidia")?.count).toBe(1);
   });
+
+  it("fills a quiet category with its most recent stories, marked as earlier", () => {
+    const saudi = [
+      story({ title: "Riyadh startup raises a seed round", hoursAgo: 110, categories: ["saudi"] }),
+      story({ title: "Saudi AI registrations rise", hoursAgo: 130, categories: ["saudi"] }),
+    ];
+    const d = buildDashboard([...stories, ...saudi], ctx());
+    const quiet = d.byCategory.find((c) => c.categoryId === "saudi")!;
+    expect(quiet.count).toBe(0);
+    expect(quiet.earlier).toBe(true);
+    expect(quiet.stories.map((s) => s.title.original)).toEqual(["Riyadh startup raises a seed round", "Saudi AI registrations rise"]);
+    // A busy category is unchanged, and a category with no stories at all stays empty.
+    const busy = d.byCategory.find((c) => c.categoryId === "business")!;
+    expect(busy.earlier).toBeUndefined();
+    expect(d.byCategory.find((c) => c.categoryId === "robotics")).toEqual({ categoryId: "robotics", count: 0, stories: [] });
+  });
+
+  it("gives quiet companies their most recent story, and none to busy ones", () => {
+    const amd = [
+      story({ title: "AMD earnings date set", hoursAgo: 150, companies: ["amd"] }),
+      story({ title: "AMD driver update", hoursAgo: 90, companies: ["amd"] }),
+    ];
+    const d = buildDashboard([...stories, ...amd], ctx());
+    expect(d.quietCompanies?.amd?.title.original).toBe("AMD driver update");
+    expect(d.quietCompanies?.nvidia).toBeUndefined(); // a story in the last 48 hours
+    expect(d.quietCompanies?.ibm).toBeUndefined(); // no story at all
+  });
 });

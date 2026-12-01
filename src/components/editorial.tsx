@@ -7,12 +7,13 @@ import { ArrowUpRight, BadgeCheck } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { markRead } from "@/lib/client/actions";
+import { sourceName } from "@/lib/shared/publisher";
 import type { Story } from "@/lib/shared/types";
 import { SourceLogo } from "./logos";
 import { StoryTime } from "./news-card";
 import { useUi } from "./providers";
 import { storyHeadline, storySummary } from "./story-text";
-import { BookmarkButton, CategoryBadge, OriginalLangTag, StoryImage, useShowImage, useStoryCategory } from "./story-visuals";
+import { BookmarkButton, CategoryBadge, OriginalLangTag, StoryImage, storySectionLabel, useShowImage, useStoryCategory } from "./story-visuals";
 
 /** Section heading with an optional hint and action, over a hairline rule. */
 export function SectionHeader({ id, title, hint, action, eyebrow, size = "md" }: { id?: string; title: string; hint?: string; action?: ReactNode; eyebrow?: string; size?: "md" | "lg" }) {
@@ -49,7 +50,7 @@ export function Kicker({ story, className = "" }: { story: Story; className?: st
   return (
     <div className={`flex flex-wrap items-center gap-x-3 gap-y-1 ${className}`}>
       {story.breaking && <span className="text-xs font-semibold text-breaking">{t("card.breaking")}</span>}
-      <CategoryBadge id={category} />
+      <CategoryBadge id={category} fallback={storySectionLabel(story, lang)} />
       {story.rumor && (
         <span className="text-xs font-medium text-caution" title={t("card.unconfirmedHint")}>
           {t("card.unconfirmed")}
@@ -66,14 +67,14 @@ export function Kicker({ story, className = "" }: { story: Story; className?: st
  * second line instead of cutting the name short. A container query, so it follows the column.
  */
 export function StoryMeta({ story, bookmark = true, className = "" }: { story: Story; bookmark?: boolean; className?: string }) {
-  const { t } = useUi();
+  const { t, lang } = useUi();
   return (
     <div className={`@container min-w-0 text-[13px] text-muted ${className}`}>
       <div className="flex flex-col gap-y-0.5 @min-[26rem]:flex-row @min-[26rem]:items-center @min-[26rem]:gap-x-2">
         <span className="flex min-w-0 items-center gap-2">
           <SourceLogo source={story.source} size={16} />
           <span className="min-w-0 truncate font-medium text-fg/90" dir="auto">
-            {story.source.name}
+            {sourceName(story.source.name, lang)}
           </span>
           {story.source.official && <BadgeCheck className="size-3.5 shrink-0 text-ok" aria-label={t("card.officialHint")} />}
         </span>
@@ -301,7 +302,7 @@ export function HeadlineList({ stories, numbered = false }: { stories: Story[]; 
               </a>
               <p className="mt-1 flex flex-wrap items-center gap-x-1.5 text-xs text-subtle">
                 <OriginalLangTag langs={[h.lang]} />
-                <span dir="auto">{s.source.name}</span>
+                <span dir="auto">{sourceName(s.source.name, lang)}</span>
                 <span aria-hidden>·</span>
                 <StoryTime story={s} />
               </p>

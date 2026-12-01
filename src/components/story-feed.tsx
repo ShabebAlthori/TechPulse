@@ -13,6 +13,7 @@ import { StoryCard } from "./story-card";
 import { categoryTint } from "./story-visuals";
 import { EmptyState, ErrorState, ListSkeleton, NewStoriesBanner } from "./states";
 import { useStatus } from "./use-data";
+import { useScrollerEdges } from "./use-scroller-edges";
 
 
 export interface FeedConfig {
@@ -137,6 +138,7 @@ export function StoryFeed(cfg: FeedConfig) {
   // The whole list in alphabetical order of the names shown (case-insensitive, per language).
   const collator = new Intl.Collator(lang === "ar" ? "ar" : "en", { sensitivity: "base" });
   const companyOptions = [...COMPANIES].sort((a, b) => collator.compare(a[lang], b[lang]));
+  const [chipsRef, chipsStyle] = useScrollerEdges(`${p.category}|${lang}`, '[aria-pressed="true"]');
   const filtered = p.category !== (cfg.category ?? "") || p.company !== (cfg.company ?? "") || p.range !== (cfg.defaultRange ?? "3d") || p.sort !== (cfg.defaultSort ?? "importance") || !p.group;
 
   return (
@@ -144,7 +146,7 @@ export function StoryFeed(cfg: FeedConfig) {
       {/* Filters */}
       <div className="mb-8 space-y-3">
         {categories.length > 0 && (
-          <div className="no-scrollbar -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0" role="toolbar" aria-label={t("filters.category")}>
+          <div ref={chipsRef} style={chipsStyle} className="no-scrollbar -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0" role="toolbar" aria-label={t("filters.category")}>
             <div className="flex w-max gap-1.5 sm:w-auto sm:flex-wrap">
               <button
                 type="button"

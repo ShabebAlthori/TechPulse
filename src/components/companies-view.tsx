@@ -4,6 +4,7 @@ import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import useSWR from "swr";
+import { formatRelative } from "@/lib/shared/format";
 import { COMPANY_TICKERS } from "@/lib/shared/stocks";
 import { COMPANIES, companyById, TRENDING_COMPANY_IDS } from "@/lib/shared/taxonomy";
 import type { DashboardResponse, Prefs } from "@/lib/shared/types";
@@ -89,7 +90,9 @@ export function CompaniesView() {
               <ul className="grid grid-cols-1 gap-x-10 border-t border-line md:grid-cols-2">
                 {g.list.map((c) => {
                   const n = counts?.[c.id] ?? 0;
-                  const top = latest.get(c.id);
+                  // Quiet companies show their most recent story, dated, instead of an empty line.
+                  const earlier = latest.get(c.id) ? null : (dash?.quietCompanies?.[c.id] ?? null);
+                  const top = latest.get(c.id) ?? earlier;
                   const h = top ? storyHeadline(top, lang) : null;
                   return (
                     <li key={c.id} className="border-b border-line">
@@ -107,7 +110,14 @@ export function CompaniesView() {
                             </span>
                             <span className={`shrink-0 font-mono text-xs tabular-nums ${n ? "text-muted" : "text-subtle"}`}>{t("companies.count", { n })}</span>
                           </span>
-                          {h ? (
+                          {h && earlier ? (
+                            <span className="mt-1 line-clamp-2 block text-sm leading-snug text-subtle">
+                              <span className="text-xs">{formatRelative(earlier.publishedAt ?? earlier.fetchedAt, lang, now)} · </span>
+                              <span lang={h.lang} dir={h.lang === "ar" ? "rtl" : "ltr"}>
+                                {h.text}
+                              </span>
+                            </span>
+                          ) : h ? (
                             <span lang={h.lang} dir={h.lang === "ar" ? "rtl" : "ltr"} className="mt-1 line-clamp-2 block text-sm leading-snug text-muted">
                               {h.text}
                             </span>

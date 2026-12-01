@@ -5,14 +5,15 @@ import Link from "next/link";
 import { useState } from "react";
 import { mutate } from "swr";
 import { formatDateTime, formatRelative } from "@/lib/shared/format";
+import { sourceName } from "@/lib/shared/publisher";
 import useSWR from "swr";
-import { companyById, EVENT_LABELS, PRIORITY_IDS, primaryCategory, SECTIONS } from "@/lib/shared/taxonomy";
+import { companyById, EVENT_LABELS, PRIORITY_IDS, storyCategory } from "@/lib/shared/taxonomy";
 import type { Lang, Prefs, Story } from "@/lib/shared/types";
 import { storyHeadline, storySummary } from "./story-text";
 import { useNow, useUi } from "./providers";
 import { markRead, saveStory } from "@/lib/client/actions";
 import { SourceLogo } from "./logos";
-import { CategoryBadge, OriginalLangTag } from "./story-visuals";
+import { CategoryBadge, OriginalLangTag, storySectionLabel } from "./story-visuals";
 
 const TIER_BARS = { minor: 1, standard: 2, notable: 3, major: 4 } as const;
 
@@ -122,10 +123,9 @@ export function StoryCard({
         ? t("card.summaryFeed")
         : t("card.noSummary");
 
-  // The story's highest category in the reader's priority order.
-  const primary = primaryCategory(story.categories, prefs?.categoryOrder ?? PRIORITY_IDS);
-  const sectionLabel = SECTIONS.find((s) => story.sections.includes(s.id) && s.id !== "business") ?? SECTIONS.find((s) => story.sections.includes(s.id));
-  const categoryText = primary ? undefined : sectionLabel?.[uiLang];
+  // The story's category (the AI's choice, else the highest in the reader's priority order) —
+  // the same label the editorial layouts show.
+  const primary = storyCategory(story.categories, prefs?.categoryOrder ?? PRIORITY_IDS, story.primaryCategory);
   const imageShown = variant !== "compact" && showImage && !!story.imageUrl && failedImage !== story.imageUrl;
   const businessEvent = ["acquisition", "earnings", "layoffs", "leadership", "partnership", "funding", "regulation", "security-incident", "outage", "delay", "pricing"].includes(story.eventType);
 
@@ -163,8 +163,7 @@ export function StoryCard({
                 {t("card.breaking")}
               </Chip>
             )}
-            {primary && <CategoryBadge id={primary} />}
-            {categoryText && <Chip>{categoryText}</Chip>}
+            <CategoryBadge id={primary} fallback={storySectionLabel(story, uiLang)} />
             {businessEvent && <Chip>{EVENT_LABELS[story.eventType][uiLang]}</Chip>}
             {view === uiLang && <OriginalLangTag langs={[headlineLang, summaryInfo?.lang]} />}
             {story.rumor && (
@@ -223,7 +222,7 @@ export function StoryCard({
             <span className="inline-flex items-center gap-1.5 font-medium text-fg/90">
               <SourceLogo source={story.source} />
               <span dir="auto" className="bidi-isolate">
-                {story.source.name}
+                {sourceName(story.source.name, uiLang)}
               </span>
               {story.source.official && <BadgeCheck className="size-3.5 text-ok" aria-label={t("card.officialHint")} />}
             </span>
@@ -258,23 +257,23 @@ export function StoryCard({
             </div>
           )}
 
-          {/* Actions */}
-          <div className="mt-3 flex flex-wrap items-center gap-1.5">
+          {/* Actions: the publisher link carries the weight; save and language are quiet. */}
+          <div className="mt-3 flex flex-wrap items-center gap-1">
             <a
               href={story.url}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => markRead(story.leadArticleId, story.url)}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-line px-3 text-xs font-medium text-fg transition-colors hover:bg-surface-2 sm:min-h-9"
+              className="me-1 inline-flex min-h-11 items-center gap-1.5 rounded-md bg-surface-2 px-3 text-xs font-medium text-fg ring-1 ring-inset ring-line transition-colors hover:bg-line sm:min-h-9"
             >
               <ExternalLink className="size-3.5 rtl:-scale-x-100" aria-hidden />
-              {t("card.readAt", { source: story.source.name })}
+              {t("card.readAt", { source: sourceName(story.source.name, uiLang) })}
             </a>
             <button
               type="button"
               onClick={toggleSave}
               aria-pressed={saved}
-              className={`inline-flex min-h-11 items-center gap-1.5 rounded-md border px-3 text-xs font-medium transition-colors hover:bg-surface-2 sm:min-h-9 ${saved ? "border-accent/50 text-accent" : "border-line text-fg"}`}
+              className={`inline-flex min-h-11 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium transition-colors hover:bg-surface-2 sm:min-h-9 ${saved ? "text-accent" : "text-muted hover:text-fg"}`}
             >
               {saved ? <BookmarkCheck className="size-3.5" aria-hidden /> : <Bookmark className="size-3.5" aria-hidden />}
               {saved ? t("card.saved") : t("card.save")}
@@ -284,7 +283,7 @@ export function StoryCard({
                 type="button"
                 onClick={() => setOverride({ ui: uiLang, view: otherLang })}
                 title={t("card.otherLangHint")}
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-line px-3 text-xs font-medium text-fg transition-colors hover:bg-surface-2 sm:min-h-9"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium text-muted transition-colors hover:bg-surface-2 hover:text-fg sm:min-h-9"
               >
                 <Languages className="size-3.5" aria-hidden />
                 <span lang={otherLang}>{otherLang === "ar" ? "العربية" : "English"}</span>
@@ -306,7 +305,7 @@ export function StoryCard({
                       <li key={c.articleId} className="text-sm">
                         <span className="font-medium text-fg">
                           <span dir="auto" className="bidi-isolate">
-                            {c.sourceName}
+                            {sourceName(c.sourceName, uiLang)}
                           </span>
                           {c.official && <BadgeCheck className="ms-1 inline size-3.5 text-ok" aria-label={t("card.officialHint")} />}
                         </span>

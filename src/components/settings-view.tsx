@@ -4,6 +4,7 @@ import { BadgeCheck, ChevronDown, ChevronUp } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import useSWR from "swr";
 import { formatDateTime, formatRelative } from "@/lib/shared/format";
+import { sourceName } from "@/lib/shared/publisher";
 import { categoryLabel, COMPANIES, MORE_TOPIC_IDS } from "@/lib/shared/taxonomy";
 import type { Prefs, SourceHealth } from "@/lib/shared/types";
 import { Segmented, Switch } from "./controls";
@@ -291,8 +292,8 @@ export function SettingsView() {
                 <li key={s.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 py-3">
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5">
-                      <a href={s.homepage} target="_blank" rel="noopener noreferrer" lang="en" className="font-medium text-fg hover:text-accent">
-                        {s.name}
+                      <a href={s.homepage} target="_blank" rel="noopener noreferrer" dir="auto" className="font-medium text-fg hover:text-accent">
+                        {sourceName(s.name, lang)}
                       </a>
                       {s.kind === "official" && (
                         <span className="inline-flex items-center gap-0.5 text-xs text-ok">

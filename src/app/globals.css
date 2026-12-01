@@ -20,6 +20,32 @@
  *  --accent-2           blue (links in technical panels, research items)
  *  --ok / --caution / --breaking  status colours
  */
+
+/*
+ * Stand-ins shown while Geist loads (font-display: swap): Arial and Courier New resized to Geist's
+ * average glyph width and line metrics (Next.js's capsize data), so text does not re-wrap or jump
+ * when the real font arrives. Liberation and Arimo/Cousine are their metric twins on Linux. Latin
+ * only, so Arabic text keeps its own fallbacks.
+ */
+@font-face {
+  font-family: "Geist Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo");
+  size-adjust: 104.76%;
+  ascent-override: 95.94%;
+  descent-override: 28.16%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-024F, U+1E00-1EFF, U+2000-206F, U+20A0-20CF, U+2100-214F;
+}
+
+@font-face {
+  font-family: "Geist Mono Fallback";
+  src: local("Courier New"), local("CourierNewPSMT"), local("Liberation Mono"), local("Cousine");
+  size-adjust: 99.98%;
+  ascent-override: 100.52%;
+  descent-override: 29.5%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-024F, U+1E00-1EFF, U+2000-206F, U+20A0-20CF, U+2100-214F;
+}
 :root {
   --bg: #fafaf9;
   --bg-2: #ffffff;
@@ -45,9 +71,9 @@
   --ok-soft: #e3f5ed;
   --scrim: rgba(11, 12, 16, 0.4);
   --elev-pop: 0 12px 32px -12px rgba(11, 12, 16, 0.18), 0 2px 6px -2px rgba(11, 12, 16, 0.08);
-  --font-en: "Geist Variable", "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-ar: "IBM Plex Sans Arabic", "Geist Variable", "Geist", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
-  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "IBM Plex Sans Arabic", monospace;
+  --font-en: "Geist Variable", "Geist", "Geist Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-ar: "IBM Plex Sans Arabic", "Geist Variable", "Geist", "Geist Fallback", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --font-mono: "Geist Mono Variable", "Geist Mono", "Geist Mono Fallback", ui-monospace, "SFMono-Regular", Menlo, Consolas, "IBM Plex Sans Arabic", monospace;
   color-scheme: light;
 }
 

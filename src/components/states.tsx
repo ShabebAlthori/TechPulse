@@ -63,6 +63,45 @@ export function ListSkeleton({ rows = 4 }: { rows?: number }) {
   );
 }
 
+/**
+ * Placeholder for a lead story with its side column (category pages), sized like the real layout
+ * so the sections below do not move when the stories arrive.
+ */
+export function LeadSkeleton() {
+  const { t } = useUi();
+  return (
+    <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]" aria-busy="true" aria-label={t("common.loading")}>
+      <div>
+        <div className="skeleton mb-5 aspect-[16/9] w-full rounded-lg sm:aspect-[2/1] lg:aspect-[16/9]" />
+        <div className="skeleton h-3 w-20" />
+        <div className="skeleton mt-4 h-8 w-11/12" />
+        <div className="skeleton mt-2 h-8 w-3/4" />
+        <div className="skeleton mt-4 h-4 w-full max-w-[62ch]" />
+        <div className="skeleton mt-2.5 h-4 w-full max-w-[62ch]" />
+        <div className="skeleton mt-2.5 h-4 w-2/3" />
+        <div className="skeleton mt-6 h-11 w-36 rounded-lg" />
+      </div>
+      <div className="border-t border-line pt-5 lg:border-s lg:border-t-0 lg:ps-8 lg:pt-0">
+        <div className="skeleton mb-5 h-3 w-24" />
+        <div className="rule-list">
+          {[0, 1, 2].map((i) => (
+            <div key={i} className="flex gap-4 py-4 first:pt-0">
+              <div className="min-w-0 flex-1">
+                <div className="skeleton h-3 w-16" />
+                <div className="skeleton mt-3 h-4 w-full" />
+                <div className="skeleton mt-2 h-4 w-4/5" />
+                <div className="skeleton mt-4 h-3 w-28" />
+                <div className="skeleton mt-2.5 h-3 w-24" />
+              </div>
+              <div className="skeleton mt-1 aspect-square w-20 shrink-0 rounded-lg sm:w-24" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function NewStoriesBanner({ onShow }: { onShow: () => void }) {
   const { t } = useUi();
   return (

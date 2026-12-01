@@ -8,6 +8,7 @@ import useSWR from "swr";
 import { markRead } from "@/lib/client/actions";
 import { IS_STATIC } from "@/lib/client/mode";
 import { formatRelative } from "@/lib/shared/format";
+import { sourceName } from "@/lib/shared/publisher";
 import type { StoriesResponse, Story } from "@/lib/shared/types";
 import { useNow, useUi } from "./providers";
 import { storyHeadline } from "./story-text";
@@ -245,7 +246,7 @@ export function Notifications() {
                         <span className="mt-0.5 block text-xs text-subtle">
                           <OriginalLangTag langs={[h.lang]} className="me-1.5" />
                           {s.breaking && <span className="font-semibold text-breaking">{t("card.breaking")} · </span>}
-                          <span dir="auto">{s.source.name}</span>
+                          <span dir="auto">{sourceName(s.source.name, lang)}</span>
                           {s.publishedAt && <> · {formatRelative(s.publishedAt, lang, now)}</>}
                         </span>
                       </span>

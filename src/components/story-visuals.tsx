@@ -4,7 +4,8 @@ import { Bookmark, Bot, BrainCircuit, BriefcaseBusiness, ChartColumn, CodeXml, G
 import { useState } from "react";
 import useSWR, { mutate } from "swr";
 import { saveStory } from "@/lib/client/actions";
-import { PRIORITY_IDS, shortCategoryLabel, storyCategory } from "@/lib/shared/taxonomy";
+import { sourceName } from "@/lib/shared/publisher";
+import { PRIORITY_IDS, SECTIONS, shortCategoryLabel, storyCategory } from "@/lib/shared/taxonomy";
 import type { Lang, Prefs, Story } from "@/lib/shared/types";
 import { useUi } from "./providers";
 
@@ -46,16 +47,26 @@ export function useStoryCategory(story: Story): string | undefined {
   return storyCategory(story.categories, prefs?.categoryOrder ?? PRIORITY_IDS, story.primaryCategory);
 }
 
-/** Category label: a small colour mark and the name. `tone="onImage"` for use over photos. */
-export function CategoryBadge({ id, className = "", tone = "default" }: { id: string | undefined; className?: string; tone?: "default" | "onImage" }) {
+/** The story's section ("Technology", "Gaming"): the label for stories no category fits. */
+export function storySectionLabel(story: Story, lang: Lang): string | undefined {
+  const section = SECTIONS.find((s) => story.sections.includes(s.id) && s.id !== "business") ?? SECTIONS.find((s) => story.sections.includes(s.id));
+  return section?.[lang];
+}
+
+/**
+ * Category label: a small colour mark and the name. `fallback` (usually the story's section) is
+ * shown with a neutral mark when no category fits, so every story carries a label.
+ * `tone="onImage"` for use over photos.
+ */
+export function CategoryBadge({ id, fallback, className = "", tone = "default" }: { id: string | undefined; fallback?: string; className?: string; tone?: "default" | "onImage" }) {
   const { lang } = useUi();
-  if (!id) return null;
-  const label = shortCategoryLabel(id)?.[lang];
+  const categoryText = id ? shortCategoryLabel(id)?.[lang] : undefined;
+  const label = categoryText ?? fallback;
   if (!label) return null;
   const tones = tone === "onImage" ? "rounded-md bg-black/60 px-2 py-0.5 text-white" : "text-muted";
   return (
     <span className={`inline-flex items-center gap-1.5 text-xs font-medium ${tones} ${className}`}>
-      <span className="size-1.5 shrink-0 rounded-full" style={{ background: categoryTint(id).mark }} aria-hidden />
+      <span className="size-1.5 shrink-0 rounded-full" style={{ background: categoryTint(categoryText ? id : undefined).mark }} aria-hidden />
       {label}
     </span>
   );
@@ -108,9 +119,10 @@ export function StoryImage({
   altLang?: Lang;
 }) {
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
+  const { lang } = useUi();
   const { data: prefs } = useSWR<Prefs>("/api/settings");
   const show = (prefs?.showImages ?? true) && story.imageUrl && failedUrl !== story.imageUrl;
-  if (!show) return <FallbackArt category={category} seed={story.id} label={story.source.name} className={className} />;
+  if (!show) return <FallbackArt category={category} seed={story.id} label={sourceName(story.source.name, lang)} className={className} />;
   return (
     // eslint-disable-next-line @next/next/no-img-element -- publisher-hosted images from many domains
     <img

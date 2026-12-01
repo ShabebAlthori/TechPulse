@@ -71,6 +71,7 @@ const en = {
   "dash.categories": "Your categories",
   "dash.categoriesHint": "In your priority order — last 48 hours. Change the order in Settings.",
   "dash.categoryEmpty": "No new stories",
+  "dash.categoryEarlier": "Nothing new in 48 hours. The most recent:",
   "settings.categories": "Your categories",
   "settings.categoriesHint": "Stories rank higher the higher their category is in this list. Switch a category off to stop boosting it — nothing is hidden.",
   "settings.moveUp": "Move up",
@@ -314,6 +315,9 @@ const en = {
   "stocks.down": "{name}, down {pct} percent",
   "stocks.flat": "{name}, unchanged",
   "stocks.delayed": "Delayed",
+  "stocks.open": "Market open",
+  "stocks.dayRange": "Day range",
+  "stocks.dayRangeLabel": "Today's range: {low} to {high}",
   "stocks.updated": "Updated {time}",
   "stocks.old": "Quotes are {age} old",
   "stocks.closed": "Market closed",
@@ -382,6 +386,7 @@ const en = {
   "report.coverage": "Covers",
   "report.notFound": "This report is no longer available.",
   "common.loading": "Loading…",
+  "common.dismiss": "Dismiss",
 } satisfies Record<string, Entry>;
 
 export type I18nKey = keyof typeof en;
@@ -458,6 +463,7 @@ const ar: Record<I18nKey, Entry> = {
   "dash.categories": "تصنيفاتك",
   "dash.categoriesHint": "مرتبة حسب أولوياتك — آخر 48 ساعة. يمكنك تغيير الترتيب من الإعدادات.",
   "dash.categoryEmpty": "لا أخبار جديدة",
+  "dash.categoryEarlier": "لا جديد خلال 48 ساعة. الأحدث:",
   "settings.categories": "تصنيفاتك",
   "settings.categoriesHint": "كلما ارتفع التصنيف في هذه القائمة ارتفعت أولوية أخباره. أوقف أي تصنيف لإلغاء أولويته، دون إخفاء أي خبر.",
   "settings.moveUp": "نقل للأعلى",
@@ -722,6 +728,9 @@ const ar: Record<I18nKey, Entry> = {
   "stocks.down": "{name}، انخفاض {pct} بالمئة",
   "stocks.flat": "{name}، دون تغيير",
   "stocks.delayed": "أسعار متأخرة",
+  "stocks.open": "السوق مفتوحة",
+  "stocks.dayRange": "نطاق اليوم",
+  "stocks.dayRangeLabel": "نطاق اليوم: من {low} إلى {high}",
   "stocks.updated": "آخر تحديث {time}",
   "stocks.old": "عمر الأسعار {age}",
   "stocks.closed": "السوق مغلقة",
@@ -790,6 +799,7 @@ const ar: Record<I18nKey, Entry> = {
   "report.coverage": "الفترة",
   "report.notFound": "لم يعد هذا التقرير متاحًا.",
   "common.loading": "جارٍ التحميل…",
+  "common.dismiss": "إغلاق",
 };
 
 const dictionaries: Record<Lang, Record<I18nKey, Entry>> = { en, ar };

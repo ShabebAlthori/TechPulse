@@ -50,6 +50,9 @@ export interface StockQuote {
   change: number;
   changePercent: number;
   previousClose: number;
+  /** Today's session so far (absent in files written before 30 Nov 2026, or when not reported). */
+  dayHigh?: number;
+  dayLow?: number;
   /** ISO 4217 code, e.g. "USD". */
   currency: string;
   marketState: MarketState;

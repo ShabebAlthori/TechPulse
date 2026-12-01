@@ -57,6 +57,8 @@ interface FinnhubQuote {
   d?: number | null; // change
   dp?: number | null; // percent change
   pc?: number; // previous close
+  h?: number; // day high
+  l?: number; // day low
   t?: number; // unix seconds
 }
 
@@ -97,6 +99,8 @@ export function toQuote(symbol: string, q: FinnhubQuote, marketState: MarketStat
     change: round(change, 4),
     changePercent: round(changePercent, 4),
     previousClose: round(previousClose, 4),
+    // The session's range, when reported and consistent with the price.
+    ...(Number(q.h) > 0 && Number(q.l) > 0 && Number(q.l) <= price && price <= Number(q.h) ? { dayHigh: round(Number(q.h), 4), dayLow: round(Number(q.l), 4) } : {}),
     currency: "USD",
     marketState: state,
     quoteTime: quoteMs ? new Date(quoteMs).toISOString() : null,

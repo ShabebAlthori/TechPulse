@@ -59,6 +59,12 @@ The first command writes the site to `out/`; the second refreshes feeds and writ
 
 ---
 
+## How I built it
+
+I designed TechPulse end to end: I chose the problem, defined the features and news sources, and made the architecture decisions (Next.js, SQLite, GitHub Actions and a static web edition on GitHub Pages). I also tested and deployed it. The code was written with **[Claude Code](https://claude.com/claude-code)** as my AI pair programmer, under my direction and review.
+
+---
+
 ## Contents
 
 1. [Quick start](#quick-start)

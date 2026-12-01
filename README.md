@@ -1,6 +1,6 @@
 # TechPulse · Stay Ahead
 
-A personal, bilingual (Arabic / English) technology, data and gaming news dashboard. It collects news from reputable publishers and official company newsrooms, removes duplicates and noise, groups coverage of the same event into one story, ranks stories by importance, and summarizes them in English and Arabic. A **Data Radar** follows releases, research and updates from data platforms, and a **Weekly Tech Report** is published every Sunday.
+A personal, bilingual (Arabic / English) technology, data and gaming news dashboard. It collects news from reputable publishers and official company newsrooms, removes duplicates and noise, groups coverage of the same event into one story, ranks stories by importance, and summarizes them in English and Arabic. A **Data Radar** follows releases, research and updates from data platforms, a **Weekly Tech Report** is published every Sunday, and an optional **Stocks** page shows delayed quotes for the companies you follow.
 
 It is built to answer, in one screen:
 
@@ -10,13 +10,14 @@ It is built to answer, in one screen:
 - Which announcements matter?
 - Which important stories did I miss?
 
-| English (dark) | Arabic (dark, RTL) |
+| English | Arabic (RTL) |
 | --- | --- |
-| ![Dashboard in English](docs/screenshots/dash-en-dark.jpg) | ![Dashboard in Arabic](docs/screenshots/dash-ar-dark.jpg) |
+| ![Home page in English, dark theme](docs/screenshots/dash-en-dark.jpg) | ![Home page in Arabic, dark theme](docs/screenshots/dash-ar-dark.jpg) |
 | ![Data Radar](docs/screenshots/radar-en-dark.jpg) | ![Weekly Tech Report in Arabic](docs/screenshots/report-ar-dark.jpg) |
-| ![Dashboard, light theme](docs/screenshots/dash-en-light.jpg) | <img src="docs/screenshots/mobile-dash-ar.jpg" alt="Mobile, Arabic" width="300"> |
+| ![Stocks page with delayed quotes and day ranges](docs/screenshots/stocks-en-dark.jpg) | ![Data & Analytics category page, light theme](docs/screenshots/category-en-light.jpg) |
+| ![Home page, light theme](docs/screenshots/dash-en-light.jpg) | <img src="docs/screenshots/mobile-dash-ar.jpg" alt="Home page on a phone, in Arabic" width="300"> |
 
-> The screenshots show real articles, releases and papers fetched on 25 Nov 2026 **without** an AI key configured. In that mode cards show the publisher's own excerpt and headlines stay in their original language. See [AI summaries](#ai-summaries--translation). Stories whose publisher supplies no image get abstract category artwork, never a stand-in photo.
+> Screenshots of the live web edition on 1 Dec 2026: real articles, releases, papers and delayed quotes, with summaries and Arabic translations from Gemini's free tier. Without an AI key, cards show the publisher's own excerpt and headlines stay in their original language (see [AI summaries](#ai-summaries--translation)). Stories whose publisher supplies no image get abstract category artwork, never a stand-in photo.
 
 ---
 
@@ -34,11 +35,11 @@ The web edition is a free, always-on copy of the dashboard hosted on GitHub Page
   2. On GitHub, open **Settings → Secrets and variables → Actions → New repository secret** and add it as `GEMINI_API_KEY`.
 
   The next run starts summarizing. Alternatively add `ANTHROPIC_API_KEY` for Claude (paid; used first if both are set). Without a key, the page shows the publishers' own excerpts.
-- **Stocks box (optional, free).** Delayed quotes for NVIDIA, Microsoft, Alphabet, Apple and Amazon on the home page, and a **Stocks** page for the followed companies with US-listed shares.
+- **Stocks (optional, free; switched on for the live site).** Delayed quotes for NVIDIA, Microsoft, Alphabet, Apple and Amazon on the home page, and a **Stocks** page for the followed companies with US-listed shares: price, change since the previous close (percent and dollars) and where the price sits in the day's range.
   1. Create a free key at <https://finnhub.io/register>.
-  2. Add it as the repository secret `FINNHUB_API_KEY` (same place as above).
+  2. On GitHub, open **Settings → Secrets and variables → Actions → New repository secret** and add it as `FINNHUB_API_KEY`. It has to be a *repository* secret on the **Secrets** tab, not a variable, an environment secret, or a Codespaces/Dependabot secret.
 
-  The key is used only by the workflow; the page reads the published `data/stocks.json`. Without a key, or while no quotes have been published, the Stocks box and every link to the Stocks page (Companies page, footer, menu) stay hidden; they appear with the first run after the secret is added. Data: [Finnhub](https://finnhub.io) free plan (60 API calls per minute; about 19 calls per run, US exchanges only, for personal use; see Finnhub's terms before using the data commercially). Quotes are published with each run, so they are up to about 15 minutes old. They are not financial advice. Saudi shares (e.g. Aramco, 2222.SR) are not included: no free data source that allows automated use covers the Saudi Exchange (Finnhub's free plan is US-only).
+  The key is used only by the workflow; the page reads the published `data/stocks.json`. Without a key, or while no quotes have been published, the Stocks box and every link to the Stocks page (Companies page, footer, menu) stay hidden; they appear with the first run after the secret is added. To confirm the workflow sees the key, open the latest run's log: the "Refresh feeds" step shows `FINNHUB_API_KEY: ***` (empty when the secret is missing). Data: [Finnhub](https://finnhub.io) free plan (60 API calls per minute; about 19 calls per run, US exchanges only, for personal use; see Finnhub's terms before using the data commercially). Quotes are published with each run, so they are up to about 15 minutes old. They are not financial advice. Electronic Arts (EA) gets no quote on the free plan. Saudi shares (e.g. Aramco, 2222.SR) are not included: no free data source that allows automated use covers the Saudi Exchange (Finnhub's free plan is US-only).
 - **Link previews.** Every page has its own title ("Search · TechPulse", translated in the tab when Arabic is selected), description, canonical URL and Open Graph / Twitter card tags with a 1200×630 share image (`public/og-image.png`, made from `scripts/share-image.html`).
 - **Visibility.** GitHub Pages sites from free accounts are public, so anyone with the link can open the page. It asks search engines not to index it. No keys or passwords are ever published.
 - **Manual update.** Open the **Actions** tab → **Web edition** → **Run workflow**.
@@ -145,9 +146,9 @@ npm start
 - **Lead story:** the most important story with its publisher photo, a large headline, summary, category, source, publication time and a **Read article** action; the next four leading stories sit beside it.
 - **Latest News:** an editorial feed rather than a grid of identical cards. Each story's format follows its importance: major stories with a photo get a large feature, others a row with a thumbnail, and stories without a useful photo stay text-only. Newest first, with your two highest-priority categories (by default Data & Analytics and AI) brought forward; no publisher fills more than two places.
 - **Daily Briefing** (beside the feed; first on phones): the leading story of each priority category in the last 24 hours, plus a *key takeaway* that is counted, not written.
-- **Company Watch:** Microsoft, Google, NVIDIA, AMD, Intel, Apple, Amazon, OpenAI, Anthropic, Databricks, Snowflake, Palantir, Oracle and IBM, ranked by **news activity** (stories in 48 hours) with each company's latest development. News only, never market data.
-- **Stocks:** below Company Watch, delayed quotes (▲/▼ percent change since the previous close) for NVDA, MSFT, GOOGL, AAPL and AMZN (`HOME_STOCK_SYMBOLS` in [`src/lib/shared/stocks.ts`](src/lib/shared/stocks.ts)), with the update time, "Market closed" and the last close outside trading hours, and the note "Delayed quotes, not financial advice." **View all** opens the Stocks page with the price and change of every followed company that has a ticker (`COMPANY_TICKERS`). Quotes come from Finnhub through the server/workflow only (`FINNHUB_API_KEY`); a failed or partial fetch keeps the last good quotes, older quotes are shown muted with their age, and the box is hidden when no quotes are available.
-- **Data Radar** timeline, a spotlight on your first category (Data & Analytics by default), your other categories as text columns, then the Weekly Tech Report, Key announcements and You might have missed.
+- **Company Watch:** Microsoft, Google, NVIDIA, AMD, Intel, Apple, Amazon, OpenAI, Anthropic, Databricks, Snowflake, Palantir, Oracle and IBM, ranked by **news activity** (stories in 48 hours) with each company's latest development. News only, never market data. On the Companies page, a company with nothing in 48 hours shows its most recent story with its date instead of an empty line.
+- **Stocks:** below Company Watch, the delayed price and ▲/▼ percent change since the previous close for NVDA, MSFT, GOOGL, AAPL and AMZN (`HOME_STOCK_SYMBOLS` in [`src/lib/shared/stocks.ts`](src/lib/shared/stocks.ts)), with the session ("Market open", "Market closed" with the last close, or "Outside regular hours"), the update time and the note "Delayed quotes, not financial advice." **View all** opens the Stocks page: every followed company that has a ticker (`COMPANY_TICKERS`) with its price, change in percent and dollars, and a bar showing where the price sits between the day's low and high. Quotes come from Finnhub through the server/workflow only (`FINNHUB_API_KEY`); a failed or partial fetch keeps the last good quotes, older quotes are shown muted with their age, and the box is hidden when no quotes are available.
+- **Data Radar** timeline, a spotlight on your first category (Data & Analytics by default), your other categories as text columns, then the Weekly Tech Report, Key announcements and You might have missed. A category with nothing new in 48 hours shows its most recent stories, marked as earlier, rather than an empty column.
 
 **Category pages** (`/category/<id>`)
 - One page for each of the eight categories (Data & Analytics, AI & Artificial Intelligence, Business & Financial Results, Programming & Open Source, Cybersecurity & Hacking, PC Hardware & Gaming, Saudi Technology & Startups, Robotics & Electronics): a short description, your priority rank, the category's lead stories and every story of the category with the usual filters. Data & Analytics also shows the Data Radar.
@@ -166,17 +167,17 @@ npm start
 **Reading experience**
 - Pages: Home, Latest News, Data Radar, Company Watch (and a page per company), Weekly Report, Saved Articles, the eight category pages, AI & Tech, Gaming, Stocks, Search and Settings.
 - Header: the logo, primary navigation, bilingual search (Arabic or English; press `/` to focus it), the last update time, an EN | ع switch, light/dark, notifications (breaking and major stories of the last 24 hours, with an unread count) and a profile menu. A second row links to the eight categories. There are no accounts: the profile menu explains where your settings and saved articles are kept.
-- Each card shows: headline (with the original headline whenever a translated or cleaned-up one is shown), a 2–4 sentence summary, category, source (official sources marked), **publication time** (absolute and relative), number of independent sources, an importance indicator, links to other coverage, a "Why it ranks here" breakdown, and the **retrieval time**. Each card can be flipped to its other-language version.
+- Each card shows: headline (with the original headline whenever a translated or cleaned-up one is shown), a 2–4 sentence summary, category (or its section, Technology or Gaming, when no category fits, so every story is labelled), source (official sources marked), **publication time** (absolute and relative), number of independent sources, an importance indicator, links to other coverage, a "Why it ranks here" breakdown, and the **retrieval time**. Each card can be flipped to its other-language version.
 - Filters: category, company, date (today, 24 h, 3/7/30 days, any time, custom range), sort by importance or newest, and "Group same story" on/off. Filters live in the URL, so switching language never loses the current page or filters.
 - Search in English or Arabic (full-text, prefix matching; Arabic company names and key terms also match English text).
-- Arabic is first-class: server-rendered `dir="rtl"` with no flash, IBM Plex Sans Arabic with generous line height, logical CSS properties throughout, Arabic plural rules, Western digits, isolated English fragments inside Arabic text.
-- **Design:** an editorial, minimal dark theme by default (background `#0B0C10`, secondary `#101218`, surface `#151821`, text `#F5F5F7` / `#9298A8`, purple `#8B72FF` used sparingly for active states, blue `#65A6FF`, green `#56D6A0`), with a matching light theme and an optional "system" setting. Every text colour meets WCAG AA contrast. Stories sit on the page, separated by hairlines and whitespace, instead of in cards; categories are marked with a small colour dot, not badges. Typography: Geist for the interface and headlines, Geist Mono for technical metadata (radar, tickers), IBM Plex Sans Arabic for Arabic. Motion is restrained and switched off when the system asks for reduced motion.
-- **Layout:** a compact sticky header with horizontal navigation and a category row on desktop; on tablets the primary navigation moves into a menu; phones get a single-column feed, bottom tabs and a menu drawer. In Arabic the whole layout mirrors.
-- **Logos:** company and project marks come from [Simple Icons](https://simpleicons.org) (CC0). Brands that are not there (Microsoft, Amazon, OpenAI, Nintendo and others) get a plain monogram. Publisher icons are the sites' own favicons.
+- Arabic is first-class: server-rendered `dir="rtl"` with no flash, IBM Plex Sans Arabic with generous line height, logical CSS properties throughout, Arabic plural rules, Western digits, isolated English fragments inside Arabic text. Publishers registered with both names, such as البوابة التقنية (AIT News), appear as "AIT News" in English and "البوابة التقنية" in Arabic.
+- **Design:** an editorial, minimal dark theme by default (background `#0B0C10`, secondary `#101218`, surface `#151821`, text `#F5F5F7` / `#9298A8`, purple `#8B72FF` used sparingly for active states, blue `#65A6FF`, green `#56D6A0`), with a matching light theme and an optional "system" setting. Every text colour meets WCAG AA contrast. Stories sit on the page, separated by hairlines and whitespace, instead of in cards; categories are marked with a small colour dot, not badges. Typography: Geist for the interface and headlines, Geist Mono for technical metadata (radar, tickers), IBM Plex Sans Arabic for Arabic. The web edition preloads the fonts, and until they arrive the text uses Arial and Courier New resized to Geist's metrics, so pages do not re-wrap or jump when the fonts load. Motion is restrained and switched off when the system asks for reduced motion.
+- **Layout:** a compact sticky header with horizontal navigation and a category row on desktop; on tablets the primary navigation moves into a menu; phones get a single-column feed, bottom tabs and a menu drawer. On phones, rows that scroll sideways fade at the edge and keep the selected item in view. In Arabic the whole layout mirrors. Loading placeholders match the size of what replaces them, so the page does not jump as content arrives.
+- **Logos:** company and project marks come from [Simple Icons](https://simpleicons.org) (CC0); wide wordmarks (Samsung, Sony, AMD and others) are drawn across the tile, or shown as a monogram where they would be too small to read. Brands that are not there (Microsoft, Amazon, OpenAI, Nintendo and others) get a plain monogram. Publisher icons are the sites' own favicons; for sites whose `favicon.ico` is blank or missing (TechCrunch, the GitHub Blog, Meta and others), the icon the site declares is used instead ([`src/lib/shared/publisher.ts`](src/lib/shared/publisher.ts)), with a letter tile if it fails to load.
 
 **Reliability**
 - Automatic refresh every 10–15 minutes (in-process scheduler with a database lock; optional standalone worker or external cron).
-- Last successful update time is always visible; failing sources are listed and their previously retrieved articles stay available.
+- Last successful update time is always visible; failing sources are listed and their previously retrieved articles stay available. When the data is late, a notice at the bottom of the screen says how old it is (it can be dismissed, and never pushes the page down).
 - Conditional requests (ETag / Last-Modified), timeouts, response size limits, exponential backoff and `Retry-After` handling.
 - Duplicate removal by canonical URL (tracking parameters stripped) and by feed GUID.
 
@@ -398,7 +399,7 @@ npm run typecheck
 npm run lint
 ```
 
-84 automated tests cover:
+163 automated tests (17 files) cover:
 
 - feed parsing (RSS 2.0, Atom, RDF, missing dates)
 - text cleanup (decimals, entities, tracking parameters)
@@ -413,15 +414,19 @@ npm run lint
 - the Claude, Gemini and Ollama clients against local mock servers
 - the web edition's in-browser ranking, filters, Arabic search, saved stories and dashboard
 - the priority categories: exact order, migration of older settings, priority-weighted ranking, category filters, the new topic rules, Arabic classification and exclusions, and the one-time re-tag of stored stories
+- quiet categories and companies (most recent stories marked as earlier), data freshness and the late-data rule
+- stock quotes: mapping Finnhub responses (including the day's range), partial and failed fetches, rate limits, and the key never appearing in a URL
+- Settings → Data export and import (untrusted files are checked)
+- publisher names in each language and the site-icon choices
 - a full pipeline run with a mocked network (cross-feed deduplication, clustering, an outage that preserves articles, rejection of a summary with an invented number, AI exclusion, dashboard and search)
 
-During development the app was also checked in a real browser (Playwright):
+During development the web edition was also checked in a real browser (Playwright), against a local copy served under the `/news-dashboard` base path like GitHub Pages:
 
-- every page in English and Arabic, light and dark, desktop and mobile
-- no console errors and no horizontal overflow
-- switching language keeps the URL and filters
-- saving, coverage links, Arabic search, per-card language switching
-- refresh rate limiting and cross-site request rejection
+- every page (22 routes) in English and Arabic, light and dark, at desktop and 375px phone width: status, direction, theme, page title, one heading, alt text, canonical URL and description, no console errors, no horizontal overflow, and layout shift below 0.1 (also with fonts arriving late)
+- accessibility: 44px touch targets on phones, a skip link first in the page, a visible focus ring
+- switching language keeps the URL and filters; saving, coverage links, Arabic search, per-card language switching
+- the custom 404 page, the Stocks links shown only once quotes exist, Settings export and import, and the installable app working offline
+- refresh rate limiting and cross-site request rejection (self-hosted version)
 
 ---
 
@@ -429,13 +434,17 @@ During development the app was also checked in a real browser (Playwright):
 
 ```
 src/
-  app/                    Pages (dashboard, latest, radar, report, technology, gaming, companies, search, saved,
-                          settings) and API routes (stories, dashboard, radar, report, settings, …)
-  components/             Client UI: app shell + top bar, dashboard (hero, briefing, news grid, trending
-                          companies), radar and report views, story card, feed + filters, settings
+  app/                    Pages (home, latest, radar, report, technology, gaming, companies, category/[id],
+                          stocks, search, saved, settings, the 404 page) and API routes (stories, dashboard,
+                          radar, report, stocks, settings, …)
+  components/             Client UI: app shell + top bar, home page (lead story, briefing, Company Watch,
+                          stocks), category, radar, report and stocks views, story card, feed + filters,
+                          settings, status and late-data notice
   lib/shared/             Client-safe code: taxonomy, i18n (en/ar), formatting, types, scoring, search,
                           rank.ts (ranking + dashboard builder, shared by server and web edition),
-                          schedule.ts (Live rule, report schedule), brand-marks.ts (Simple Icons, CC0)
+                          schedule.ts (Live rule, report schedule), brand-marks.ts (Simple Icons, CC0),
+                          publisher.ts (publisher names and icons), stocks.ts, seo.ts (titles, link
+                          previews), reader-data.ts (export/import)
   lib/client/             Web-edition data layer (static snapshot + browser storage) and shared actions
   lib/server/             Server-only code
     sources.ts            Feed registry (with reasons for exclusions)
@@ -443,15 +452,16 @@ src/
     feed-parser.ts text.ts
     classify.ts           Exclusion rules, categories, companies, events, significance
     cluster.ts scoring.ts Story grouping and importance
-    ai/                   Claude + Ollama providers, prompt, fact guard
+    ai/                   Claude, Gemini and Ollama providers, prompt, fact guard
     pipeline.ts           Refresh pipeline; scheduler.ts runs it on a timer
     queries.ts            Story listing, dashboard, search
     radar.ts              Data Radar sources, parsing and storage
     report.ts             Weekly Tech Report (built every Sunday from stored stories)
+    stocks.ts             Finnhub quotes (last good quotes kept in stocks.json)
   instrumentation.ts      Starts the scheduler with the server
   proxy.ts                Optional Basic auth
 scripts/                  refresh.ts (one-off), worker.ts (standalone scheduler),
-                          build-static.mjs + export-static.ts (web edition)
+                          build-static.mjs + export-static.ts (web edition), share-image.html (link preview)
 .github/workflows/        web-edition.yml (GitHub Pages, every ~15 minutes)
 tests/                    Vitest suites
 ```
@@ -464,4 +474,5 @@ tests/                    Vitest suites
 - **A source shows "Unavailable"**: the error is listed in Settings → Sources. The app retries with backoff, and that source's earlier articles stay visible.
 - **Arabic summaries missing**: check Settings → Summaries & translation for the provider status and the last error. Without a provider, Arabic summaries are intentionally unavailable.
 - **`better-sqlite3` build errors**: use Node 20.9+ on a platform with prebuilt binaries, or install a C++ toolchain (`python3 make g++`).
+- **Stocks box not showing on the web edition**: open the latest run in the **Actions** tab. If the "Refresh feeds" step shows `FINNHUB_API_KEY:` with nothing after it, the secret is missing or in the wrong place: it must be a repository secret under **Settings → Secrets and variables → Actions → Secrets**. Quotes appear with the next run after it is added.
 - **Behind a corporate HTTP proxy**: Node's built-in `fetch` ignores `HTTPS_PROXY` unless you set `NODE_USE_ENV_PROXY=1` (Node 22.21+).

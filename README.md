@@ -23,7 +23,7 @@ It is built to answer, in one screen:
 
 ## Web edition — open it, nothing to install
 
-**<https://shabebalthori.github.io/news-dashboard/>**
+**<https://shabebalthori.github.io/TechPulse/>**
 
 The web edition is a free, always-on copy of the dashboard hosted on GitHub Pages. Open it on a phone or a computer; there is nothing to install or run.
 
@@ -48,7 +48,7 @@ The web edition is a free, always-on copy of the dashboard hosted on GitHub Page
 To build the web edition yourself:
 
 ```bash
-BASE_PATH=/news-dashboard npm run build:static
+BASE_PATH=/TechPulse npm run build:static
 ```
 
 ```bash
@@ -326,7 +326,7 @@ All configuration is via environment variables (see [`.env.example`](.env.exampl
 | `AI_MAX_ARTICLES_PER_RUN` / `AI_DAILY_LIMIT` / `AI_CONCURRENCY` | `30` / `200` / `3` | Cost and throughput guards |
 | `FINNHUB_API_KEY` | — | Free Finnhub key for the Stocks box (server/CI only); without it the box is hidden |
 | `STOCKS_FILE` | `./data/stocks.json` | Where the last good quotes are kept (next to the database by default) |
-| `SITE_URL` | `http://localhost:3000` | Public address of the site including any base path (e.g. `https://<user>.github.io/news-dashboard`), used for canonical URLs and link previews. Set automatically by the workflow |
+| `SITE_URL` | `http://localhost:3000` | Public address of the site including any base path (e.g. `https://<user>.github.io/TechPulse`), used for canonical URLs and link previews. Set automatically by the workflow |
 | `STOCKS_ENABLED` | — | Static builds only: `true` when the workflow has a `FINNHUB_API_KEY` secret (set automatically; only this yes/no reaches the build) |
 | `DASHBOARD_USER` / `DASHBOARD_PASSWORD` | — | HTTP Basic auth for the whole app when both are set |
 
@@ -420,7 +420,7 @@ npm run lint
 - publisher names in each language and the site-icon choices
 - a full pipeline run with a mocked network (cross-feed deduplication, clustering, an outage that preserves articles, rejection of a summary with an invented number, AI exclusion, dashboard and search)
 
-During development the web edition was also checked in a real browser (Playwright), against a local copy served under the `/news-dashboard` base path like GitHub Pages:
+During development the web edition was also checked in a real browser (Playwright), against a local copy served under the `/TechPulse` base path like GitHub Pages:
 
 - every page (22 routes) in English and Arabic, light and dark, at desktop and 375px phone width: status, direction, theme, page title, one heading, alt text, canonical URL and description, no console errors, no horizontal overflow, and layout shift below 0.1 (also with fonts arriving late)
 - accessibility: 44px touch targets on phones, a skip link first in the page, a visible focus ring

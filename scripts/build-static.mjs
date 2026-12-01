@@ -1,5 +1,5 @@
 // Builds the static web edition into ./out (used by the GitHub Pages workflow).
-//   BASE_PATH=/news-dashboard SITE_URL=https://<user>.github.io/news-dashboard npm run build:static
+//   BASE_PATH=/TechPulse SITE_URL=https://<user>.github.io/TechPulse npm run build:static
 // Server-only entry points (API routes, auth proxy, scheduler) are set aside during the
 // build because a static site has no server, then restored.
 import { execSync } from "node:child_process";

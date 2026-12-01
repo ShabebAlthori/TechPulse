@@ -8,7 +8,7 @@ import fs from "node:fs";
 import { categoryLabel, companyById, PRIORITY_IDS, storyCategory } from "../src/lib/shared/taxonomy";
 import type { Snapshot, SnapshotStory } from "../src/lib/shared/types";
 
-const DEFAULT_URL = "https://shabebalthori.github.io/news-dashboard/data/snapshot.json";
+const DEFAULT_URL = "https://shabebalthori.github.io/TechPulse/data/snapshot.json";
 
 function arg(name: string): string | undefined {
   const i = process.argv.indexOf(`--${name}`);

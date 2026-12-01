@@ -22,12 +22,12 @@ function normalizeSiteUrl(raw: string | undefined): string | null {
 
 /**
  * Public address of the site root, base path included, e.g.
- * https://shabebalthori.github.io/news-dashboard. Set by the workflow (SITE_URL); builds without
+ * https://shabebalthori.github.io/TechPulse. Set by the workflow (SITE_URL); builds without
  * it (local tests) use localhost.
  */
 export const SITE_URL = normalizeSiteUrl(process.env.SITE_URL) ?? `http://localhost:3000${BASE_PATH}`;
 
-/** Absolute URL of a page, in the form the site serves it ("/search" → …/news-dashboard/search/). */
+/** Absolute URL of a page, in the form the site serves it ("/search" → …/TechPulse/search/). */
 export function absoluteUrl(path: string): string {
   const trimmed = path.replace(/\/+$/, "");
   if (!trimmed) return `${SITE_URL}/`;

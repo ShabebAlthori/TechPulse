@@ -126,12 +126,27 @@ jobs:
           wait=$(( due - $(date +%s) ))
           echo "Run started $started; next update due in ${wait}s"
           if [ "$wait" -gt 0 ]; then sleep "$wait"; fi
+      # A run that has waited more than 30 minutes without starting is stuck on GitHub's side
+      # (it happens: a dispatched run can stay "queued" with no jobs indefinitely). It is
+      # cancelled and not counted, so one stuck run cannot stop the updates. A normal run takes
+      # about 15 minutes, so a run waiting its turn is never older than that.
       - name: Queue the next update
         run: |
-          others=$(gh run list --workflow web-edition.yml --limit 20 --json databaseId,status \
-            --jq "[.[] | select(.databaseId != ${{ github.run_id }}) | select(.status != \"completed\")] | length")
-          if [ "$others" -gt 0 ]; then
-            echo "Another run is already queued or running ($others); not queuing a duplicate."
+          now=$(date +%s)
+          active=0
+          while read -r id status created; do
+            [ -z "$id" ] && continue
+            age=$(( now - $(date -d "$created" +%s) ))
+            if [ "$status" != "in_progress" ] && [ "$age" -gt 1800 ]; then
+              echo "Run $id has been $status for $(( age / 60 )) minutes without starting; cancelling it."
+              gh run cancel "$id" || gh api -X POST "repos/$GH_REPO/actions/runs/$id/force-cancel" || true
+            else
+              active=$(( active + 1 ))
+            fi
+          done < <(gh run list --workflow web-edition.yml --limit 20 --json databaseId,status,createdAt \
+            --jq ".[] | select(.databaseId != ${{ github.run_id }}) | select(.status != \"completed\") | \"\(.databaseId) \(.status) \(.createdAt)\"")
+          if [ "$active" -gt 0 ]; then
+            echo "Another run is already queued or running ($active); not queuing a duplicate."
           else
             gh workflow run web-edition.yml --ref "${{ github.ref_name }}"
             echo "Next update queued."

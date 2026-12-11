@@ -49,7 +49,7 @@ export function ThemeButton() {
       title={label}
       className="inline-flex size-11 items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface-2 hover:text-fg"
     >
-      <Icon className="size-[18px]" aria-hidden />
+      <Icon className="size-4" aria-hidden />
     </button>
   );
 }
@@ -125,7 +125,7 @@ export function Segmented<T extends string>({
           aria-checked={value === o.value}
           lang={o.lang}
           onClick={() => onChange(o.value)}
-          className={`min-h-10 rounded-md px-3.5 py-1.5 text-sm transition-colors ${value === o.value ? "bg-surface-2 font-medium text-fg" : "text-muted hover:text-fg"}`}
+          className={`min-h-10 rounded-md px-4 py-2 text-sm transition-colors ${value === o.value ? "bg-surface-2 font-medium text-fg" : "text-muted hover:text-fg"}`}
         >
           {o.label}
         </button>

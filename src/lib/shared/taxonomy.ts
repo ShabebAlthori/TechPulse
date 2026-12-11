@@ -76,24 +76,24 @@ export interface PriorityCategory {
 /** One-line description of each category (category pages). */
 export const CATEGORY_ABOUT: Record<string, { en: string; ar: string }> = {
   data: {
-    en: "Data platforms, analytics and BI, data engineering, and the databases underneath them.",
-    ar: "منصات البيانات والتحليلات وذكاء الأعمال وهندسة البيانات وقواعد البيانات التي تقوم عليها.",
+    en: "Data platforms, analytics and BI, data engineering, and the databases underneath them",
+    ar: "منصات البيانات والتحليلات وذكاء الأعمال وهندسة البيانات وقواعد البيانات التي تقوم عليها",
   },
-  ai: { en: "Models, research, products and policy across artificial intelligence.", ar: "النماذج والأبحاث والمنتجات والسياسات في عالم الذكاء الاصطناعي." },
+  ai: { en: "Models, research, products and policy across artificial intelligence", ar: "النماذج والأبحاث والمنتجات والسياسات في عالم الذكاء الاصطناعي" },
   business: {
-    en: "Earnings, deals, funding, leadership changes and strategy at technology companies.",
-    ar: "النتائج المالية والصفقات والتمويل وتغييرات القيادة واستراتيجيات شركات التقنية.",
+    en: "Earnings, deals, funding, leadership changes and strategy at technology companies",
+    ar: "النتائج المالية والصفقات والتمويل وتغييرات القيادة واستراتيجيات شركات التقنية",
   },
-  dev: { en: "Languages, frameworks, developer tools and open-source projects.", ar: "لغات البرمجة وأطر العمل وأدوات المطوّرين ومشاريع المصادر المفتوحة." },
-  security: { en: "Breaches, vulnerabilities, threat research and the tools that defend against them.", ar: "الاختراقات والثغرات وأبحاث التهديدات وأدوات الحماية منها." },
+  dev: { en: "Languages, frameworks, developer tools and open-source projects", ar: "لغات البرمجة وأطر العمل وأدوات المطوّرين ومشاريع المصادر المفتوحة" },
+  security: { en: "Breaches, vulnerabilities, threat research and the tools that defend against them", ar: "الاختراقات والثغرات وأبحاث التهديدات وأدوات الحماية منها" },
   "hardware-gaming": {
-    en: "CPUs, GPUs and PC hardware, consoles, games and the games industry.",
-    ar: "المعالجات وبطاقات الرسوميات وعتاد الحاسوب، والمنصات المنزلية والألعاب وصناعتها.",
+    en: "CPUs, GPUs and PC hardware, consoles, games and the games industry",
+    ar: "المعالجات وبطاقات الرسوميات وعتاد الحاسوب، والمنصات المنزلية والألعاب وصناعتها",
   },
-  saudi: { en: "Technology, startups and digital transformation in Saudi Arabia.", ar: "التقنية والشركات الناشئة والتحوّل الرقمي في المملكة العربية السعودية." },
+  saudi: { en: "Technology, startups and digital transformation in Saudi Arabia", ar: "التقنية والشركات الناشئة والتحوّل الرقمي في المملكة العربية السعودية" },
   robotics: {
-    en: "Robots, drones, autonomous machines and the electronics behind them.",
-    ar: "الروبوتات والطائرات المسيّرة والآلات ذاتية التشغيل والإلكترونيات التي تقف خلفها.",
+    en: "Robots, drones, autonomous machines and the electronics behind them",
+    ar: "الروبوتات والطائرات المسيّرة والآلات ذاتية التشغيل والإلكترونيات التي تقف خلفها",
   },
 };
 

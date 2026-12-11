@@ -84,7 +84,7 @@ export function Popover({
         role="dialog"
         aria-label={label}
         inert={!open}
-        className={`pop absolute end-0 top-[50px] z-50 ${width} max-w-[calc(100vw-24px)] max-md:fixed max-md:inset-x-3 max-md:top-14 max-md:w-auto max-md:max-w-none origin-top p-1.5 transition duration-150 ease-out rtl:origin-top-left ltr:origin-top-right ${
+        className={`pop absolute end-0 top-[50px] z-50 ${width} max-w-[calc(100vw-24px)] max-md:fixed max-md:inset-x-3 max-md:top-14 max-md:w-auto max-md:max-w-none origin-top p-2 transition duration-150 ease-out rtl:origin-top-left ltr:origin-top-right ${
           open ? "visible translate-y-0 scale-100 opacity-100" : "invisible -translate-y-1 scale-[0.98] opacity-0"
         }`}
       >
@@ -146,7 +146,7 @@ export function SearchBox({ className = "" }: { className?: string }) {
         dir="auto"
         className="peer h-10 w-full rounded-lg border border-line bg-surface pe-9 ps-9 text-sm text-fg transition-colors placeholder:text-subtle hover:border-line-strong focus:border-accent focus:outline-none"
       />
-      <kbd className="pointer-events-none absolute end-2.5 top-1/2 -translate-y-1/2 rounded border border-line px-1.5 font-mono text-[11px] leading-5 text-subtle peer-focus:hidden" aria-hidden>
+      <kbd className="pointer-events-none absolute end-2.5 top-1/2 -translate-y-1/2 rounded border border-line px-2 font-mono text-[11px] leading-5 text-subtle peer-focus:hidden" aria-hidden>
         /
       </kbd>
     </form>
@@ -206,7 +206,7 @@ export function Notifications() {
           writeSeen(Date.now());
         }
       }}
-      trigger={<Bell className="size-[18px]" aria-hidden />}
+      trigger={<Bell className="size-4" aria-hidden />}
       badge={
         unseen > 0 ? (
           // A quiet unread mark; the number is read out to screen readers and listed in the panel.
@@ -218,12 +218,12 @@ export function Notifications() {
     >
       {() => (
         <div>
-          <div className="px-2.5 pb-2 pt-1.5">
+          <div className="px-3 pb-2 pt-2">
             <p className="font-medium text-fg">{t("top.notifications")}</p>
             <p className="text-xs text-muted">{t("top.notifHint")}</p>
           </div>
           {alerts.length === 0 ? (
-            <p className="px-2.5 py-6 text-center text-sm text-muted">{t("top.notifEmpty")}</p>
+            <p className="px-3 py-6 text-center text-sm text-muted">{t("top.notifEmpty")}</p>
           ) : (
             <ul className="max-h-[60vh] space-y-0.5 overflow-y-auto">
               {alerts.map((s) => {
@@ -236,7 +236,7 @@ export function Notifications() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => markRead(s.leadArticleId, s.url)}
-                      className="flex gap-3 rounded-lg px-2.5 py-2 transition-colors hover:bg-surface-2"
+                      className="flex gap-3 rounded-lg px-3 py-2 transition-colors hover:bg-surface-2"
                     >
                       <span className={`mt-2 size-2 shrink-0 rounded-full ${s.breaking ? "bg-breaking" : fresh ? "bg-brand" : "bg-line-strong"}`} aria-hidden />
                       <span className="min-w-0">
@@ -244,7 +244,7 @@ export function Notifications() {
                           {h.text}
                         </span>
                         <span className="mt-0.5 block text-xs text-subtle">
-                          <OriginalLangTag langs={[h.lang]} className="me-1.5" />
+                          <OriginalLangTag langs={[h.lang]} className="me-2" />
                           {s.breaking && <span className="font-semibold text-breaking">{t("card.breaking")} · </span>}
                           <span dir="auto">{sourceName(s.source.name, lang)}</span>
                           {s.publishedAt && <> · {formatRelative(s.publishedAt, lang, now)}</>}
@@ -283,14 +283,14 @@ export function ProfileMenu() {
     >
       {(close) => (
         <div>
-          <div className="px-2.5 pb-2.5 pt-1.5">
+          <div className="px-3 pb-3 pt-2">
             <p className="font-medium text-fg">{t("top.profileTitle")}</p>
             <p className="mt-0.5 text-xs leading-5 text-muted">{IS_STATIC ? t("top.profileNoteStatic") : t("top.profileNoteServer")}</p>
           </div>
-          <ul className="border-t border-line pt-1.5">
+          <ul className="border-t border-line pt-2">
             {links.map(({ href, label, icon: Icon }) => (
               <li key={href}>
-                <Link href={href} onClick={close} className="flex min-h-10 items-center gap-3 rounded-lg px-2.5 py-2 text-sm text-fg transition-colors hover:bg-surface-2">
+                <Link href={href} onClick={close} className="flex min-h-10 items-center gap-3 rounded-lg px-3 py-2 text-sm text-fg transition-colors hover:bg-surface-2">
                   <Icon className="size-4 text-muted" aria-hidden />
                   {label}
                 </Link>

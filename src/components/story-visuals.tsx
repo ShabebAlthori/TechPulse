@@ -65,7 +65,7 @@ export function CategoryBadge({ id, fallback, className = "", tone = "default" }
   if (!label) return null;
   const tones = tone === "onImage" ? "rounded-md bg-black/60 px-2 py-0.5 text-white" : "text-muted";
   return (
-    <span className={`inline-flex items-center gap-1.5 text-xs font-medium ${tones} ${className}`}>
+    <span className={`inline-flex items-center gap-2 text-xs font-medium ${tones} ${className}`}>
       <span className="size-1.5 shrink-0 rounded-full" style={{ background: categoryTint(categoryText ? id : undefined).mark }} aria-hidden />
       {label}
     </span>
@@ -146,7 +146,7 @@ export function OriginalLangTag({ langs, tone = "default", className = "" }: { l
   if (!langs.some((l) => l && l !== lang)) return null;
   const tones = tone === "onImage" ? "border-white/25 bg-black/60 text-white/90" : "border-line text-subtle";
   return (
-    <span title={t("card.originalLangHint")} className={`inline-flex shrink-0 items-center whitespace-nowrap rounded border px-1.5 py-px text-[11px] font-medium leading-4 ${tones} ${className}`}>
+    <span title={t("card.originalLangHint")} className={`inline-flex shrink-0 items-center whitespace-nowrap rounded border px-2 py-px text-[11px] font-medium leading-4 ${tones} ${className}`}>
       {t("card.originalLang")}
     </span>
   );
@@ -183,7 +183,7 @@ export function BookmarkButton({ story, className = "", tone = "default" }: { st
       title={saved ? t("card.saved") : t("card.save")}
       className={`inline-flex size-11 shrink-0 items-center justify-center rounded-lg transition-colors ${tones} ${className}`}
     >
-      <Bookmark className={`size-[18px] ${saved ? "fill-current" : ""}`} aria-hidden />
+      <Bookmark className={`size-4 ${saved ? "fill-current" : ""}`} aria-hidden />
     </button>
   );
 }

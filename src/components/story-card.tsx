@@ -22,7 +22,7 @@ export function ImportanceMeter({ story }: { story: Story }) {
   const { t } = useUi();
   const filled = TIER_BARS[story.tier];
   return (
-    <span className="inline-flex items-center gap-1.5 text-xs text-subtle" title={`${t("importance.label")}: ${story.importance}/100`}>
+    <span className="inline-flex items-center gap-2 text-xs text-subtle" title={`${t("importance.label")}: ${story.importance}/100`}>
       <span className="inline-flex items-end gap-0.5" aria-hidden>
         {[1, 2, 3, 4].map((i) => (
           <span key={i} className={`w-[3px] rounded-sm ${i <= filled ? "bg-accent" : "bg-line-strong"}`} style={{ height: 3 + i * 2.5 }} />
@@ -60,7 +60,7 @@ function Breakdown({ story }: { story: Story }) {
     [t("breakdown.relevance"), story.breakdown.relevance],
   ];
   return (
-    <dl className="grid gap-1.5 text-xs">
+    <dl className="grid gap-2 text-xs">
       {rows.map(([label, value]) => (
         <div key={label} className="grid grid-cols-[minmax(0,1fr)_96px_32px] items-center gap-2">
           <dt className="text-muted">{label}</dt>
@@ -76,7 +76,7 @@ function Breakdown({ story }: { story: Story }) {
           <dd className="tabular-nums">−{story.breakdown.penalties}</dd>
         </div>
       )}
-      <div className="flex justify-between gap-2 border-t border-line pt-1.5 font-medium text-fg">
+      <div className="flex justify-between gap-2 border-t border-line pt-2 font-medium text-fg">
         <dt>{t("importance.label")}</dt>
         <dd className="tabular-nums">{story.importance}/100</dd>
       </div>
@@ -141,7 +141,7 @@ export function StoryCard({
 
   const headingClass =
     variant === "lead"
-      ? "text-2xl sm:text-[28px] font-medium leading-[1.2] tracking-[-0.02em]"
+      ? "text-2xl sm:text-[28px] font-medium leading-[1.2]"
       : variant === "compact"
         ? "text-[15px] font-medium leading-snug"
         : "text-[17px] sm:text-xl font-medium leading-snug";
@@ -203,7 +203,7 @@ export function StoryCard({
 
           {/* Summary */}
           {variant !== "compact" && (
-            <div className="mt-2.5">
+            <div className="mt-3">
               {summary ? (
                 <p
                   lang={summaryLang}
@@ -215,13 +215,13 @@ export function StoryCard({
               ) : (
                 <p className="text-sm text-subtle">{t("card.noSummary")}</p>
               )}
-              {summaryNote && <p className="mt-1.5 text-xs text-subtle">{summaryNote}</p>}
+              {summaryNote && <p className="mt-2 text-xs text-subtle">{summaryNote}</p>}
             </div>
           )}
 
           {/* Meta */}
           <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-muted">
-            <span className="inline-flex items-center gap-1.5 font-medium text-fg/90">
+            <span className="inline-flex items-center gap-2 font-medium text-fg">
               <SourceLogo source={story.source} />
               <span dir="auto" className="bidi-isolate">
                 {sourceName(story.source.name, uiLang)}
@@ -242,7 +242,7 @@ export function StoryCard({
           </div>
 
           {story.companies.length > 0 && variant !== "compact" && (
-            <div className="mt-1.5 flex flex-wrap items-center gap-x-1 text-xs text-subtle">
+            <div className="mt-2 flex flex-wrap items-center gap-x-1 text-xs text-subtle">
               {story.companies.slice(0, 4).map((id, i) => {
                 const c = companyById(id);
                 if (!c) return null;
@@ -266,7 +266,7 @@ export function StoryCard({
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => markRead(story.leadArticleId, story.url)}
-              className="me-1 inline-flex min-h-11 items-center gap-1.5 rounded-md bg-surface-2 px-3 text-xs font-medium text-fg ring-1 ring-inset ring-line transition-colors hover:bg-line sm:min-h-9"
+              className="me-1 inline-flex min-h-11 items-center gap-2 rounded-lg bg-surface-2 px-3 text-xs font-medium text-fg ring-1 ring-inset ring-line transition-colors hover:bg-line sm:min-h-9"
             >
               <ExternalLink className="size-4 rtl:-scale-x-100" aria-hidden />
               {t("card.readAt", { source: sourceName(story.source.name, uiLang) })}
@@ -275,7 +275,7 @@ export function StoryCard({
               type="button"
               onClick={toggleSave}
               aria-pressed={saved}
-              className={`inline-flex min-h-11 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium transition-colors hover:bg-surface-2 sm:min-h-9 ${saved ? "text-accent" : "text-muted hover:text-fg"}`}
+              className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-xs font-medium transition-colors hover:bg-surface-2 sm:min-h-9 ${saved ? "text-accent" : "text-muted hover:text-fg"}`}
             >
               {saved ? <BookmarkCheck className="size-4" aria-hidden /> : <Bookmark className="size-4" aria-hidden />}
               {saved ? t("card.saved") : t("card.save")}
@@ -285,7 +285,7 @@ export function StoryCard({
                 type="button"
                 onClick={() => setOverride({ ui: uiLang, view: otherLang })}
                 title={t("card.otherLangHint")}
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium text-muted transition-colors hover:bg-surface-2 hover:text-fg sm:min-h-9"
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-xs font-medium text-muted transition-colors hover:bg-surface-2 hover:text-fg sm:min-h-9"
               >
                 <Languages className="size-4" aria-hidden />
                 <span lang={otherLang}>{otherLang === "ar" ? "العربية" : "English"}</span>
@@ -371,8 +371,8 @@ export function StoryCard({
               onError={() => setFailedImage(imageSrc)}
               className={
                 variant === "lead"
-                  ? "zoom-img aspect-[16/9] max-h-48 w-full object-cover sm:max-h-64 md:aspect-[16/10] md:size-full md:max-h-none"
-                  : "zoom-img aspect-[16/9] max-h-44 w-full object-cover sm:aspect-[4/3] sm:max-h-none"
+                  ? "aspect-[16/9] max-h-48 w-full object-cover sm:max-h-64 md:aspect-[16/10] md:size-full md:max-h-none"
+                  : "aspect-[16/9] max-h-44 w-full object-cover sm:aspect-[4/3] sm:max-h-none"
               }
             />
           </a>

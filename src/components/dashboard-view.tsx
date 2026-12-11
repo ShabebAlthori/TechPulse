@@ -28,7 +28,7 @@ function RailHeader({ id, title, hint, action }: { id: string; title: string; hi
         </h2>
         {hint && <p className="mt-0.5 text-[13px] text-subtle">{hint}</p>}
       </div>
-      {action && <div className="-mt-2.5 shrink-0">{action}</div>}
+      {action && <div className="-mt-3 shrink-0">{action}</div>}
     </div>
   );
 }
@@ -105,7 +105,7 @@ function CompanyWatch({ companies }: { companies: CompanyPulse[] }) {
             const label = `${name}: ${t("trending.count", { n: c.count })}`;
             return (
               <li key={c.companyId}>
-                <Link href={`/companies?co=${c.companyId}`} title={label} aria-label={label} className="block rounded-lg p-1.5 opacity-70 transition-opacity hover:opacity-100">
+                <Link href={`/companies?co=${c.companyId}`} title={label} aria-label={label} className="block rounded-lg p-2 opacity-70 transition-opacity hover:opacity-100">
                   <CompanyLogo id={c.companyId} size={32} />
                 </Link>
               </li>

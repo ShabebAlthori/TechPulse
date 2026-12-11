@@ -25,12 +25,12 @@ export function NotFoundView() {
   return (
     <section aria-labelledby="not-found-title" className="mx-auto flex max-w-xl flex-col items-center py-14 text-center sm:py-24">
       <p className="eyebrow">{t("notFound.eyebrow")}</p>
-      <h1 id="not-found-title" className="mt-3 text-[28px] font-medium leading-tight tracking-[-0.025em] text-fg sm:text-[44px]">
+      <h1 id="not-found-title" className="mt-3 text-[28px] font-medium leading-tight text-fg sm:text-[44px] sm:tracking-[-0.02em]">
         {t("notFound.title")}
       </h1>
       <p className="mt-3 max-w-md text-[15px] text-muted sm:text-base">{t("notFound.body")}</p>
       {path && (
-        <p className="mt-5 max-w-full truncate rounded-md border border-line px-2.5 py-1 font-mono text-xs text-subtle" dir="ltr">
+        <p className="mt-5 max-w-full truncate rounded-md border border-line px-3 py-1 font-mono text-xs text-subtle" dir="ltr">
           {path}
         </p>
       )}

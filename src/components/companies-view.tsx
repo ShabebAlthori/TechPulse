@@ -36,7 +36,7 @@ export function CompaniesView() {
   if (company) {
     return (
       <>
-        <Link href="/companies" className="-mt-2 mb-4 inline-flex min-h-11 items-center gap-1.5 text-sm text-muted hover:text-fg">
+        <Link href="/companies" className="-mt-2 mb-4 inline-flex min-h-11 items-center gap-2 text-sm text-muted hover:text-fg">
           <ArrowLeft className="size-4 rtl:-scale-x-100" aria-hidden />
           {t("companies.back")}
         </Link>
@@ -72,7 +72,7 @@ export function CompaniesView() {
         subtitle={stocks ? t("watch.pageHint") : t("watch.pageHintNoStocks")}
         actions={
           stocks ? (
-            <Link href="/stocks" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line px-3.5 text-sm text-fg hover:bg-surface-2">
+            <Link href="/stocks" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line px-4 text-sm text-fg hover:bg-surface-2">
               {t("nav.stocks")}
             </Link>
           ) : undefined

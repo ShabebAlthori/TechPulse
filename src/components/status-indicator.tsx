@@ -83,7 +83,7 @@ export function StaleNotice() {
       <div
         role="status"
         data-notice="stale"
-        className={`pointer-events-auto flex w-full max-w-xl items-start gap-3 rounded-xl border py-3 ps-4 pe-1.5 text-sm text-fg shadow-[var(--elev-pop)] ${red ? "border-breaking/35 bg-breaking-soft" : "border-caution/35 bg-caution-soft"}`}
+        className={`pointer-events-auto flex w-full max-w-xl items-start gap-3 rounded-xl border py-3 ps-4 pe-2 text-sm text-fg shadow-[var(--elev-pop)] ${red ? "border-breaking/35 bg-breaking-soft" : "border-caution/35 bg-caution-soft"}`}
       >
         <Clock className={`mt-0.5 size-4 shrink-0 ${red ? "text-breaking" : "text-caution"}`} aria-hidden />
         <p className="min-w-0 flex-1">
@@ -94,7 +94,7 @@ export function StaleNotice() {
           type="button"
           onClick={() => setDismissed(fresh.level)}
           aria-label={t("common.dismiss")}
-          className="-my-2.5 inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-muted transition-colors hover:text-fg"
+          className="-my-3 inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-muted transition-colors hover:text-fg"
         >
           <X className="size-4" aria-hidden />
         </button>
@@ -124,7 +124,7 @@ export function StatusCard({ rail = false }: { rail?: boolean }) {
       title={label}
       className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface-2 hover:text-fg disabled:opacity-60"
     >
-      <RefreshCw className={`size-[18px] ${running ? "animate-spin" : ""}`} aria-hidden />
+      <RefreshCw className={`size-4 ${running ? "animate-spin" : ""}`} aria-hidden />
     </button>
   );
 
@@ -141,7 +141,7 @@ export function StatusCard({ rail = false }: { rail?: boolean }) {
   }
 
   return (
-    <div className="rounded-lg border border-line bg-surface px-3.5 py-3">
+    <div className="rounded-lg border border-line bg-surface px-4 py-3">
       <div className="flex items-center gap-3">
         <span className={`size-2.5 shrink-0 rounded-full ${dot}`} aria-hidden />
         <div className="min-w-0 flex-1 leading-tight" aria-live="polite" title={exact}>
@@ -173,7 +173,7 @@ export function StatusPill() {
     <Popover
       label={`${t("status.lastUpdated")}: ${short}`}
       width="w-[300px]"
-      triggerClassName="gap-2 px-2.5 text-[13px] text-muted hover:text-fg"
+      triggerClassName="gap-2 px-3 text-[13px] text-muted hover:text-fg"
       trigger={
         <>
           <PulseMark className={dot.replace(/\bbg-/g, "text-")} />

@@ -49,7 +49,7 @@ export function SearchView() {
         <label htmlFor="search-input" className="sr-only">
           {t("search.label")}
         </label>
-        <Search className="pointer-events-none absolute start-3.5 top-1/2 size-[18px] -translate-y-1/2 text-subtle" aria-hidden />
+        <Search className="pointer-events-none absolute start-3.5 top-1/2 size-4 -translate-y-1/2 text-subtle" aria-hidden />
         <input
           ref={inputRef}
           id="search-input"

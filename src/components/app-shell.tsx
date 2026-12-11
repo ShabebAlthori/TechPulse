@@ -70,7 +70,7 @@ function PrimaryNav() {
             <li key={href}>
               <Link href={href} aria-current={active ? "page" : undefined} title={t(key)} className="group inline-flex h-11 items-center px-0.5">
                 <span
-                  className={`whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm transition-colors ${
+                  className={`whitespace-nowrap rounded-lg px-2 py-2 text-sm xl:px-3 transition-colors ${
                     active ? "bg-surface-2 font-medium text-fg" : "text-muted group-hover:text-fg"
                   }`}
                 >
@@ -233,7 +233,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             </Suspense>
             <span className="xl:hidden">
               <IconLink href="/search" label={t("nav.search")}>
-                <Search className="size-[18px]" aria-hidden />
+                <Search className="size-4" aria-hidden />
               </IconLink>
             </span>
             <span className="hidden lg:block">
@@ -254,7 +254,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               aria-label={t("nav.menu")}
               aria-expanded={drawerOpen}
             >
-              <Menu className="size-[18px]" aria-hidden />
+              <Menu className="size-4" aria-hidden />
             </button>
           </div>
         </div>
@@ -283,7 +283,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   aria-current={active ? "page" : undefined}
                   className={`flex min-h-14 flex-col items-center justify-center gap-1 px-1 text-xs leading-none ${active ? "font-medium text-fg" : "text-subtle"}`}
                 >
-                  <Icon className={`size-[18px] ${active ? "text-accent" : ""}`} aria-hidden />
+                  <Icon className={`size-4 ${active ? "text-accent" : ""}`} aria-hidden />
                   <span className="max-w-full truncate">{t(`tab.${href}` as I18nKey)}</span>
                 </Link>
               </li>
@@ -309,7 +309,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <div className="flex h-14 items-center justify-between border-b border-line px-4">
             <Brand tagline={false} onNavigate={() => setDrawerOpen(false)} />
             <button type="button" onClick={() => setDrawerOpen(false)} className="inline-flex size-11 items-center justify-center rounded-lg hover:bg-surface-2" aria-label={t("nav.close")}>
-              <X className="size-[18px]" aria-hidden />
+              <X className="size-4" aria-hidden />
             </button>
           </div>
           <div className="flex-1 space-y-6 overflow-y-auto px-3 py-4">
@@ -325,7 +325,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                         aria-current={active ? "page" : undefined}
                         className={`flex h-11 items-center gap-3 rounded-lg px-3 text-[15px] ${active ? "bg-surface-2 font-medium text-fg" : "text-muted hover:bg-surface-2 hover:text-fg"}`}
                       >
-                        <Icon className={`size-[18px] ${active ? "text-accent" : ""}`} aria-hidden />
+                        <Icon className={`size-4 ${active ? "text-accent" : ""}`} aria-hidden />
                         {t(key)}
                       </Link>
                     </li>

@@ -136,7 +136,7 @@ export function SettingsView() {
                   />
                 </div>
               )}
-              <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
+              <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
                 <dt className="text-muted">{t("settings.lastUpdate")}</dt>
                 <dd className="text-fg">{status?.lastSuccessAt ? formatDateTime(status.lastSuccessAt, lang, now) : "—"}</dd>
                 <dt className="text-muted">{t("settings.nextUpdate")}</dt>
@@ -172,7 +172,7 @@ export function SettingsView() {
                         type="button"
                         onClick={() => save({ categoryOrder: move(prefs.categoryOrder, i, -1) })}
                         disabled={i === 0}
-                        className="inline-flex size-11 items-center justify-center rounded-md text-muted hover:bg-surface-2 hover:text-fg disabled:opacity-30"
+                        className="inline-flex size-11 items-center justify-center rounded-lg text-muted hover:bg-surface-2 hover:text-fg disabled:opacity-30"
                         aria-label={`${t("settings.moveUp")}: ${label?.[lang] ?? id}`}
                         title={t("settings.moveUp")}
                       >
@@ -182,7 +182,7 @@ export function SettingsView() {
                         type="button"
                         onClick={() => save({ categoryOrder: move(prefs.categoryOrder, i, 1) })}
                         disabled={i === prefs.categoryOrder.length - 1}
-                        className="inline-flex size-11 items-center justify-center rounded-md text-muted hover:bg-surface-2 hover:text-fg disabled:opacity-30"
+                        className="inline-flex size-11 items-center justify-center rounded-lg text-muted hover:bg-surface-2 hover:text-fg disabled:opacity-30"
                         aria-label={`${t("settings.moveDown")}: ${label?.[lang] ?? id}`}
                         title={t("settings.moveDown")}
                       >
@@ -204,7 +204,7 @@ export function SettingsView() {
               </ol>
               <h3 className="mb-1 mt-4 text-sm font-medium text-muted">{t("settings.moreTopics")}</h3>
               <p className="mb-2 text-xs text-subtle">{t("settings.moreTopicsHint")}</p>
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-2">
                 {MORE_TOPIC_IDS.map((id) => (
                   <ToggleChip key={id} active={prefs.interests.includes(id)} onClick={() => save({ interests: toggleIn(prefs.interests, id) })}>
                     {categoryLabel(id)?.[lang] ?? id}
@@ -217,7 +217,7 @@ export function SettingsView() {
 
         <Card id="companies" title={t("settings.companies")} hint={t("settings.companiesHint")}>
           {prefs && (
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-2">
               {COMPANIES.map((c) => (
                 <ToggleChip key={c.id} active={prefs.followedCompanies.includes(c.id)} onClick={() => save({ followedCompanies: toggleIn(prefs.followedCompanies, c.id) })}>
                   {c[lang]}
@@ -263,7 +263,7 @@ export function SettingsView() {
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <span className="font-medium text-fg">{t("settings.retention")}</span>
                   <select
-                    className="h-9 rounded-lg border border-line bg-surface px-2.5 text-sm text-fg"
+                    className="h-9 rounded-lg border border-line bg-surface px-3 text-sm text-fg"
                     value={prefs.retentionDays}
                     onChange={(e) => save({ retentionDays: Number(e.target.value) })}
                   >
@@ -291,7 +291,7 @@ export function SettingsView() {
               return (
                 <li key={s.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 py-3">
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-2">
                       <a href={s.homepage} target="_blank" rel="noopener noreferrer" dir="auto" className="font-medium text-fg hover:text-accent">
                         {sourceName(s.name, lang)}
                       </a>
@@ -303,7 +303,7 @@ export function SettingsView() {
                       )}
                     </div>
                     <p className="mt-0.5 flex flex-wrap items-center gap-x-3 text-xs text-muted">
-                      <span className="inline-flex items-center gap-1.5">
+                      <span className="inline-flex items-center gap-2">
                         <span className={`inline-block size-2 rounded-full ${dot}`} aria-hidden />
                         {label}
                       </span>

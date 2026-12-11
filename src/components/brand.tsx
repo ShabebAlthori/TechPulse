@@ -35,7 +35,7 @@ export function PulseMark({ className = "" }: { className?: string }) {
 export function Brand({ tagline = false, compact = false, onNavigate }: { tagline?: boolean; compact?: boolean; onNavigate?: () => void }) {
   const { t } = useUi();
   return (
-    <Link href="/" onClick={onNavigate} className="flex min-h-11 min-w-11 items-center gap-2.5 rounded-lg" aria-label={t("app.name")}>
+    <Link href="/" onClick={onNavigate} className="flex min-h-11 min-w-11 items-center gap-3 rounded-lg" aria-label={t("app.name")}>
       <TechPulseMark className="size-7 shrink-0" />
       {!compact && (
         <span className="leading-tight max-[339px]:sr-only" aria-hidden>

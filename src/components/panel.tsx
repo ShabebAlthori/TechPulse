@@ -30,7 +30,7 @@ export function PanelTitle({ icon, title, hint, action, id }: { icon?: ReactNode
           {hint && <p className="mt-0.5 text-[13px] text-subtle">{hint}</p>}
         </div>
       </div>
-      {action && <span className="-mt-2.5 shrink-0">{action}</span>}
+      {action && <span className="-mt-3 shrink-0">{action}</span>}
     </div>
   );
 }

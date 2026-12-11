@@ -43,7 +43,7 @@ export function ReportPanel() {
         {t("report.title")}
       </h2>
       <p className="mt-1 text-sm leading-relaxed text-muted">{t("report.desc")}</p>
-      <Link href="/report" className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg border border-line px-3.5 text-sm font-medium text-fg transition-colors hover:bg-surface-2">
+      <Link href="/report" className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg border border-line px-4 text-sm font-medium text-fg transition-colors hover:bg-surface-2">
         <CalendarDays className="size-4 text-subtle" aria-hidden />
         {hasReport ? t("report.view") : t("report.every")}
       </Link>
@@ -76,8 +76,8 @@ function ReportStoryItem({ story, rank }: { story: ReportStory; rank?: number })
             {sum.text}
           </p>
         )}
-        <p className="mt-1.5 text-xs text-subtle">
-          <OriginalLangTag langs={[h.lang, sum?.lang]} className="me-1.5" />
+        <p className="mt-2 text-xs text-subtle">
+          <OriginalLangTag langs={[h.lang, sum?.lang]} className="me-2" />
           <span dir="auto">{sourceName(story.source, lang)}</span>
           {story.publishedAt && <> · {formatDateTime(story.publishedAt, lang, now)}</>}
           {story.sourceCount > 1 && <> · {t("card.sources", { n: story.sourceCount })}</>}
@@ -98,7 +98,7 @@ function ReportBody({ report }: { report: WeeklyReport }) {
     <div className="space-y-14">
       <div>
         <p className="eyebrow">{t("report.coverage")}</p>
-        <p className="mt-2 text-xl font-medium tracking-[-0.02em] text-fg min-[400px]:text-2xl sm:text-[28px]">{formatPeriod(report.periodStart, report.periodEnd, lang)}</p>
+        <p className="mt-2 text-xl font-medium text-fg min-[400px]:text-2xl sm:text-[28px]">{formatPeriod(report.periodStart, report.periodEnd, lang)}</p>
         <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-subtle">
           <span>{t("report.stories", { n: report.totals.stories })}</span>
           <span>{t("report.sources", { n: report.totals.sources })}</span>
@@ -122,7 +122,7 @@ function ReportBody({ report }: { report: WeeklyReport }) {
           const Icon = CATEGORY_ICONS[sec.id];
           return (
             <section key={sec.id} className="border-t border-line pt-4">
-              <div className="mb-4 flex items-center gap-2.5">
+              <div className="mb-4 flex items-center gap-3">
                 {Icon && <Icon className="size-4 shrink-0" style={{ color: categoryTint(sec.id).mark }} aria-hidden />}
                 <h2 className="font-medium text-fg">{label?.[lang] ?? sec.id}</h2>
                 <span className="ms-auto font-mono text-xs text-subtle">{t("report.stories", { n: sec.count })}</span>
@@ -222,7 +222,7 @@ export function ReportView() {
                       <Link
                         href={i === 0 ? "/report" : `/report?id=${r.id}`}
                         aria-current={current ? "page" : undefined}
-                        className={`inline-flex min-h-11 items-center gap-2 rounded-lg border px-3.5 text-sm ${current ? "border-line-strong bg-surface-2 font-medium text-fg" : "border-line text-muted hover:text-fg"}`}
+                        className={`inline-flex min-h-11 items-center gap-2 rounded-lg border px-4 text-sm ${current ? "border-line-strong bg-surface-2 font-medium text-fg" : "border-line text-muted hover:text-fg"}`}
                       >
                         <FileText className="size-4" aria-hidden />
                         {formatPeriod(r.periodStart, r.periodEnd, lang)}

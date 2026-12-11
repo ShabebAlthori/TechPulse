@@ -12,7 +12,7 @@ export function PageHeader({ title, subtitle, actions, icon, eyebrow }: { title:
         {icon}
         <div className="min-w-0">
           {eyebrow && <p className="eyebrow mb-2">{eyebrow}</p>}
-          <h1 className="text-[28px] font-medium leading-tight tracking-[-0.025em] text-fg sm:text-[36px]">{title}</h1>
+          <h1 className="text-[28px] font-medium leading-tight text-fg sm:text-[36px]">{title}</h1>
           {subtitle && <p className="mt-2 max-w-2xl text-[15px] text-muted sm:text-base">{subtitle}</p>}
         </div>
       </div>
@@ -24,7 +24,7 @@ export function PageHeader({ title, subtitle, actions, icon, eyebrow }: { title:
 export function EmptyState({ title, hint }: { title: string; hint?: string }) {
   return (
     <div className="rounded-lg border border-line px-6 py-14 text-center">
-      <Inbox className="mx-auto size-[18px] text-subtle" aria-hidden />
+      <Inbox className="mx-auto size-4 text-subtle" aria-hidden />
       <p className="mt-3 font-medium text-fg">{title}</p>
       {hint && <p className="mx-auto mt-1 max-w-md text-sm text-muted">{hint}</p>}
     </div>
@@ -35,7 +35,7 @@ export function ErrorState({ onRetry }: { onRetry: () => void }) {
   const { t } = useUi();
   return (
     <div className="rounded-lg border border-line px-6 py-12 text-center">
-      <AlertTriangle className="mx-auto size-[18px] text-caution" aria-hidden />
+      <AlertTriangle className="mx-auto size-4 text-caution" aria-hidden />
       <p className="mt-3 font-medium text-fg">{t("list.error")}</p>
       <button type="button" onClick={onRetry} className="mt-4 inline-flex min-h-11 items-center rounded-lg border border-line px-4 text-sm hover:bg-surface-2">
         {t("list.retry")}
@@ -54,7 +54,7 @@ export function ListSkeleton({ rows = 4 }: { rows?: number }) {
             <div className="skeleton h-3 w-24" />
             <div className="skeleton mt-3 h-5 w-4/5" />
             <div className="skeleton mt-2 h-4 w-full" />
-            <div className="skeleton mt-1.5 h-4 w-2/3" />
+            <div className="skeleton mt-2 h-4 w-2/3" />
           </div>
           <div className="skeleton aspect-[4/3] w-24 shrink-0 rounded-lg sm:w-40" />
         </div>
@@ -77,8 +77,8 @@ export function LeadSkeleton() {
         <div className="skeleton mt-4 h-8 w-11/12" />
         <div className="skeleton mt-2 h-8 w-3/4" />
         <div className="skeleton mt-4 h-4 w-full max-w-[62ch]" />
-        <div className="skeleton mt-2.5 h-4 w-full max-w-[62ch]" />
-        <div className="skeleton mt-2.5 h-4 w-2/3" />
+        <div className="skeleton mt-3 h-4 w-full max-w-[62ch]" />
+        <div className="skeleton mt-3 h-4 w-2/3" />
         <div className="skeleton mt-6 h-11 w-36 rounded-lg" />
       </div>
       <div className="border-t border-line pt-5 lg:border-s lg:border-t-0 lg:ps-8 lg:pt-0">
@@ -91,7 +91,7 @@ export function LeadSkeleton() {
                 <div className="skeleton mt-3 h-4 w-full" />
                 <div className="skeleton mt-2 h-4 w-4/5" />
                 <div className="skeleton mt-4 h-3 w-28" />
-                <div className="skeleton mt-2.5 h-3 w-24" />
+                <div className="skeleton mt-3 h-3 w-24" />
               </div>
               <div className="skeleton mt-1 aspect-square w-20 shrink-0 rounded-lg sm:w-24" />
             </div>
@@ -110,7 +110,7 @@ export function NewStoriesBanner({ onShow }: { onShow: () => void }) {
         <span className="size-1.5 rounded-full bg-accent" aria-hidden />
         {t("status.newAvailable")}
       </span>
-      <button type="button" onClick={onShow} className="inline-flex min-h-9 items-center gap-1.5 rounded-md bg-fg px-3 font-medium text-bg hover:opacity-90">
+      <button type="button" onClick={onShow} className="inline-flex min-h-9 items-center gap-2 rounded-lg bg-fg px-3 font-medium text-bg hover:opacity-90">
         <RefreshCw className="size-4" aria-hidden />
         {t("status.show")}
       </button>

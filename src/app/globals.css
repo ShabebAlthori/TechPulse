@@ -56,7 +56,7 @@
   --border-strong: #d2d2d9;
   --text: #0b0c10;
   --muted: #585d6b;
-  --subtle: #6b7080;
+  --subtle: #666b7b;
   --brand: #5b3fd9;
   --brand-2: #2f65d6;
   --accent: #5b3fd9;
@@ -87,7 +87,7 @@
   --border-strong: #2e3341;
   --text: #f5f5f7;
   --muted: #9298a8;
-  --subtle: #7c8293;
+  --subtle: #818798;
   --brand: #6e56f0;
   --brand-2: #65a6ff;
   --accent: #8b72ff;
@@ -103,6 +103,12 @@
   --scrim: rgba(0, 0, 0, 0.6);
   --elev-pop: 0 16px 40px -16px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.02);
   color-scheme: dark;
+}
+
+@theme {
+  /* One easing curve for every transition; hover feedback at 150ms. */
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
@@ -138,16 +144,6 @@
   --shadow-card: none;
   --shadow-lift: var(--elev-pop);
   --shadow-pop: var(--elev-pop);
-  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: 100% 0;
-  }
-  100% {
-    background-position: -100% 0;
-  }
 }
 
 html {
@@ -202,6 +198,16 @@ p {
   border-radius: 6px;
 }
 
+/* One icon stroke across the interface (lucide draws at 2 by default). */
+svg.lucide {
+  stroke-width: 1.5;
+}
+
+/* Arabic letters join, so Arabic text never takes letter spacing (headings included). */
+:lang(ar) {
+  letter-spacing: 0;
+}
+
 /* Numbers, model names and URLs embedded in Arabic text keep their own direction. */
 .bidi-isolate {
   unicode-bidi: isolate;
@@ -219,8 +225,8 @@ p {
   }
   .card-hover {
     transition:
-      border-color 150ms ease,
-      background-color 150ms ease;
+      border-color 150ms var(--default-transition-timing-function),
+      background-color 150ms var(--default-transition-timing-function);
   }
   .card-hover:hover {
     border-color: var(--border-strong);
@@ -257,9 +263,7 @@ p {
     border-top: 1px solid var(--border);
   }
   .skeleton {
-    background-image: linear-gradient(90deg, var(--surface-2) 0%, var(--surface-3) 50%, var(--surface-2) 100%);
-    background-size: 200% 100%;
-    animation: var(--animate-shimmer);
+    background: var(--surface-2);
     border-radius: 6px;
   }
   .no-scrollbar {
@@ -274,17 +278,10 @@ p {
     text-decoration-color: transparent;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.18em;
-    transition: text-decoration-color 150ms ease;
+    transition: text-decoration-color 150ms var(--default-transition-timing-function);
   }
   .headline-link:hover {
     text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
-  }
-  /* Images ease in slightly on hover; reduced motion removes it below. */
-  .zoom-img {
-    transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-  .group:hover .zoom-img {
-    transform: scale(1.025);
   }
 }
 
@@ -294,8 +291,5 @@ p {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
-  }
-  .group:hover .zoom-img {
-    transform: none;
   }
 }

@@ -147,7 +147,7 @@ export function StoryFeed(cfg: FeedConfig) {
       <div className="mb-8 space-y-3">
         {categories.length > 0 && (
           <div ref={chipsRef} style={chipsStyle} className="no-scrollbar -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0" role="toolbar" aria-label={t("filters.category")}>
-            <div className="flex w-max gap-1.5 sm:w-auto sm:flex-wrap">
+            <div className="flex w-max gap-2 sm:w-auto sm:flex-wrap">
               <button
                 type="button"
                 onClick={() => update({ cat: null })}
@@ -198,11 +198,11 @@ export function StoryFeed(cfg: FeedConfig) {
           </label>
           {p.range === "custom" && (
             <>
-              <label className="inline-flex items-center gap-1.5 text-sm text-muted">
+              <label className="inline-flex items-center gap-2 text-sm text-muted">
                 {t("filters.from")}
                 <input type="date" value={p.from} onChange={(e) => update({ from: e.target.value })} className={selectClass()} />
               </label>
-              <label className="inline-flex items-center gap-1.5 text-sm text-muted">
+              <label className="inline-flex items-center gap-2 text-sm text-muted">
                 {t("filters.to")}
                 <input type="date" value={p.to} onChange={(e) => update({ to: e.target.value })} className={selectClass()} />
               </label>
@@ -223,7 +223,7 @@ export function StoryFeed(cfg: FeedConfig) {
             <button
               type="button"
               onClick={() => update({ cat: null, co: null, range: null, from: null, to: null, sort: null, group: null })}
-              className="inline-flex h-11 items-center gap-1.5 rounded-lg px-3 text-sm text-muted hover:text-fg"
+              className="inline-flex h-11 items-center gap-2 rounded-lg px-3 text-sm text-muted hover:text-fg"
             >
               <RotateCcw className="size-4" aria-hidden />
               {t("filters.reset")}

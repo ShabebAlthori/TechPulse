@@ -112,7 +112,7 @@ function DayRange({ q }: { q: StockQuote }) {
   const low = formatPrice(q.dayLow, q.currency);
   const high = formatPrice(q.dayHigh, q.currency);
   return (
-    <span role="img" aria-label={t("stocks.dayRangeLabel", { low, high })} dir="ltr" className="inline-flex w-64 items-center gap-2.5 font-mono text-xs tabular-nums text-subtle">
+    <span role="img" aria-label={t("stocks.dayRangeLabel", { low, high })} dir="ltr" className="inline-flex w-64 items-center gap-3 font-mono text-xs tabular-nums text-subtle">
       <span aria-hidden>{low}</span>
       <span className="relative h-1 flex-1 rounded-full bg-line" aria-hidden>
         <span className="absolute inset-y-0 left-0 rounded-full bg-line-strong" style={{ width: `${at * 100}%` }} />
@@ -133,7 +133,7 @@ export function QuoteLine({ companyId }: { companyId: string }) {
   if (!symbol) return null;
   return (
     <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-      <span className="rounded border border-line px-1.5 font-mono text-xs leading-5 text-muted" dir="ltr">
+      <span className="rounded border border-line px-2 font-mono text-xs leading-5 text-muted" dir="ltr">
         {symbol}
       </span>
       {q && (
@@ -261,11 +261,11 @@ export function StocksCard() {
           : HOME_STOCK_SYMBOLS.map((s) => (
               <li key={s} className={ROW} aria-hidden>
                 <span className="skeleton size-9 shrink-0 rounded-[28%]" />
-                <span className="flex-1 space-y-1.5">
+                <span className="flex-1 space-y-2">
                   <span className="skeleton block h-3.5 w-24" />
                   <span className="skeleton block h-3 w-12" />
                 </span>
-                <span className="flex shrink-0 flex-col items-end gap-1.5">
+                <span className="flex shrink-0 flex-col items-end gap-2">
                   <span className="skeleton block h-3.5 w-16" />
                   <span className="skeleton block h-3 w-12" />
                 </span>
@@ -357,7 +357,7 @@ export function StocksView() {
           <tbody className="divide-y divide-line">
             {rows.map(({ company, symbol, quote }) => (
               <tr key={company.id}>
-                <td className="py-1.5 pe-3">
+                <td className="py-2 pe-3">
                   <Link href={`/companies?co=${company.id}`} className="-mx-2 flex min-h-12 items-center gap-3 rounded-lg px-2 hover:bg-surface-2">
                     <CompanyLogo id={company.id} size={36} />
                     <span className="min-w-0">
@@ -368,8 +368,8 @@ export function StocksView() {
                     </span>
                   </Link>
                 </td>
-                <td className="hidden py-1.5 pe-8 text-end md:table-cell">{quote && <DayRange q={quote} />}</td>
-                <td className="py-1.5 text-end">
+                <td className="hidden py-2 pe-8 text-end md:table-cell">{quote && <DayRange q={quote} />}</td>
+                <td className="py-2 text-end">
                   {quote ? (
                     <span dir="ltr" className="whitespace-nowrap font-mono text-sm tabular-nums text-fg">
                       {formatPrice(quote.price, quote.currency)}
@@ -378,7 +378,7 @@ export function StocksView() {
                     <span className="text-xs text-subtle">{t("stocks.noQuote")}</span>
                   )}
                 </td>
-                <td className="py-1.5 ps-3 text-end">
+                <td className="py-2 ps-3 text-end">
                   {quote && (
                     <>
                       <span aria-hidden>

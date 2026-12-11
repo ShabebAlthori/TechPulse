@@ -31,7 +31,7 @@ export function useRadar(panel = false) {
 export function RadarTypeBadge({ type }: { type: RadarType }) {
   const { t } = useUi();
   return (
-    <span data-type={type} className="inline-flex shrink-0 items-center gap-1.5 text-xs text-subtle">
+    <span data-type={type} className="inline-flex shrink-0 items-center gap-2 text-xs text-subtle">
       <span className="size-1.5 rounded-full" style={{ background: TYPE_COLORS[type] }} aria-hidden />
       {t(`radar.type.${type}`)}
     </span>
@@ -90,13 +90,13 @@ function RadarEntry({ item, showSummary, timeMode }: { item: RadarItem; showSumm
           </span>
           <RadarTypeBadge type={item.type} />
           {item.version && (
-            <span className="rounded border border-line px-1.5 font-mono text-xs leading-5 text-fg" lang="en" dir="ltr">
+            <span className="rounded border border-line px-2 font-mono text-xs leading-5 text-fg" lang="en" dir="ltr">
               {item.version}
             </span>
           )}
         </div>
         {/* English text keeps its own direction; in Arabic it aligns with the rest of the entry. */}
-        <a href={item.url} target="_blank" rel="noopener noreferrer" lang="en" dir="ltr" className="headline-link group mt-1.5 block text-[15px] font-medium leading-snug text-fg rtl:text-right">
+        <a href={item.url} target="_blank" rel="noopener noreferrer" lang="en" dir="ltr" className="headline-link group mt-2 block text-[15px] font-medium leading-snug text-fg rtl:text-right">
           <span>{item.title}</span>
           <ArrowUpRight className="ms-1 inline size-4 align-[-2px] text-subtle opacity-0 transition-opacity group-hover:opacity-100" aria-hidden />
         </a>
@@ -106,7 +106,7 @@ function RadarEntry({ item, showSummary, timeMode }: { item: RadarItem; showSumm
           </p>
         )}
         {item.type === "repository" && (item.stars != null || item.language) && (
-          <p className="mt-1.5 flex items-center gap-3 font-mono text-xs text-subtle">
+          <p className="mt-2 flex items-center gap-3 font-mono text-xs text-subtle">
             {item.stars != null && (
               <span className="inline-flex items-center gap-1">
                 <Star className="size-4" aria-hidden />
@@ -154,7 +154,7 @@ function panelPicks(items: RadarItem[], n: number): RadarItem[] {
 function TypeLegend({ counts }: { counts?: Record<string, number> }) {
   const { t } = useUi();
   return (
-    <ul className="space-y-2.5">
+    <ul className="space-y-3">
       {TYPES.map((ty) => (
         <li key={ty} className="flex items-center justify-between gap-3 text-sm">
           <span className="inline-flex items-center gap-2 text-muted">
@@ -358,7 +358,7 @@ export function RadarView() {
                         href={s.homepage}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="-mx-2 flex min-h-11 items-center gap-3 rounded-lg px-2 py-1.5 transition-colors hover:bg-surface"
+                        className="-mx-2 flex min-h-11 items-center gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-surface"
                         title={s.lastError ?? (s.lastSuccessAt ? t("sources.lastSuccess", { time: formatRelative(s.lastSuccessAt, lang, now) }) : state)}
                       >
                         <PlatformLogo sourceId={s.id} platform={s.platform} size={24} />

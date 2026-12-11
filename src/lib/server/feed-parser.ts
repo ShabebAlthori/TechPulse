@@ -1,5 +1,6 @@
 import { XMLParser } from "fast-xml-parser";
 import { cleanTitle, htmlToText, isHttpUrl } from "./text";
+import { cleanImageUrl } from "../shared/image-url";
 
 export interface ParsedItem {
   guid: string;
@@ -97,7 +98,8 @@ function firstImage(item: Node): string | null {
   const html = text(item["content:encoded"]) || text(item.description) || text(item.content) || text(item.summary);
   const imgMatch = html.match(/<img[^>]+src=["']([^"']+)["']/i);
   if (imgMatch) candidates.push(imgMatch[1]);
-  const found = candidates.find((c) => isHttpUrl(c) && c.startsWith("https://"));
+  // Markup gives "&#038;" for "&" in image links; decoded (and sized) before the URL is kept.
+  const found = candidates.map((c) => cleanImageUrl(c)).find((c): c is string => isHttpUrl(c) && c.startsWith("https://"));
   return found ?? null;
 }
 

@@ -19,7 +19,7 @@ import { useStatus } from "./use-data";
 function Card({ title, hint, children, id }: { title: string; hint?: string; children: ReactNode; id?: string }) {
   return (
     <section id={id} className="card scroll-mt-24 p-5">
-      <h2 className="text-base font-semibold text-fg">{title}</h2>
+      <h2 className="text-base font-medium text-fg">{title}</h2>
       {hint && <p className="mt-1 text-sm text-muted">{hint}</p>}
       <div className="mt-4">{children}</div>
     </section>
@@ -164,7 +164,7 @@ export function SettingsView() {
                   const enabled = prefs.interests.includes(id);
                   return (
                     <li key={id} className="flex items-center gap-2 px-3 py-2">
-                      <span className="w-5 shrink-0 text-center text-xs font-semibold tabular-nums text-subtle" aria-label={t("settings.priority", { n: i + 1 })}>
+                      <span className="w-5 shrink-0 text-center text-xs font-medium tabular-nums text-subtle" aria-label={t("settings.priority", { n: i + 1 })}>
                         {i + 1}
                       </span>
                       <span className={`min-w-0 flex-1 text-sm ${enabled ? "font-medium text-fg" : "text-subtle line-through"}`}>{label?.[lang] ?? id}</span>
@@ -202,7 +202,7 @@ export function SettingsView() {
                   );
                 })}
               </ol>
-              <h3 className="mb-1 mt-4 text-sm font-semibold text-muted">{t("settings.moreTopics")}</h3>
+              <h3 className="mb-1 mt-4 text-sm font-medium text-muted">{t("settings.moreTopics")}</h3>
               <p className="mb-2 text-xs text-subtle">{t("settings.moreTopicsHint")}</p>
               <div className="flex flex-wrap gap-1.5">
                 {MORE_TOPIC_IDS.map((id) => (
@@ -297,7 +297,7 @@ export function SettingsView() {
                       </a>
                       {s.kind === "official" && (
                         <span className="inline-flex items-center gap-0.5 text-xs text-ok">
-                          <BadgeCheck className="size-3.5" aria-hidden />
+                          <BadgeCheck className="size-4" aria-hidden />
                           {t("sources.official")}
                         </span>
                       )}

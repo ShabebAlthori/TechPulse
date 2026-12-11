@@ -1,11 +1,11 @@
 "use client";
 
-import { Bookmark, Bot, BrainCircuit, BriefcaseBusiness, ChartColumn, CodeXml, Gamepad2, ShieldCheck, Sparkles, Star, TreePalm } from "lucide-react";
-import { useState } from "react";
+import { Bookmark, Bot, BrainCircuit, BriefcaseBusiness, ChartColumn, CodeXml, Gamepad2, ShieldCheck, Star, TreePalm } from "lucide-react";
+import { useState, useSyncExternalStore } from "react";
 import useSWR, { mutate } from "swr";
 import { saveStory } from "@/lib/client/actions";
-import { sourceName } from "@/lib/shared/publisher";
 import { PRIORITY_IDS, SECTIONS, shortCategoryLabel, storyCategory } from "@/lib/shared/taxonomy";
+import { cleanImageUrl } from "@/lib/shared/image-url";
 import type { Lang, Prefs, Story } from "@/lib/shared/types";
 import { useUi } from "./providers";
 
@@ -72,68 +72,66 @@ export function CategoryBadge({ id, fallback, className = "", tone = "default" }
   );
 }
 
-/** Shown for stories without a publisher image — a quiet typographic tile, never a stand-in photo. */
-export function FallbackArt({ category, seed = 0, label, className = "" }: { category: string | undefined; seed?: number; label?: string; className?: string }) {
-  const Icon = (category && CATEGORY_ICONS[category]) || Sparkles;
-  const h = Math.abs(seed * 2654435761) % 1000;
-  return (
-    <div className={`relative overflow-hidden bg-surface-2 ${className}`} aria-hidden>
-      <div
-        className="absolute inset-0 opacity-60"
-        style={{ backgroundImage: "radial-gradient(var(--border-strong) 1px, transparent 1px)", backgroundSize: `${[16, 20, 24][h % 3]}px ${[16, 20, 24][h % 3]}px` }}
-      />
-      <span className="absolute start-0 top-0 h-full w-0.5" style={{ background: categoryTint(category).mark }} />
-      <Icon className={`absolute top-1/2 size-[30%] max-h-20 max-w-20 -translate-y-1/2 text-subtle/60 ${h % 2 ? "end-[12%]" : "end-[24%]"}`} strokeWidth={1.25} />
-      {label && (
-        <span className="absolute start-4 top-3.5 max-w-[70%] truncate font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-subtle" dir="auto">
-          {label}
-        </span>
-      )}
-    </div>
-  );
+// Photos that failed to load in this session. Layouts then drop the photo slot and use their
+// text-only form, instead of showing an empty box or placeholder art.
+const failedImages = new Set<string>();
+const failedListeners = new Set<() => void>();
+function markImageFailed(url: string) {
+  if (failedImages.has(url)) return;
+  failedImages.add(url);
+  for (const listener of failedListeners) listener();
+}
+function subscribeFailed(listener: () => void) {
+  failedListeners.add(listener);
+  return () => {
+    failedListeners.delete(listener);
+  };
 }
 
-/** Whether a story's own photo should be shown (the reader can turn images off). */
+/** Whether the story's photo is shown: images are on, it has one, and it has not failed to load. */
 export function useShowImage(story: Story): boolean {
   const { data: prefs } = useSWR<Prefs>("/api/settings");
-  return (prefs?.showImages ?? true) && !!story.imageUrl;
+  const src = cleanImageUrl(story.imageUrl);
+  const failed = useSyncExternalStore(
+    subscribeFailed,
+    () => !!src && failedImages.has(src),
+    () => false,
+  );
+  return (prefs?.showImages ?? true) && !!src && !failed;
 }
 
 /**
- * Publisher image (hotlinked, no referrer) with abstract art if it is missing or fails. Article
- * photos get the headline as `alt` (in its own language); the artwork is decorative.
+ * Publisher image (hotlinked, no referrer). Article photos get the headline as `alt` (in its own
+ * language). Nothing is drawn when there is no photo; a photo that fails to load is reported so
+ * the surrounding layout switches to its text-only form.
  */
 export function StoryImage({
   story,
-  category,
   className = "",
   eager = false,
   alt = "",
   altLang,
 }: {
   story: Story;
-  category: string | undefined;
   className?: string;
   eager?: boolean;
   alt?: string;
   altLang?: Lang;
 }) {
-  const [failedUrl, setFailedUrl] = useState<string | null>(null);
-  const { lang } = useUi();
-  const { data: prefs } = useSWR<Prefs>("/api/settings");
-  const show = (prefs?.showImages ?? true) && story.imageUrl && failedUrl !== story.imageUrl;
-  if (!show) return <FallbackArt category={category} seed={story.id} label={sourceName(story.source.name, lang)} className={className} />;
+  const show = useShowImage(story);
+  const src = cleanImageUrl(story.imageUrl);
+  if (!show || !src) return null;
   return (
     // eslint-disable-next-line @next/next/no-img-element -- publisher-hosted images from many domains
     <img
-      src={story.imageUrl!}
+      src={src}
       alt={alt}
       lang={alt ? altLang : undefined}
       loading={eager ? "eager" : "lazy"}
       fetchPriority={eager ? "high" : undefined}
       decoding="async"
       referrerPolicy="no-referrer"
-      onError={() => setFailedUrl(story.imageUrl)}
+      onError={() => markImageFailed(src)}
       className={`object-cover ${className}`}
     />
   );

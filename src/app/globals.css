@@ -150,16 +150,6 @@
   }
 }
 
-@keyframes pulse-dot {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 45%, transparent);
-  }
-  60% {
-    box-shadow: 0 0 0 4px transparent;
-  }
-}
-
 html {
   background: var(--bg);
   color: var(--text);
@@ -191,7 +181,6 @@ html[lang="ar"] body {
 }
 :where(h1, h2, h3) {
   text-wrap: balance;
-  letter-spacing: -0.015em;
 }
 html[lang="ar"] :where(h1, h2, h3),
 :where(h1, h2, h3)[lang="ar"],
@@ -256,31 +245,12 @@ p {
   .brand-gradient-soft {
     background: var(--accent-soft);
   }
-  /* Section label: small, quiet, technical. */
+  /* Section label: small and quiet, in sentence case (no capitals, no tracking). */
   .eyebrow {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    line-height: 1rem;
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
     font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     color: var(--subtle);
-  }
-  html[lang="ar"] .eyebrow {
-    font-family: var(--font-ar);
-    font-size: 0.8125rem;
-    letter-spacing: 0;
-    font-weight: 600;
-  }
-  /* Category label in story metadata: coloured text with a small mark — not a pill. */
-  .kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-size: 0.8125rem;
-    line-height: 1.125rem;
-    font-weight: 600;
-    color: var(--accent);
   }
   /* Editorial lists separated by hairlines. */
   .rule-list > * + * {
@@ -291,9 +261,6 @@ p {
     background-size: 200% 100%;
     animation: var(--animate-shimmer);
     border-radius: 6px;
-  }
-  .live-dot {
-    animation: pulse-dot 2.4s ease-out infinite;
   }
   .no-scrollbar {
     scrollbar-width: none;

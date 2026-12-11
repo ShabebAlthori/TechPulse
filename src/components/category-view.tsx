@@ -70,7 +70,7 @@ export function CategoryView({ id }: { id: string }) {
 
       <section aria-labelledby="category-all" className="mt-16">
         <div className="mb-6 border-t border-line pt-4">
-          <h2 id="category-all" className="text-xl font-semibold text-fg">
+          <h2 id="category-all" className="text-xl font-medium text-fg">
             {t("category.all", { name: label })}
           </h2>
         </div>

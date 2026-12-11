@@ -225,7 +225,7 @@ export function StoryFeed(cfg: FeedConfig) {
               onClick={() => update({ cat: null, co: null, range: null, from: null, to: null, sort: null, group: null })}
               className="inline-flex h-11 items-center gap-1.5 rounded-lg px-3 text-sm text-muted hover:text-fg"
             >
-              <RotateCcw className="size-3.5" aria-hidden />
+              <RotateCcw className="size-4" aria-hidden />
               {t("filters.reset")}
             </button>
           )}

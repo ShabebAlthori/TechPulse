@@ -209,9 +209,9 @@ export function Notifications() {
       trigger={<Bell className="size-[18px]" aria-hidden />}
       badge={
         unseen > 0 ? (
-          <span className="absolute end-1 top-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-1 text-[10px] font-semibold leading-4 text-white ring-2 ring-bg">
+          // A quiet unread mark; the number is read out to screen readers and listed in the panel.
+          <span className="absolute end-2.5 top-2.5 size-2 rounded-full bg-accent ring-2 ring-bg">
             <span className="sr-only">{t("top.notifNew", { n: unseen })}</span>
-            <span aria-hidden>{unseen}</span>
           </span>
         ) : null
       }
@@ -219,7 +219,7 @@ export function Notifications() {
       {() => (
         <div>
           <div className="px-2.5 pb-2 pt-1.5">
-            <p className="font-semibold text-fg">{t("top.notifications")}</p>
+            <p className="font-medium text-fg">{t("top.notifications")}</p>
             <p className="text-xs text-muted">{t("top.notifHint")}</p>
           </div>
           {alerts.length === 0 ? (
@@ -284,7 +284,7 @@ export function ProfileMenu() {
       {(close) => (
         <div>
           <div className="px-2.5 pb-2.5 pt-1.5">
-            <p className="font-semibold text-fg">{t("top.profileTitle")}</p>
+            <p className="font-medium text-fg">{t("top.profileTitle")}</p>
             <p className="mt-0.5 text-xs leading-5 text-muted">{IS_STATIC ? t("top.profileNoteStatic") : t("top.profileNoteServer")}</p>
           </div>
           <ul className="border-t border-line pt-1.5">

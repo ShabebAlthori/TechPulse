@@ -1,4 +1,4 @@
-# TechPulse · Stay Ahead
+# TechPulse · Stay ahead
 
 A personal, bilingual (Arabic / English) technology, data and gaming news dashboard. It collects news from reputable publishers and official company newsrooms, removes duplicates and noise, groups coverage of the same event into one story, ranks stories by importance, and summarizes them in English and Arabic. A **Data Radar** follows releases, research and updates from data platforms, a **Weekly Tech Report** is published every Sunday, and an optional **Stocks** page shows delayed quotes for the companies you follow.
 
@@ -17,7 +17,7 @@ It is built to answer, in one screen:
 | ![Stocks page with delayed quotes and day ranges](docs/screenshots/stocks-en-dark.jpg) | ![Data & Analytics category page, light theme](docs/screenshots/category-en-light.jpg) |
 | ![Home page, light theme](docs/screenshots/dash-en-light.jpg) | <img src="docs/screenshots/mobile-dash-ar.jpg" alt="Home page on a phone, in Arabic" width="300"> |
 
-> Screenshots of the live web edition on 1 Dec 2026: real articles, releases, papers and delayed quotes, with summaries and Arabic translations from Gemini's free tier. Without an AI key, cards show the publisher's own excerpt and headlines stay in their original language (see [AI summaries](#ai-summaries--translation)). Stories whose publisher supplies no image get abstract category artwork, never a stand-in photo.
+> Screenshots of the live web edition on 1 Dec 2026: real articles, releases, papers and delayed quotes, with summaries and Arabic translations from Gemini's free tier. Without an AI key, cards show the publisher's own excerpt and headlines stay in their original language (see [AI summaries](#ai-summaries--translation)). Stories whose publisher supplies no image, or whose image fails to load, are shown as text, never with a stand-in picture.
 
 ---
 
@@ -150,7 +150,7 @@ npm start
 
 **Home page (editorial design)**
 - **Lead story:** the most important story with its publisher photo, a large headline, summary, category, source, publication time and a **Read article** action; the next four leading stories sit beside it.
-- **Latest News:** an editorial feed rather than a grid of identical cards. Each story's format follows its importance: major stories with a photo get a large feature, others a row with a thumbnail, and stories without a useful photo stay text-only. Newest first, with your two highest-priority categories (by default Data & Analytics and AI) brought forward; no publisher fills more than two places.
+- **Latest news:** an editorial feed rather than a grid of identical cards. Each story's format follows its importance: major stories with a photo get a large feature, others a row with a thumbnail, and stories without a useful photo stay text-only. Newest first, with your two highest-priority categories (by default Data & Analytics and AI) brought forward; no publisher fills more than two places.
 - **Daily Briefing** (beside the feed; first on phones): the leading story of each priority category in the last 24 hours, plus a *key takeaway* that is counted, not written.
 - **Company Watch:** Microsoft, Google, NVIDIA, AMD, Intel, Apple, Amazon, OpenAI, Anthropic, Databricks, Snowflake, Palantir, Oracle and IBM, ranked by **news activity** (stories in 48 hours) with each company's latest development. News only, never market data. On the Companies page, a company with nothing in 48 hours shows its most recent story with its date instead of an empty line.
 - **Stocks:** below Company Watch, the delayed price and ▲/▼ percent change since the previous close for NVDA, MSFT, GOOGL, AAPL and AMZN (`HOME_STOCK_SYMBOLS` in [`src/lib/shared/stocks.ts`](src/lib/shared/stocks.ts)), with the session ("Market open", "Market closed" with the last close, or "Outside regular hours"), the update time and the note "Delayed quotes, not financial advice." **View all** opens the Stocks page: every followed company that has a ticker (`COMPANY_TICKERS`) with its price, change in percent and dollars, and a bar showing where the price sits between the day's low and high. Quotes come from Finnhub through the server/workflow only (`FINNHUB_API_KEY`); a failed or partial fetch keeps the last good quotes, older quotes are shown muted with their age, and the box is hidden when no quotes are available.
@@ -171,7 +171,7 @@ npm start
 - Earlier reports stay available (the last 12 on a server, the last 6 in the web edition).
 
 **Reading experience**
-- Pages: Home, Latest News, Data Radar, Company Watch (and a page per company), Weekly Report, Saved Articles, the eight category pages, AI & Tech, Gaming, Stocks, Search and Settings.
+- Pages: Home, Latest news, Data Radar, Company Watch (and a page per company), Weekly Report, Saved articles, the eight category pages, AI & Tech, Gaming, Stocks, Search and Settings.
 - Header: the logo, primary navigation, bilingual search (Arabic or English; press `/` to focus it), the last update time, an EN | ع switch, light/dark, notifications (breaking and major stories of the last 24 hours, with an unread count) and a profile menu. A second row links to the eight categories. There are no accounts: the profile menu explains where your settings and saved articles are kept.
 - Each card shows: headline (with the original headline whenever a translated or cleaned-up one is shown), a 2–4 sentence summary, category (or its section, Technology or Gaming, when no category fits, so every story is labelled), source (official sources marked), **publication time** (absolute and relative), number of independent sources, an importance indicator, links to other coverage, a "Why it ranks here" breakdown, and the **retrieval time**. Each card can be flipped to its other-language version.
 - Filters: category, company, date (today, 24 h, 3/7/30 days, any time, custom range), sort by importance or newest, and "Group same story" on/off. Filters live in the URL, so switching language never loses the current page or filters.

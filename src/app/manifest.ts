@@ -26,9 +26,9 @@ export default function manifest(): MetadataRoute.Manifest {
       { src: `${BASE}/icons/icon-maskable-512.png`, sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
     shortcuts: [
-      { name: "Latest News", short_name: "Latest", url: `${BASE}/latest/` },
+      { name: "Latest news", short_name: "Latest", url: `${BASE}/latest/` },
       { name: "Data Radar", short_name: "Radar", url: `${BASE}/radar/` },
-      { name: "Saved Articles", short_name: "Saved", url: `${BASE}/saved/` },
+      { name: "Saved articles", short_name: "Saved", url: `${BASE}/saved/` },
     ],
   };
 }

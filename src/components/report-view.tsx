@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import useSWR from "swr";
 import { formatDateTime, formatRelative } from "@/lib/shared/format";
+import { cleanImageUrl } from "@/lib/shared/image-url";
 import { sourceName } from "@/lib/shared/publisher";
 import { companyById, shortCategoryLabel } from "@/lib/shared/taxonomy";
 import type { Lang, ReportResponse, ReportStory, WeeklyReport } from "@/lib/shared/types";
@@ -38,7 +39,7 @@ export function ReportPanel() {
   const hasReport = !!(data?.latest || data?.archive.length);
   return (
     <section aria-labelledby="report-title" className="border-t border-line pt-4">
-      <h2 id="report-title" className="text-[15px] font-semibold text-fg">
+      <h2 id="report-title" className="text-[15px] font-medium text-fg">
         {t("report.title")}
       </h2>
       <p className="mt-1 text-sm leading-relaxed text-muted">{t("report.desc")}</p>
@@ -67,7 +68,7 @@ function ReportStoryItem({ story, rank }: { story: ReportStory; rank?: number })
         </span>
       )}
       <div className="min-w-0 flex-1">
-        <a href={story.url} target="_blank" rel="noopener noreferrer" lang={h.lang} dir={h.lang === "ar" ? "rtl" : "ltr"} className="headline-link block text-[16px] font-semibold leading-snug text-fg">
+        <a href={story.url} target="_blank" rel="noopener noreferrer" lang={h.lang} dir={h.lang === "ar" ? "rtl" : "ltr"} className="headline-link block text-[17px] font-medium leading-snug text-fg">
           {h.text}
         </a>
         {sum && (
@@ -82,9 +83,9 @@ function ReportStoryItem({ story, rank }: { story: ReportStory; rank?: number })
           {story.sourceCount > 1 && <> · {t("card.sources", { n: story.sourceCount })}</>}
         </p>
       </div>
-      {story.imageUrl && (
+      {cleanImageUrl(story.imageUrl) && (
         // eslint-disable-next-line @next/next/no-img-element -- publisher-hosted images
-        <img src={story.imageUrl} alt={h.text} lang={h.lang} loading="lazy" referrerPolicy="no-referrer" className="hidden aspect-[4/3] w-28 shrink-0 self-start rounded-lg object-cover sm:block" />
+        <img src={cleanImageUrl(story.imageUrl)!} alt={h.text} lang={h.lang} loading="lazy" referrerPolicy="no-referrer" className="hidden aspect-[4/3] w-28 shrink-0 self-start rounded-lg object-cover sm:block" />
       )}
     </li>
   );
@@ -97,7 +98,7 @@ function ReportBody({ report }: { report: WeeklyReport }) {
     <div className="space-y-14">
       <div>
         <p className="eyebrow">{t("report.coverage")}</p>
-        <p className="mt-2 text-xl font-semibold tracking-[-0.02em] text-fg min-[400px]:text-2xl sm:text-[28px]">{formatPeriod(report.periodStart, report.periodEnd, lang)}</p>
+        <p className="mt-2 text-xl font-medium tracking-[-0.02em] text-fg min-[400px]:text-2xl sm:text-[28px]">{formatPeriod(report.periodStart, report.periodEnd, lang)}</p>
         <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-subtle">
           <span>{t("report.stories", { n: report.totals.stories })}</span>
           <span>{t("report.sources", { n: report.totals.sources })}</span>
@@ -107,7 +108,7 @@ function ReportBody({ report }: { report: WeeklyReport }) {
       </div>
 
       <section className="border-t border-line pt-5">
-        <h2 className="mb-5 text-xl font-semibold text-fg">{t("report.highlights")}</h2>
+        <h2 className="mb-5 text-xl font-medium text-fg">{t("report.highlights")}</h2>
         <ol className="divide-y divide-line">
           {report.highlights.map((s, i) => (
             <ReportStoryItem key={s.id} story={s} rank={i + 1} />
@@ -123,7 +124,7 @@ function ReportBody({ report }: { report: WeeklyReport }) {
             <section key={sec.id} className="border-t border-line pt-4">
               <div className="mb-4 flex items-center gap-2.5">
                 {Icon && <Icon className="size-4 shrink-0" style={{ color: categoryTint(sec.id).mark }} aria-hidden />}
-                <h2 className="font-semibold text-fg">{label?.[lang] ?? sec.id}</h2>
+                <h2 className="font-medium text-fg">{label?.[lang] ?? sec.id}</h2>
                 <span className="ms-auto font-mono text-xs text-subtle">{t("report.stories", { n: sec.count })}</span>
               </div>
               {sec.stories.length ? (
@@ -142,7 +143,7 @@ function ReportBody({ report }: { report: WeeklyReport }) {
 
       {report.companies.length > 0 && (
         <section className="border-t border-line pt-5">
-          <h2 className="mb-5 text-xl font-semibold text-fg">{t("report.companies")}</h2>
+          <h2 className="mb-5 text-xl font-medium text-fg">{t("report.companies")}</h2>
           <ul className="grid grid-cols-1 gap-x-10 gap-y-5 sm:grid-cols-2 xl:grid-cols-3">
             {report.companies.map((c) => {
               const company = companyById(c.id);
@@ -170,7 +171,7 @@ function ReportBody({ report }: { report: WeeklyReport }) {
 
       {report.radar.length > 0 && (
         <section className="border-t border-line pt-5">
-          <h2 className="mb-5 text-xl font-semibold text-fg">{t("report.radar")}</h2>
+          <h2 className="mb-5 text-xl font-medium text-fg">{t("report.radar")}</h2>
           <RadarTimeline items={report.radar} />
         </section>
       )}
@@ -212,7 +213,7 @@ export function ReportView() {
           <ReportBody report={data.latest} />
           {data.archive.length > 1 && (
             <section className="mt-14 border-t border-line pt-5">
-              <h2 className="mb-4 text-xl font-semibold text-fg">{t("report.archive")}</h2>
+              <h2 className="mb-4 text-xl font-medium text-fg">{t("report.archive")}</h2>
               <ul className="flex flex-wrap gap-2">
                 {data.archive.map((r, i) => {
                   const current = r.id === data.latest!.id;
@@ -225,7 +226,7 @@ export function ReportView() {
                       >
                         <FileText className="size-4" aria-hidden />
                         {formatPeriod(r.periodStart, r.periodEnd, lang)}
-                        {current && <ArrowRight className="size-3.5 rtl:-scale-x-100" aria-hidden />}
+                        {current && <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden />}
                       </Link>
                     </li>
                   );

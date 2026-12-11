@@ -1,10 +1,11 @@
 "use client";
 
-import { Bookmark, BookmarkCheck, BadgeCheck, ChevronDown, ExternalLink, Languages, Sparkles, Quote } from "lucide-react";
+import { Bookmark, BookmarkCheck, BadgeCheck, ChevronDown, ExternalLink, Languages, Bot, Quote } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { mutate } from "swr";
 import { formatDateTime, formatRelative } from "@/lib/shared/format";
+import { cleanImageUrl } from "@/lib/shared/image-url";
 import { sourceName } from "@/lib/shared/publisher";
 import useSWR from "swr";
 import { companyById, EVENT_LABELS, PRIORITY_IDS, storyCategory } from "@/lib/shared/taxonomy";
@@ -126,7 +127,8 @@ export function StoryCard({
   // The story's category (the AI's choice, else the highest in the reader's priority order) —
   // the same label the editorial layouts show.
   const primary = storyCategory(story.categories, prefs?.categoryOrder ?? PRIORITY_IDS, story.primaryCategory);
-  const imageShown = variant !== "compact" && showImage && !!story.imageUrl && failedImage !== story.imageUrl;
+  const imageSrc = cleanImageUrl(story.imageUrl);
+  const imageShown = variant !== "compact" && showImage && !!imageSrc && failedImage !== imageSrc;
   const businessEvent = ["acquisition", "earnings", "layoffs", "leadership", "partnership", "funding", "regulation", "security-incident", "outage", "delay", "pricing"].includes(story.eventType);
 
   async function toggleSave() {
@@ -139,10 +141,10 @@ export function StoryCard({
 
   const headingClass =
     variant === "lead"
-      ? "text-[22px] sm:text-[26px] font-semibold leading-[1.2] tracking-[-0.02em]"
+      ? "text-2xl sm:text-[28px] font-medium leading-[1.2] tracking-[-0.02em]"
       : variant === "compact"
-        ? "text-[15px] font-semibold leading-snug"
-        : "text-[18px] sm:text-[19px] font-semibold leading-snug";
+        ? "text-[15px] font-medium leading-snug"
+        : "text-[17px] sm:text-xl font-medium leading-snug";
 
   return (
     <article className={`group ${variant === "compact" ? "py-4" : "py-6"} first:pt-0 ${story.read ? "opacity-[0.92]" : ""}`}>
@@ -224,7 +226,7 @@ export function StoryCard({
               <span dir="auto" className="bidi-isolate">
                 {sourceName(story.source.name, uiLang)}
               </span>
-              {story.source.official && <BadgeCheck className="size-3.5 text-ok" aria-label={t("card.officialHint")} />}
+              {story.source.official && <BadgeCheck className="size-4 text-ok" aria-label={t("card.officialHint")} />}
             </span>
             {story.publishedAt ? (
               <time dateTime={story.publishedAt} title={formatDateTime(story.publishedAt, uiLang, now)}>
@@ -266,7 +268,7 @@ export function StoryCard({
               onClick={() => markRead(story.leadArticleId, story.url)}
               className="me-1 inline-flex min-h-11 items-center gap-1.5 rounded-md bg-surface-2 px-3 text-xs font-medium text-fg ring-1 ring-inset ring-line transition-colors hover:bg-line sm:min-h-9"
             >
-              <ExternalLink className="size-3.5 rtl:-scale-x-100" aria-hidden />
+              <ExternalLink className="size-4 rtl:-scale-x-100" aria-hidden />
               {t("card.readAt", { source: sourceName(story.source.name, uiLang) })}
             </a>
             <button
@@ -275,7 +277,7 @@ export function StoryCard({
               aria-pressed={saved}
               className={`inline-flex min-h-11 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium transition-colors hover:bg-surface-2 sm:min-h-9 ${saved ? "text-accent" : "text-muted hover:text-fg"}`}
             >
-              {saved ? <BookmarkCheck className="size-3.5" aria-hidden /> : <Bookmark className="size-3.5" aria-hidden />}
+              {saved ? <BookmarkCheck className="size-4" aria-hidden /> : <Bookmark className="size-4" aria-hidden />}
               {saved ? t("card.saved") : t("card.save")}
             </button>
             {variant !== "compact" && (
@@ -285,7 +287,7 @@ export function StoryCard({
                 title={t("card.otherLangHint")}
                 className="inline-flex min-h-11 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium text-muted transition-colors hover:bg-surface-2 hover:text-fg sm:min-h-9"
               >
-                <Languages className="size-3.5" aria-hidden />
+                <Languages className="size-4" aria-hidden />
                 <span lang={otherLang}>{otherLang === "ar" ? "العربية" : "English"}</span>
               </button>
             )}
@@ -297,7 +299,7 @@ export function StoryCard({
               {story.coverage.length > 0 && (
                 <details className="group/cov">
                   <summary className="flex min-h-8 cursor-pointer list-none items-center gap-1 text-xs font-medium text-accent [&::-webkit-details-marker]:hidden">
-                    <ChevronDown className="size-3.5 transition-transform group-open/cov:rotate-180" aria-hidden />
+                    <ChevronDown className="size-4 transition-transform group-open/cov:rotate-180" aria-hidden />
                     {t("card.otherCoverage", { n: story.coverage.length })}
                   </summary>
                   <ul className="mt-2 space-y-2">
@@ -307,7 +309,7 @@ export function StoryCard({
                           <span dir="auto" className="bidi-isolate">
                             {sourceName(c.sourceName, uiLang)}
                           </span>
-                          {c.official && <BadgeCheck className="ms-1 inline size-3.5 text-ok" aria-label={t("card.officialHint")} />}
+                          {c.official && <BadgeCheck className="ms-1 inline size-4 text-ok" aria-label={t("card.officialHint")} />}
                         </span>
                         <span className="text-subtle"> · {c.publishedAt ? formatRelative(c.publishedAt, uiLang, now) : t("card.noPubDate")}</span>
                         <a
@@ -328,7 +330,7 @@ export function StoryCard({
               )}
               <details className="group/why">
                 <summary className="flex min-h-8 cursor-pointer list-none items-center gap-1 text-xs text-subtle [&::-webkit-details-marker]:hidden">
-                  <ChevronDown className="size-3.5 transition-transform group-open/why:rotate-180" aria-hidden />
+                  <ChevronDown className="size-4 transition-transform group-open/why:rotate-180" aria-hidden />
                   {t("card.why")}
                 </summary>
                 <div className="mt-2 max-w-md">
@@ -337,7 +339,7 @@ export function StoryCard({
               </details>
               <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-subtle">
                 <span className="inline-flex items-center gap-1">
-                  {story.summary.origin === "ai" ? <Sparkles className="size-3" aria-hidden /> : <Quote className="size-3" aria-hidden />}
+                  {story.summary.origin === "ai" ? <Bot className="size-4" aria-hidden /> : <Quote className="size-4" aria-hidden />}
                   {summaryOriginLabel}
                 </span>
                 <span>
@@ -361,12 +363,12 @@ export function StoryCard({
           >
             {/* eslint-disable-next-line @next/next/no-img-element -- publisher-hosted thumbnails from many domains */}
             <img
-              src={story.imageUrl!}
+              src={imageSrc!}
               alt={headline}
               lang={headlineLang}
               loading="lazy"
               referrerPolicy="no-referrer"
-              onError={() => setFailedImage(story.imageUrl)}
+              onError={() => setFailedImage(imageSrc)}
               className={
                 variant === "lead"
                   ? "zoom-img aspect-[16/9] max-h-48 w-full object-cover sm:max-h-64 md:aspect-[16/10] md:size-full md:max-h-none"

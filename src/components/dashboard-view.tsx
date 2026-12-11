@@ -23,7 +23,7 @@ function RailHeader({ id, title, hint, action }: { id: string; title: string; hi
   return (
     <div className="mb-4 flex items-start justify-between gap-3">
       <div className="min-w-0">
-        <h2 id={id} className="text-[15px] font-semibold text-fg">
+        <h2 id={id} className="text-[15px] font-medium text-fg">
           {title}
         </h2>
         {hint && <p className="mt-0.5 text-[13px] text-subtle">{hint}</p>}
@@ -42,7 +42,7 @@ function Takeaway({ facts }: { facts: BriefingFacts }) {
   if (facts.topCategory) parts.push(t("briefing.factCategory", { name: shortCategoryLabel(facts.topCategory.id)?.[lang] ?? facts.topCategory.id, n: facts.topCategory.count }));
   if (facts.topCompany) parts.push(t("briefing.factCompany", { name: companyById(facts.topCompany.id)?.[lang] ?? facts.topCompany.id, n: facts.topCompany.count }));
   return (
-    <p className="mt-5 border-s-2 border-accent ps-3 text-sm leading-relaxed text-muted">
+    <p className="mt-5 border-s-2 border-line-strong ps-3 text-sm leading-relaxed text-muted">
       <span className="font-medium text-fg">{t("briefing.takeaway")}: </span>
       {parts.join(lang === "ar" ? "، " : "; ")}.
     </p>
@@ -151,7 +151,7 @@ function CategoryColumns({ groups }: { groups: DashboardResponse["byCategory"] }
         {groups.map((c) => (
           <li key={c.categoryId}>
             <Link href={categoryHref(c.categoryId)} className="group mb-3 flex min-h-11 items-baseline justify-between gap-2">
-              <h3 className="font-semibold text-fg group-hover:text-accent">{categoryLabel(c.categoryId)?.[lang] ?? c.categoryId}</h3>
+              <h3 className="font-medium text-fg group-hover:text-accent">{categoryLabel(c.categoryId)?.[lang] ?? c.categoryId}</h3>
               <span className="shrink-0 font-mono text-xs tabular-nums text-subtle">{c.count}</span>
             </Link>
             {c.earlier && <p className="mb-3 text-xs text-subtle">{t("dash.categoryEarlier")}</p>}

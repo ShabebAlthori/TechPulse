@@ -8,6 +8,7 @@ import { requestRefresh } from "@/lib/client/actions";
 import { IS_STATIC } from "@/lib/client/mode";
 import { dataFreshness, formatAge, type Freshness } from "@/lib/shared/freshness";
 import { useNow, useUi } from "./providers";
+import { PulseMark } from "./brand";
 import { Popover } from "./top-bar";
 import { useStatus } from "./use-data";
 
@@ -160,7 +161,7 @@ export function StatusCard({ rail = false }: { rail?: boolean }) {
   );
 }
 
-/** Header status: a coloured dot and the last update time; opens the full status panel. */
+/** Header status: the pulse line in the freshness colour and the last update time; opens the status panel. */
 export function StatusPill() {
   const { t, lang } = useUi();
   const now = useNow(30_000);
@@ -175,7 +176,7 @@ export function StatusPill() {
       triggerClassName="gap-2 px-2.5 text-[13px] text-muted hover:text-fg"
       trigger={
         <>
-          <span className={`size-2 shrink-0 rounded-full ${dot}`} aria-hidden />
+          <PulseMark className={dot.replace(/\bbg-/g, "text-")} />
           <span className="max-w-[9rem] truncate" aria-hidden>
             {short}
           </span>

@@ -102,7 +102,7 @@ function CategoryNav() {
                 <Link
                   href={href}
                   aria-current={active ? "page" : undefined}
-                  className={`relative inline-flex h-11 min-w-11 items-center justify-center whitespace-nowrap px-2 text-[13.5px] transition-colors after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:rounded-full after:content-[''] ${
+                  className={`relative inline-flex h-11 min-w-11 items-center justify-center whitespace-nowrap px-2 text-sm transition-colors after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:rounded-full after:content-[''] ${
                     active ? "font-medium text-fg after:bg-accent" : "text-muted hover:text-fg after:bg-transparent"
                   }`}
                 >
@@ -254,7 +254,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               aria-label={t("nav.menu")}
               aria-expanded={drawerOpen}
             >
-              <Menu className="size-5" aria-hidden />
+              <Menu className="size-[18px]" aria-hidden />
             </button>
           </div>
         </div>
@@ -281,9 +281,9 @@ export function AppShell({ children }: { children: ReactNode }) {
                 <Link
                   href={href}
                   aria-current={active ? "page" : undefined}
-                  className={`flex min-h-14 flex-col items-center justify-center gap-1 px-1 text-[11.5px] leading-none ${active ? "font-medium text-fg" : "text-subtle"}`}
+                  className={`flex min-h-14 flex-col items-center justify-center gap-1 px-1 text-xs leading-none ${active ? "font-medium text-fg" : "text-subtle"}`}
                 >
-                  <Icon className={`size-5 ${active ? "text-accent" : ""}`} aria-hidden />
+                  <Icon className={`size-[18px] ${active ? "text-accent" : ""}`} aria-hidden />
                   <span className="max-w-full truncate">{t(`tab.${href}` as I18nKey)}</span>
                 </Link>
               </li>
@@ -309,7 +309,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <div className="flex h-14 items-center justify-between border-b border-line px-4">
             <Brand tagline={false} onNavigate={() => setDrawerOpen(false)} />
             <button type="button" onClick={() => setDrawerOpen(false)} className="inline-flex size-11 items-center justify-center rounded-lg hover:bg-surface-2" aria-label={t("nav.close")}>
-              <X className="size-5" aria-hidden />
+              <X className="size-[18px]" aria-hidden />
             </button>
           </div>
           <div className="flex-1 space-y-6 overflow-y-auto px-3 py-4">

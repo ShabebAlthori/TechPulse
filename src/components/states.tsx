@@ -12,7 +12,7 @@ export function PageHeader({ title, subtitle, actions, icon, eyebrow }: { title:
         {icon}
         <div className="min-w-0">
           {eyebrow && <p className="eyebrow mb-2">{eyebrow}</p>}
-          <h1 className="text-[28px] font-semibold leading-tight tracking-[-0.025em] text-fg sm:text-[36px]">{title}</h1>
+          <h1 className="text-[28px] font-medium leading-tight tracking-[-0.025em] text-fg sm:text-[36px]">{title}</h1>
           {subtitle && <p className="mt-2 max-w-2xl text-[15px] text-muted sm:text-base">{subtitle}</p>}
         </div>
       </div>
@@ -24,7 +24,7 @@ export function PageHeader({ title, subtitle, actions, icon, eyebrow }: { title:
 export function EmptyState({ title, hint }: { title: string; hint?: string }) {
   return (
     <div className="rounded-lg border border-line px-6 py-14 text-center">
-      <Inbox className="mx-auto size-6 text-subtle" aria-hidden />
+      <Inbox className="mx-auto size-[18px] text-subtle" aria-hidden />
       <p className="mt-3 font-medium text-fg">{title}</p>
       {hint && <p className="mx-auto mt-1 max-w-md text-sm text-muted">{hint}</p>}
     </div>
@@ -35,7 +35,7 @@ export function ErrorState({ onRetry }: { onRetry: () => void }) {
   const { t } = useUi();
   return (
     <div className="rounded-lg border border-line px-6 py-12 text-center">
-      <AlertTriangle className="mx-auto size-6 text-caution" aria-hidden />
+      <AlertTriangle className="mx-auto size-[18px] text-caution" aria-hidden />
       <p className="mt-3 font-medium text-fg">{t("list.error")}</p>
       <button type="button" onClick={onRetry} className="mt-4 inline-flex min-h-11 items-center rounded-lg border border-line px-4 text-sm hover:bg-surface-2">
         {t("list.retry")}
@@ -111,7 +111,7 @@ export function NewStoriesBanner({ onShow }: { onShow: () => void }) {
         {t("status.newAvailable")}
       </span>
       <button type="button" onClick={onShow} className="inline-flex min-h-9 items-center gap-1.5 rounded-md bg-fg px-3 font-medium text-bg hover:opacity-90">
-        <RefreshCw className="size-3.5" aria-hidden />
+        <RefreshCw className="size-4" aria-hidden />
         {t("status.show")}
       </button>
     </div>
@@ -122,7 +122,7 @@ export function SectionTitle({ title, hint, action }: { title: string; hint?: st
   return (
     <div className="mb-4 flex items-end justify-between gap-3 border-t border-line pt-4">
       <div>
-        <h2 className="text-xl font-semibold text-fg">{title}</h2>
+        <h2 className="text-xl font-medium text-fg">{title}</h2>
         {hint && <p className="mt-1 text-sm text-muted">{hint}</p>}
       </div>
       {action}

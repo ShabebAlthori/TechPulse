@@ -21,7 +21,7 @@ export function SectionHeader({ id, title, hint, action, eyebrow, size = "md" }:
     <div className="mb-5 flex items-end justify-between gap-4 border-t border-line pt-4">
       <div className="min-w-0">
         {eyebrow && <p className="eyebrow mb-1.5">{eyebrow}</p>}
-        <h2 id={id} className={`font-semibold text-fg ${size === "lg" ? "text-2xl sm:text-[28px]" : "text-xl"}`}>
+        <h2 id={id} className={`font-medium text-fg ${size === "lg" ? "text-2xl sm:text-[28px]" : "text-xl"}`}>
           {title}
         </h2>
         {hint && <p className="mt-1 text-sm text-muted">{hint}</p>}
@@ -76,7 +76,7 @@ export function StoryMeta({ story, bookmark = true, className = "" }: { story: S
           <span className="min-w-0 truncate font-medium text-fg/90" dir="auto">
             {sourceName(story.source.name, lang)}
           </span>
-          {story.source.official && <BadgeCheck className="size-3.5 shrink-0 text-ok" aria-label={t("card.officialHint")} />}
+          {story.source.official && <BadgeCheck className="size-4 shrink-0 text-ok" aria-label={t("card.officialHint")} />}
         </span>
         {/* Stacked: time, coverage and the bookmark share the second line, so the name gets the full width. */}
         <span className="flex min-w-0 shrink-0 items-center gap-x-1.5 whitespace-nowrap ps-6 text-subtle @min-[26rem]:flex-1 @min-[26rem]:ps-0">
@@ -122,8 +122,9 @@ function Summary({ story, className }: { story: Story; className: string }) {
  */
 function Photo({ story, className, eager = false }: { story: Story; className: string; eager?: boolean }) {
   const { lang } = useUi();
-  const category = useStoryCategory(story);
+  const show = useShowImage(story);
   const h = storyHeadline(story, lang);
+  if (!show) return null;
   return (
     <a
       href={story.url}
@@ -135,7 +136,7 @@ function Photo({ story, className, eager = false }: { story: Story; className: s
       onClick={() => markRead(story.leadArticleId, story.url)}
       className={`block overflow-hidden rounded-lg bg-surface-2 ${className}`}
     >
-      <StoryImage story={story} category={category} eager={eager} alt={h.text} altLang={h.lang} className="zoom-img size-full" />
+      <StoryImage story={story} eager={eager} alt={h.text} altLang={h.lang} className="zoom-img size-full" />
     </a>
   );
 }
@@ -150,9 +151,9 @@ export function LeadStory({ story }: { story: Story }) {
       <Kicker story={story} className="mb-3" />
       <Headline
         story={story}
-        className={`font-semibold leading-[1.12] tracking-[-0.025em] text-fg ${photo ? "text-[clamp(1.6rem,3.4vw,2.6rem)]" : "text-[clamp(1.9rem,4.4vw,3.25rem)]"}`}
+        className={`font-medium leading-[1.12] tracking-[-0.025em] text-fg ${photo ? "text-[clamp(1.6rem,3.4vw,2.6rem)]" : "text-[clamp(1.9rem,4.4vw,3.25rem)]"}`}
       />
-      <Summary story={story} className="mt-3 line-clamp-4 max-w-[62ch] text-[16.5px] text-muted sm:line-clamp-5 sm:text-[17px]" />
+      <Summary story={story} className="mt-3 line-clamp-4 max-w-[62ch] text-[17px] text-muted sm:line-clamp-5 sm:text-[17px]" />
       <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
         <a
           href={story.url}
@@ -177,7 +178,7 @@ export function SecondaryStory({ story }: { story: Story }) {
     <article className="group flex gap-4 py-4 first:pt-0">
       <div className="min-w-0 flex-1">
         <Kicker story={story} className="mb-1.5" />
-        <Headline story={story} className="text-[17px] font-semibold leading-snug text-fg" />
+        <Headline story={story} className="text-[17px] font-medium leading-snug text-fg" />
         <StoryMeta story={story} className="mt-2" />
       </div>
       {photo && <Photo story={story} className="mt-1 aspect-square w-20 shrink-0 self-start sm:w-24" />}
@@ -192,7 +193,7 @@ export function StackStory({ story }: { story: Story }) {
     <article className="group">
       {photo && <Photo story={story} className="mb-4 aspect-[16/9] w-full" />}
       <Kicker story={story} className="mb-2" />
-      <Headline story={story} className="text-[22px] font-semibold leading-[1.2] tracking-[-0.02em] text-fg sm:text-2xl" />
+      <Headline story={story} className="text-2xl font-medium leading-[1.2] tracking-[-0.02em] text-fg" />
       <Summary story={story} className="mt-2.5 line-clamp-3 text-[15px] text-muted" />
       <StoryMeta story={story} className="mt-4" />
     </article>
@@ -225,14 +226,16 @@ export function feedFormats(stories: Story[], showImages: boolean, maxFeatures =
 }
 
 /** One item of an editorial feed, in the given format. */
-export function FeedItem({ story, format }: { story: Story; format: FeedFormat }) {
+export function FeedItem({ story, format: chosen }: { story: Story; format: FeedFormat }) {
+  // A story whose photo is off or failed to load is shown in the text-only form.
+  const format: FeedFormat = useShowImage(story) ? chosen : "compact";
   if (format === "feature") {
     return (
       <article className="group grid grid-cols-1 gap-5 py-6 first:pt-0 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:gap-7">
         <Photo story={story} className="aspect-[16/9] w-full md:aspect-[4/3]" />
         <div className="min-w-0 self-center">
           <Kicker story={story} className="mb-2" />
-          <Headline story={story} className="text-[22px] font-semibold leading-[1.2] tracking-[-0.02em] text-fg sm:text-[26px]" />
+          <Headline story={story} className="text-2xl font-medium leading-[1.2] tracking-[-0.02em] text-fg sm:text-[28px]" />
           <Summary story={story} className="mt-2.5 line-clamp-4 text-[15px] text-muted" />
           <StoryMeta story={story} className="mt-4" />
         </div>
@@ -244,7 +247,7 @@ export function FeedItem({ story, format }: { story: Story; format: FeedFormat }
       <article className="group flex gap-5 py-5 first:pt-0">
         <div className="min-w-0 flex-1">
           <Kicker story={story} className="mb-1.5" />
-          <Headline story={story} className="text-[18px] font-semibold leading-snug text-fg sm:text-[19px]" />
+          <Headline story={story} className="text-[17px] font-medium leading-snug text-fg sm:text-xl" />
           <Summary story={story} className="mt-1.5 line-clamp-2 text-[15px] text-muted max-sm:hidden" />
           <StoryMeta story={story} className="mt-3" />
         </div>
@@ -255,7 +258,7 @@ export function FeedItem({ story, format }: { story: Story; format: FeedFormat }
   return (
     <article className="py-5 first:pt-0">
       <Kicker story={story} className="mb-1.5" />
-      <Headline story={story} className="text-[17px] font-semibold leading-snug text-fg" />
+      <Headline story={story} className="text-[17px] font-medium leading-snug text-fg" />
       <Summary story={story} className="mt-1.5 line-clamp-2 text-[15px] text-muted" />
       <StoryMeta story={story} className="mt-3" />
     </article>

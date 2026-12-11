@@ -78,7 +78,7 @@ function Change({ q, muted = false, className = "" }: { q: StockQuote; muted?: b
   const { dir, pct } = direction(q);
   const color = muted || dir === "flat" ? "text-muted" : dir === "up" ? "text-ok" : "text-breaking";
   return (
-    <span dir="ltr" className={`inline-flex items-center gap-1 whitespace-nowrap font-mono text-[13.5px] font-medium tabular-nums ${color} ${className}`}>
+    <span dir="ltr" className={`inline-flex items-center gap-1 whitespace-nowrap font-mono text-sm font-medium tabular-nums ${color} ${className}`}>
       <span className="text-[0.75em]" aria-hidden>
         {dir === "up" ? "▲" : dir === "down" ? "▼" : "–"}
       </span>
@@ -112,7 +112,7 @@ function DayRange({ q }: { q: StockQuote }) {
   const low = formatPrice(q.dayLow, q.currency);
   const high = formatPrice(q.dayHigh, q.currency);
   return (
-    <span role="img" aria-label={t("stocks.dayRangeLabel", { low, high })} dir="ltr" className="inline-flex w-64 items-center gap-2.5 font-mono text-[11.5px] tabular-nums text-subtle">
+    <span role="img" aria-label={t("stocks.dayRangeLabel", { low, high })} dir="ltr" className="inline-flex w-64 items-center gap-2.5 font-mono text-xs tabular-nums text-subtle">
       <span aria-hidden>{low}</span>
       <span className="relative h-1 flex-1 rounded-full bg-line" aria-hidden>
         <span className="absolute inset-y-0 left-0 rounded-full bg-line-strong" style={{ width: `${at * 100}%` }} />
@@ -138,7 +138,7 @@ export function QuoteLine({ companyId }: { companyId: string }) {
       </span>
       {q && (
         <>
-          <span dir="ltr" className="font-mono text-[13.5px] tabular-nums text-fg">
+          <span dir="ltr" className="font-mono text-sm tabular-nums text-fg">
             {formatPrice(q.price, q.currency)}
           </span>
           <span aria-hidden>
@@ -185,7 +185,7 @@ function StocksMeta({ file, quotes }: { file: StocksFile | undefined; quotes: St
         {stateText}
       </p>
       <p className={`${line} ${stale ? "text-caution" : "text-muted"}`}>
-        {stale && <Clock className="me-1 inline size-3.5 align-[-2px]" aria-hidden />}
+        {stale && <Clock className="me-1 inline size-4 align-[-2px]" aria-hidden />}
         <time dateTime={fetched}>{ageText}</time>
         {" · "}
         <a href={file.source.url} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">
@@ -237,7 +237,7 @@ export function StocksCard() {
                     </span>
                   </span>
                   <span className="shrink-0 text-end">
-                    <span dir="ltr" className="block font-mono text-[13.5px] leading-5 tabular-nums text-fg">
+                    <span dir="ltr" className="block font-mono text-sm leading-5 tabular-nums text-fg">
                       {formatPrice(q.price, q.currency)}
                     </span>
                     <Change q={q} muted={stale} className="!text-xs" />
@@ -361,7 +361,7 @@ export function StocksView() {
                   <Link href={`/companies?co=${company.id}`} className="-mx-2 flex min-h-12 items-center gap-3 rounded-lg px-2 hover:bg-surface-2">
                     <CompanyLogo id={company.id} size={36} />
                     <span className="min-w-0">
-                      <span className="block truncate font-semibold text-fg">{company[lang]}</span>
+                      <span className="block truncate font-medium text-fg">{company[lang]}</span>
                       <span className="block text-xs text-subtle">
                         <span dir="ltr">{symbol}</span>
                       </span>
@@ -371,7 +371,7 @@ export function StocksView() {
                 <td className="hidden py-1.5 pe-8 text-end md:table-cell">{quote && <DayRange q={quote} />}</td>
                 <td className="py-1.5 text-end">
                   {quote ? (
-                    <span dir="ltr" className="whitespace-nowrap font-mono text-[13.5px] tabular-nums text-fg">
+                    <span dir="ltr" className="whitespace-nowrap font-mono text-sm tabular-nums text-fg">
                       {formatPrice(quote.price, quote.currency)}
                     </span>
                   ) : (

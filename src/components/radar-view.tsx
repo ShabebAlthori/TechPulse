@@ -7,6 +7,7 @@ import useSWR from "swr";
 import { formatDateTime, formatLongDate, formatRelative, formatTime } from "@/lib/shared/format";
 import { isRadarLive } from "@/lib/shared/schedule";
 import type { Lang, RadarItem, RadarResponse, RadarType } from "@/lib/shared/types";
+import { PulseMark } from "./brand";
 import { MoreLink, SectionHeader } from "./editorial";
 import { PlatformLogo } from "./logos";
 import { useNow, useUi } from "./providers";
@@ -30,7 +31,7 @@ export function useRadar(panel = false) {
 export function RadarTypeBadge({ type }: { type: RadarType }) {
   const { t } = useUi();
   return (
-    <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-[11.5px] font-medium uppercase tracking-[0.06em] text-subtle">
+    <span data-type={type} className="inline-flex shrink-0 items-center gap-1.5 text-xs text-subtle">
       <span className="size-1.5 rounded-full" style={{ background: TYPE_COLORS[type] }} aria-hidden />
       {t(`radar.type.${type}`)}
     </span>
@@ -43,11 +44,8 @@ export function RadarLiveBadge({ lastSuccessAt }: { lastSuccessAt: string | null
   const now = useNow(30_000);
   if (isRadarLive(lastSuccessAt, now)) {
     return (
-      <span
-        className="inline-flex items-center gap-2 rounded-md border border-line px-2 py-1 font-mono text-[11.5px] font-medium uppercase tracking-[0.06em] text-ok"
-        title={t("radar.liveHint", { time: formatRelative(lastSuccessAt!, lang, now) })}
-      >
-        <span className="live-dot size-1.5 rounded-full bg-ok" aria-hidden />
+      <span className="inline-flex items-center gap-2 text-xs font-medium text-ok" title={t("radar.liveHint", { time: formatRelative(lastSuccessAt!, lang, now) })}>
+        <PulseMark />
         {t("radar.live")}
       </span>
     );
@@ -92,7 +90,7 @@ function RadarEntry({ item, showSummary, timeMode }: { item: RadarItem; showSumm
           </span>
           <RadarTypeBadge type={item.type} />
           {item.version && (
-            <span className="rounded border border-line px-1.5 font-mono text-[11.5px] leading-5 text-fg" lang="en" dir="ltr">
+            <span className="rounded border border-line px-1.5 font-mono text-xs leading-5 text-fg" lang="en" dir="ltr">
               {item.version}
             </span>
           )}
@@ -100,7 +98,7 @@ function RadarEntry({ item, showSummary, timeMode }: { item: RadarItem; showSumm
         {/* English text keeps its own direction; in Arabic it aligns with the rest of the entry. */}
         <a href={item.url} target="_blank" rel="noopener noreferrer" lang="en" dir="ltr" className="headline-link group mt-1.5 block text-[15px] font-medium leading-snug text-fg rtl:text-right">
           <span>{item.title}</span>
-          <ArrowUpRight className="ms-1 inline size-3.5 align-[-2px] text-subtle opacity-0 transition-opacity group-hover:opacity-100" aria-hidden />
+          <ArrowUpRight className="ms-1 inline size-4 align-[-2px] text-subtle opacity-0 transition-opacity group-hover:opacity-100" aria-hidden />
         </a>
         {showSummary && item.summary && (
           <p lang="en" dir="ltr" className="mt-1 line-clamp-2 text-sm leading-relaxed text-muted rtl:text-right">
@@ -111,7 +109,7 @@ function RadarEntry({ item, showSummary, timeMode }: { item: RadarItem; showSumm
           <p className="mt-1.5 flex items-center gap-3 font-mono text-xs text-subtle">
             {item.stars != null && (
               <span className="inline-flex items-center gap-1">
-                <Star className="size-3" aria-hidden />
+                <Star className="size-4" aria-hidden />
                 {t("radar.stars", { n: item.stars })}
               </span>
             )}
@@ -345,7 +343,7 @@ export function RadarView() {
               <TypeLegend counts={counts} />
             </div>
             <div className="border-t border-line pt-5">
-              <h2 id="radar-sources-title" className="text-[15px] font-semibold text-fg">
+              <h2 id="radar-sources-title" className="text-[15px] font-medium text-fg">
                 {t("radar.sources")}
               </h2>
               <p className="mb-4 mt-1 text-[13px] leading-relaxed text-subtle">{t("radar.sourcesHint")}</p>

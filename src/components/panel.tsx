@@ -24,7 +24,7 @@ export function PanelTitle({ icon, title, hint, action, id }: { icon?: ReactNode
       <div className="flex min-w-0 items-center gap-2">
         {icon && <span className="shrink-0 text-subtle">{icon}</span>}
         <div className="min-w-0">
-          <h2 id={id} className="text-[15px] font-semibold text-fg">
+          <h2 id={id} className="text-[15px] font-medium text-fg">
             {title}
           </h2>
           {hint && <p className="mt-0.5 text-[13px] text-subtle">{hint}</p>}

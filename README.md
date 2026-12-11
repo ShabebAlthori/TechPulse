@@ -17,7 +17,7 @@ It is built to answer, in one screen:
 | ![Stocks page with delayed quotes and day ranges](docs/screenshots/stocks-en-dark.jpg) | ![Data & Analytics category page, light theme](docs/screenshots/category-en-light.jpg) |
 | ![Home page, light theme](docs/screenshots/dash-en-light.jpg) | <img src="docs/screenshots/mobile-dash-ar.jpg" alt="Home page on a phone, in Arabic" width="300"> |
 
-> Screenshots of the live web edition on 1 Dec 2026: real articles, releases, papers and delayed quotes, with summaries and Arabic translations from Gemini's free tier. Without an AI key, cards show the publisher's own excerpt and headlines stay in their original language (see [AI summaries](#ai-summaries--translation)). Stories whose publisher supplies no image, or whose image fails to load, are shown as text, never with a stand-in picture.
+> Screenshots of the live web edition on 11 Dec 2026: real articles, releases, papers and delayed quotes, with summaries and Arabic translations from Gemini's free tier. Without an AI key, cards show the publisher's own excerpt and headlines stay in their original language (see [AI summaries](#ai-summaries--translation)). Stories whose publisher supplies no image, or whose image fails to load, are shown as text, never with a stand-in picture.
 
 ---
 
